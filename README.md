@@ -1,5 +1,5 @@
-# [Team Number] — Panda Express POS Web App
-One-sentence description of the product.
+# [Team 10] — Panda Express POS Web App
+Upgrade POS and inventory solution for Panda Express to have a locally hosted GUI with a web application that allows for authenticated logins and a dedicated user-specific rewards system.
 ## Live Links
 - **Deployed app:** <URL or "TBD">
 - **Documentation:** <Cloudflare URL or "TBD">
@@ -7,15 +7,13 @@ One-sentence description of the product.
 ## Roles
 | Name | Role |
 |------|------|
-| | Project Manager & Full-stack |
-| | Front-end Lead |
-| | Front-end Lead |
-| | Back-end Lead |
-| | Back-end Lead |
+| Garrett Morris | Project Manager & Full-stack |
+| Rylan D'Souza | Front-end Lead |
+| Aishwarya Paryani | Front-end Lead |
+| Ben Frollo | Back-end Lead |
 ## Novel Feature
-**What it is:** 2–3 sentences describing the feature.
-**Motivation:** the user problem/opportunity it addresses and which user type
-it serves (cashier, manager, customer, or kitchen staff). [1]
+**What it is:** A rewards program and occasionally appearing spin-the-wheel system for customers. Relies on user account information and the current customer order ID.
+**Motivation:** These systems encourage customer loyalty and website engagement, all with the intention of improving customer experience and business outcomes.
 ## Tech Stack
 - **Front-end:**
 - **Back-end:** Java/JDBC
