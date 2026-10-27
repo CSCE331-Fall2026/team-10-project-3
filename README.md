@@ -7,10 +7,10 @@ Upgrade POS and inventory solution for Panda Express to have a locally hosted GU
 ## Roles
 | Name | Role |
 |------|------|
-| Garrett Morris | Project Manager & Full-stack |
-| Rylan D'Souza | Front-end Lead |
-| Aishwarya Paryani | Front-end Lead |
-| Ben Frollo | Back-end Lead |
+| Aishwarya Paryani | Project Manager & Full-stack |
+| Garrett Morris | Front-end Lead |
+| Ben Frollo | Front-end Lead |
+| Rylan D'Souza | Back-end Lead |
 ## Novel Feature
 **What it is:** A rewards program and occasionally appearing spin-the-wheel system for customers. Relies on user account information and the current customer order ID.
 **Motivation:** These systems encourage customer loyalty and website engagement, all with the intention of improving customer experience and business outcomes.
