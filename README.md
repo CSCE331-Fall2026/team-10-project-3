@@ -3,7 +3,7 @@ Upgrade POS and inventory solution for Panda Express to have a locally hosted GU
 ## Live Links
 - **Deployed app:** <URL or "TBD">
 - **Documentation:** <Cloudflare URL or "TBD">
-- **Project board (backlog + burn-up):** [GitHub Projects URL](https://github.com/orgs/CSCE331-Fall2026/projects/11)>
+- **Project board (backlog + burn-up):** [GitHub Projects URL](https://github.com/orgs/CSCE331-Fall2026/projects/11)
 ## Roles
 | Name | Role |
 |------|------|
