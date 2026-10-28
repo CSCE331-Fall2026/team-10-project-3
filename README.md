@@ -3,7 +3,7 @@ Upgrade POS and inventory solution for Panda Express to have a locally hosted GU
 ## Live Links
 - **Deployed app:** <URL or "TBD">
 - **Documentation:** <Cloudflare URL or "TBD">
-- **Project board (backlog + burn-up):** <GitHub Projects URL>
+- **Project board (backlog + burn-up):** [GitHub Projects URL](https://github.com/orgs/CSCE331-Fall2026/projects/11)>
 ## Roles
 | Name | Role |
 |------|------|
@@ -12,11 +12,11 @@ Upgrade POS and inventory solution for Panda Express to have a locally hosted GU
 | Ben Frollo | Front-end Lead |
 | Rylan D'Souza | Back-end Lead |
 ## Novel Feature
-**What it is:** A rewards program and occasionally appearing spin-the-wheel system for customers. Relies on user account information and the current customer order ID.
+**What it is:** A customer-side rewards program with a random free item from a spin-the-wheel system, relying on user authentication and order history.
 **Motivation:** These systems encourage customer loyalty and website engagement, all with the intention of improving customer experience and business outcomes.
 ## Tech Stack
-- **Front-end:**
+- **Front-end:** React
 - **Back-end:** Java/JDBC
 - **Database:** PostgreSQL on AWS
-- **Hosting service:**
-- **Authentication:**
+- **Hosting service:** TBD
+- **Authentication:** TBD
