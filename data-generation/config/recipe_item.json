@@ -1,0 +1,139 @@
+{
+  "recipe_items": [
+    {
+      "name": "Rice",
+      "quantity_needed": 20,
+      "inventory_id": 0
+    },
+    {
+      "name": "Noodles",
+      "quantity_needed": 15,
+      "inventory_id": 1
+    },
+    {
+      "name": "Vegetables",
+      "quantity_needed": 20,
+      "inventory_id": 2
+    },
+    {
+      "name": "Chicken",
+      "quantity_needed": 20,
+      "inventory_id": 3
+    },
+    {
+      "name": "Beef",
+      "quantity_needed": 20,
+      "inventory_id": 4
+    },
+    {
+      "name": "Shrimp",
+      "quantity_needed": 15,
+      "inventory_id": 5
+    },
+    {
+      "name": "Soy Sauce",
+      "quantity_needed": 20,
+      "inventory_id": 6
+    },
+    {
+      "name": "Orange Sauce",
+      "quantity_needed": 10,
+      "inventory_id": 7
+    },
+    {
+      "name": "Beijing Sauce",
+      "quantity_needed": 15,
+      "inventory_id": 8
+    },
+    {
+      "name": "Mushrooms",
+      "quantity_needed": 15,
+      "inventory_id": 9
+    },
+    {
+      "name": "Teriyaki Sauce",
+      "quantity_needed": 15,
+      "inventory_id": 10
+    },
+    {
+      "name": "Eggplant",
+      "quantity_needed": 5,
+      "inventory_id": 11
+    },
+    {
+      "name": "Tofu",
+      "quantity_needed": 10,
+      "inventory_id": 12
+    },
+    {
+      "name": "Walnuts",
+      "quantity_needed": 10,
+      "inventory_id": 13
+    },
+    {
+      "name": "Cream Cheese",
+      "quantity_needed": 10,
+      "inventory_id": 14
+    },
+    {
+      "name": "Apple Filling",
+      "quantity_needed": 5,
+      "inventory_id": 15
+    },
+    {
+      "name": "Potsticker Wrapper",
+      "quantity_needed": 15,
+      "inventory_id": 16
+    },
+    {
+      "name": "Popcorn Chicken Seasoning",
+      "quantity_needed": 15,
+      "inventory_id": 17
+    },
+    {
+      "name": "Lemonade",
+      "quantity_needed": 15,
+      "inventory_id": 18
+    },
+    {
+      "name": "Watermelon",
+      "quantity_needed": 15,
+      "inventory_id": 19
+    },
+    {
+      "name": "Mango",
+      "quantity_needed": 15,
+      "inventory_id": 20
+    },
+    {
+      "name": "Guava",
+      "quantity_needed": 15,
+      "inventory_id": 21
+    },
+    {
+      "name": "Peach",
+      "quantity_needed": 15,
+      "inventory_id": 22
+    },
+    {
+      "name": "Lychee",
+      "quantity_needed": 15,
+      "inventory_id": 23
+    },
+    {
+      "name": "Bottled Water",
+      "quantity_needed": 1,
+      "inventory_id": 24
+    },
+    {
+      "name": "Sprite",
+      "quantity_needed": 1,
+      "inventory_id": 25
+    },
+    {
+      "name": "Tea",
+      "quantity_needed": 15,
+      "inventory_id": 26
+    }
+  ]
+}

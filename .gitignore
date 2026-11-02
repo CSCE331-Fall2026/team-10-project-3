@@ -1,0 +1,47 @@
+#OS Files
+.DS_Store
+Thumbs.db
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Environment
+.env
+.env.*
+!.env.example
+
+
+#Python
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+env/
+
+#Java
+target/
+*.jar
+*.war
+.gradle/
+build/
+out/
+dbSetup.java
+dbSetup.class
+*.class
+
+#PostgreSQL
+*.sql.backup
+*.dump
+*.backup
+
+#generated file
+data-generation/sql/output/
