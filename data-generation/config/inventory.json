@@ -1,0 +1,166 @@
+{
+  "inventory": [
+    {
+      "id": 0,
+      "name": "Rice",
+      "minimum_restock": 100,
+      "storage_type": "Dry"
+    },
+    {
+      "id": 1,
+      "name": "Noodles",
+      "minimum_restock": 100,
+      "storage_type": "Dry"
+    },
+    {
+      "id": 2,
+      "name": "Vegetables",
+      "minimum_restock": 100,
+      "storage_type": "Refrigerated"
+    },
+    {
+      "id": 3,
+      "name": "Chicken",
+      "minimum_restock": 100,
+      "storage_type": "Frozen"
+    },
+    {
+      "id": 4,
+      "name": "Beef",
+      "minimum_restock": 75,
+      "storage_type": "Frozen"
+    },
+    {
+      "id": 5,
+      "name": "Shrimp",
+      "minimum_restock": 50,
+      "storage_type": "Frozen"
+    },
+    {
+      "id": 6,
+      "name": "Soy Sauce",
+      "minimum_restock": 25,
+      "storage_type": "Dry"
+    },
+    {
+      "id": 7,
+      "name": "Orange Sauce",
+      "minimum_restock": 25,
+      "storage_type": "Refrigerated"
+    },
+    {
+      "id": 8,
+      "name": "Beijing Sauce",
+      "minimum_restock": 25,
+      "storage_type": "Refrigerated"
+    },
+    {
+      "id": 9,
+      "name": "Mushrooms",
+      "minimum_restock": 25,
+      "storage_type": "Refrigerated"
+    },
+    {
+      "id": 10,
+      "name": "Teriyaki Sauce",
+      "minimum_restock": 25,
+      "storage_type": "Refrigerated"
+    },
+    {
+      "id": 11,
+      "name": "Eggplant",
+      "minimum_restock": 25,
+      "storage_type": "Refrigerated"
+    },
+    {
+      "id": 12,
+      "name": "Tofu",
+      "minimum_restock": 25,
+      "storage_type": "Refrigerated"
+    },
+    {
+      "id": 13,
+      "name": "Walnuts",
+      "minimum_restock": 25,
+      "storage_type": "Dry"
+    },
+    {
+      "id": 14,
+      "name": "Cream Cheese",
+      "minimum_restock": 25,
+      "storage_type": "Refrigerated"
+    },
+    {
+      "id": 15,
+      "name": "Apple Filling",
+      "minimum_restock": 25,
+      "storage_type": "Refrigerated"
+    },
+    {
+      "id": 16,
+      "name": "Potsticker Wrapper",
+      "minimum_restock": 25,
+      "storage_type": "Frozen"
+    },
+    {
+      "id": 17,
+      "name": "Popcorn Chicken Seasoning",
+      "minimum_restock": 25,
+      "storage_type": "Dry"
+    },
+    {
+      "id": 18,
+      "name": "Lemonade",
+      "minimum_restock": 25,
+      "storage_type": "Refrigerated"
+    },
+    {
+      "id": 19,
+      "name": "Watermelon",
+      "minimum_restock": 25,
+      "storage_type": "Refrigerated"
+    },
+    {
+      "id": 20,
+      "name": "Mango",
+      "minimum_restock": 25,
+      "storage_type": "Refrigerated"
+    },
+    {
+      "id": 21,
+      "name": "Guava",
+      "minimum_restock": 25,
+      "storage_type": "Refrigerated"
+    },
+    {
+      "id": 22,
+      "name": "Peach",
+      "minimum_restock": 25,
+      "storage_type": "Refrigerated"
+    },
+    {
+      "id": 23,
+      "name": "Lychee",
+      "minimum_restock": 25,
+      "storage_type": "Refrigerated"
+    },
+    {
+      "id": 24,
+      "name": "Bottled Water",
+      "minimum_restock": 50,
+      "storage_type": "Dry"
+    },
+    {
+      "id": 25,
+      "name": "Sprite",
+      "minimum_restock": 50,
+      "storage_type": "Dry"
+    },
+    {
+      "id": 26,
+      "name": "Tea",
+      "minimum_restock": 25,
+      "storage_type": "Dry"
+    }
+  ]
+}

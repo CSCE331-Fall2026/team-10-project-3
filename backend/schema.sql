@@ -1,0 +1,61 @@
+CREATE TABLE menu_item (
+    id int PRIMARY KEY,
+    name varchar NOT NULL UNIQUE,
+    category varchar NOT NULL,
+    price NUMERIC(10,2) NOT NULL CHECK (price >= 0),
+    premium_upcharge NUMERIC(10,2) NOT NULL DEFAULT 0 CHECK (premium_upcharge >= 0),
+    status varchar NOT NULL DEFAULT 'ACTIVE' CHECK(status IN ('ACTIVE','INACTIVE'))
+);
+
+CREATE TABLE inventory (
+    id int PRIMARY KEY,
+    name varchar NOT NULL UNIQUE,
+    current_quantity DOUBLE PRECISION NOT NULL CHECK (current_quantity >=0),
+    minimum_restock DOUBLE PRECISION NOT NULL CHECK (minimum_restock >= 0),
+    storage_type varchar NOT NULL,
+    shelf_life_days int NOT NULL CHECK (shelf_life_days > 0)
+);
+
+CREATE TABLE recipe_item (
+    id int PRIMARY KEY,
+    menu_item_id int REFERENCES menu_item NOT NULL,
+    inventory_id int REFERENCES inventory NOT NULL,
+    quantity_needed DOUBLE PRECISION NOT NULL CHECK (quantity_needed > 0)
+);
+
+CREATE TABLE customer_order (
+    id int PRIMARY KEY,
+    ordered_at TIMESTAMP NOT NULL,
+    tax_amount NUMERIC(10,2) NOT NULL CHECK (tax_amount >= 0),
+    total_amount NUMERIC(10,2) NOT NULL CHECK (total_amount >= 0),
+    status varchar NOT NULL
+);
+
+CREATE TABLE order_bundle (
+    id int PRIMARY KEY,
+    order_id int REFERENCES customer_order NOT NULL,
+    bundle_type varchar NOT NULL,
+    quantity int NOT NULL CHECK (quantity > 0),
+    unit_price NUMERIC(10,2) NOT NULL CHECK (unit_price > 0)
+);
+
+CREATE TABLE item_order (
+    id int PRIMARY KEY,
+    menu_item_id int REFERENCES menu_item NOT NULL,
+    bundle_id int REFERENCES order_bundle NOT NULL,
+    portion DOUBLE PRECISION NOT NULL DEFAULT 0 CHECK (portion > 0)
+);
+
+CREATE TABLE discount (
+    id int PRIMARY KEY,
+    name varchar NOT NULL UNIQUE,
+    discount_type varchar NOT NULL,
+    discount_value NUMERIC(5,2) NOT NULL CHECK (discount_value > 0)
+);
+
+CREATE TABLE order_discount (
+    id int PRIMARY KEY,
+    order_id int REFERENCES customer_order NOT NULL,
+    discount_id int REFERENCES discount NOT NULL,
+    amount_applied NUMERIC(10,2) NOT NULL CHECK (amount_applied >= 0)
+);
