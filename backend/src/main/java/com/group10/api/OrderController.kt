@@ -47,12 +47,30 @@ fun setDiscount(@RequestBody discount: Discount?) {
         model.removeDiscount()
     }
 
-
-    @PutMapping("/orders/bundles/{bundleId}/bundle-types")
-fun changeMealType(@PathVariable("bundleId") bundleId: Int,@RequestBody mealType: String) {
+    //Meals/Bundles
+    @PatchMapping("/orders/bundles")
+fun changeMealType(@RequestBody bundleId: Int,@RequestBody mealType: String) {
 
     model.getMeal(bundleId).setType(mealType)
 }
+
+    @PostMapping("/orders/bundles")
+    fun addMeal(@RequestBody bundleType: String?) {
+        model.addMeal(bundleType ?: "Bowl")
+        val newMealIndex = model.size() - 1
+    }
+
+    @DeleteMapping("/orders/bundles")
+    fun removeMeal(@RequestBody bundleId: Int) {
+        if (model.size() == 1) {
+            model.removeMeal(0)
+
+            model.removeDiscount()
+            return
+        }
+
+        model.removeMeal(bundleId)
+    }
 
     @GetMapping("/orders/{itemType}")
     fun getMenuItems(@PathVariable itemType: String): ResponseEntity<List<MenuItemSummaryDto>> {
@@ -74,12 +92,6 @@ fun changeMealType(@PathVariable("bundleId") bundleId: Int,@RequestBody mealType
    //     //mealType = meal.type
    // }
 
-    @PostMapping("/orders/bundles")
-    fun addMeal(@RequestBody bundleType: String?) {
-        model.addMeal(bundleType ?: "Bowl")
-        val newMealIndex = model.size() - 1
-        //currentMeal = newMealIndex
-    }
 
     @PostMapping("/orders")
     fun finalizeOrder() {
@@ -123,24 +135,6 @@ fun changeMealType(@PathVariable("bundleId") bundleId: Int,@RequestBody mealType
         }
     }
 
-    @DeleteMapping("/orders/bundles/{bundleId}")
-    fun removeMeal(@PathVariable bundleId: Int) {
-        if (model.size() == 1) {
-            model.removeMeal(0)
-
-            //currentMeal = -1
-            //selectedItem = null
-
-            model.removeDiscount()
-            return
-        }
-
-        model.removeMeal(bundleId)
-
-        //if (currentMeal >= model.size()) {
-        //    currentMeal = model.size() - 1
-        //}
-    }
 
     @PutMapping("/orders/bundles/{bundleId}/split-sides")
     fun toggleSplitSide(@PathVariable bundleId: Int) {
