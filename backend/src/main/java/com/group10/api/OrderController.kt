@@ -14,32 +14,42 @@ data class MenuItemSummaryDto(
     val id: Int,
     val name: String
 )
+data class DiscountSummaryDto(
+    val id: Int,
+    val name: String,
+    val type: String,
+    val value: Double
+)
 
 
 @SpringBootApplication
 class OrderController {
 
     private val model = ServerModel()
-    //private var currentItemType = "ENTREE"
-    //private var currentMeal = -1
-    //private var selectedItem: String? = null
-    //private var mealType: String? = "Bowl"
-    //private var updatingSplit = false
 
 
 
-    @PostMapping("/orders/bundles/{bundleId}/discounts")
-fun addDiscount(@RequestBody discount: Discount?) {
+    //Discounts
+    @PutMapping("/orders/discounts")
+fun setDiscount(@RequestBody discount: Discount?) {
     discount?.let{ model.setDiscount(discount) }
 }
 
+    @GetMapping("/orders/discounts")
+    fun getDiscounts(): ResponseEntity<List<DiscountSummaryDto>?> {
+        val discounts = model.discounts.map { discount ->
+            DiscountSummaryDto(discount.id,discount.name,discount.type,discount.value)
+        }
+        return ResponseEntity.ok(discounts)
+    }
+    @DeleteMapping("/orders/discounts")
+    fun removeDiscount() {
+        model.removeDiscount()
+    }
+
+
     @PutMapping("/orders/bundles/{bundleId}/bundle-types")
-fun changeMealType(@PathVariable bundleId: Int,@RequestBody mealType: String) {
-    //this.mealType = mealType
-//
-    //if(currentMeal == -1) {
-    //    return;
-    //}
+fun changeMealType(@PathVariable("bundleId") bundleId: Int,@RequestBody mealType: String) {
 
     model.getMeal(bundleId).setType(mealType)
 }
