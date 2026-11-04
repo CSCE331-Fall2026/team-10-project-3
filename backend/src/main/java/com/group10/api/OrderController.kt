@@ -72,26 +72,53 @@ fun changeMealType(@RequestBody bundleId: Int,@RequestBody mealType: String) {
         model.removeMeal(bundleId)
     }
 
+    //TODO: Add endpoint for get meal???
+
+    //Menu Items
+    //TODO: add endpoint for loadmenuitems
     @GetMapping("/orders/{itemType}")
-    fun getMenuItems(@PathVariable itemType: String): ResponseEntity<List<MenuItemSummaryDto>> {
-        //currentItemType = itemType
+    fun getOrderedMenuItems(@PathVariable("itemType") itemType: String?): ResponseEntity<List<MenuItemSummaryDto>> {
 
         val items: ArrayList<MenuItem> =  model.getMenuItems(itemType)
         val menuItems =  items.map{ item->
             MenuItemSummaryDto(id = item.id, name = item.name) //Maybe add other menu item attributes
         }
-    return ResponseEntity.ok(menuItems)
+        return ResponseEntity.ok(menuItems)
+    }
 
-}
+    @GetMapping("/orders/{itemName}")
+    fun getMenuItem(@PathVariable("itemName") itemName: String): ResponseEntity<MenuItemSummaryDto?> {
 
-   // @PutMapping("/orders/bundles/{bundleId}/{mealNumber}")
-   // fun selectMeal(@PathVariable bundleId: Int,@PathVariable mealNumber: Int) {
-   //     //currentMeal = mealNumber
-   //     val meal = model.getMeal(bundleId)
-//
-   //     //mealType = meal.type
-   // }
+        val item: MenuItem =  model.getMenuItem(itemName)
+        val itemDto = MenuItemSummaryDto(id = item.id, name = item.name) //Maybe add other menu item attributes
 
+        return ResponseEntity.ok(itemDto)
+
+    }
+
+    @DeleteMapping("/orders/bundles/{bundleId}/{selectedItem}")
+    fun removeItem(@PathVariable("bundleId") bundleId: Int?, @PathVariable("selectedItem") selectedItem: String?) {
+        bundleId?.let {
+            val typeAndName = model.getMeal(bundleId).findTypeAndName(selectedItem)
+            val type = typeAndName.key
+            val name = typeAndName.value
+            if (type == "ENTREE") model.getMeal(bundleId).removeEntree(name)
+            else if (type == "SIDE") model.getMeal(bundleId).removeSide(name)
+            else if (type == "DRINK") model.getMeal(bundleId).removeDrink(name)
+        }
+    }
+    @PostMapping("/orders/bundles/{bundleId}/{selectedItem}")
+    fun addItem(@PathVariable bundleId: Int?, @PathVariable selectedItem: String?) {
+        bundleId?.let{
+            val meal = model.getMeal(bundleId)
+
+            when (model.getMeal(bundleId).findTypeAndName(selectedItem).key) {
+                ("ENTREE") -> meal.addEntree(selectedItem)
+                ("SIDE") -> meal.addSide(selectedItem)
+                ("DRINK") -> meal.addDrink(selectedItem)
+            }
+        }
+    }
 
     @PostMapping("/orders")
     fun finalizeOrder() {
@@ -109,31 +136,8 @@ fun changeMealType(@RequestBody bundleId: Int,@RequestBody mealType: String) {
         }
     }
 
-    @DeleteMapping("/orders/bundles/{bundleId}/{selectedItem")
-    fun removeItem(@PathVariable bundleId: Int?, @PathVariable selectedItem: String?) {
-        bundleId?.let {
-            val typeAndName = model.getMeal(bundleId).findTypeAndName(selectedItem)
-            val type = typeAndName.key
-            val name = typeAndName.value
-            if (type == "ENTREE") model.getMeal(bundleId).removeEntree(name)
-            else if (type == "SIDE") model.getMeal(bundleId).removeSide(name)
-            else if (type == "DRINK") model.getMeal(bundleId).removeDrink(name)
-        }
-    }
 
 
-    @PostMapping("/orders/bundles/{bundleId}/{selectedItem}")
-    fun addItem(@PathVariable bundleId: Int?, @PathVariable selectedItem: String?) {
-        bundleId?.let{
-            val meal = model.getMeal(bundleId)
-
-            when (model.getMeal(bundleId).findTypeAndName(selectedItem).key) {
-                ("ENTREE") -> meal.addEntree(selectedItem)
-                ("SIDE") -> meal.addSide(selectedItem)
-                ("DRINK") -> meal.addDrink(selectedItem)
-            }
-        }
-    }
 
 
     @PutMapping("/orders/bundles/{bundleId}/split-sides")
