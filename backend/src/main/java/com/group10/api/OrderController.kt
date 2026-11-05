@@ -48,6 +48,14 @@ fun setDiscount(@RequestBody discount: Discount?) {
     }
 
     //Meals/Bundles
+    @GetMapping("/orders/bundles/{bundleId}")
+    fun getMealPrice(@PathVariable("bundleId") bundleId: Int) = model.calculatePrice(model.getMeal(bundleId))
+    // maybe add @NotBlank
+
+    @GetMapping("/orders/bundles/number")
+    fun getMealNum () = model.size()
+
+    
     @PatchMapping("/orders/bundles")
 fun changeMealType(@RequestBody bundleId: Int,@RequestBody mealType: String) {
 
@@ -147,10 +155,6 @@ fun changeMealType(@RequestBody bundleId: Int,@RequestBody mealType: String) {
             model.finalizeOrder()
 
             deleteOrder()
-            //currentMeal = -1
-            //mealType = "Bowl"
-            //currentItemType = "ENTREE"
-            //selectedItem = null
 
         } catch (e: SQLException) {
             e.printStackTrace()
