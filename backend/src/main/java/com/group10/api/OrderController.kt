@@ -33,7 +33,7 @@ class OrderController {
     @PutMapping("/orders/discounts")
 fun setDiscount(@RequestBody discount: Discount?) {
     discount?.let{ model.setDiscount(discount) }
-}
+    }
 
     @GetMapping("/orders/discounts")
     fun getDiscounts(): ResponseEntity<List<DiscountSummaryDto>?> {
@@ -72,12 +72,17 @@ fun changeMealType(@RequestBody bundleId: Int,@RequestBody mealType: String) {
         model.removeMeal(bundleId)
     }
 
+    @PutMapping("/orders/bundles/{bundleId}/split-sides")
+    fun toggleSplitSide(@PathVariable bundleId: Int) {
+        model.getMeal(bundleId).toggleSplitSide()
+    }
+
     //TODO: Add endpoint for get meal???
 
     //Menu Items
     //TODO: add endpoint for loadmenuitems
     @GetMapping("/orders/{itemType}")
-    fun getOrderedMenuItems(@PathVariable("itemType") itemType: String?): ResponseEntity<List<MenuItemSummaryDto>> {
+    fun getMenuItems(@PathVariable("itemType") itemType: String?): ResponseEntity<List<MenuItemSummaryDto>> {
 
         val items: ArrayList<MenuItem> =  model.getMenuItems(itemType)
         val menuItems =  items.map{ item->
@@ -120,12 +125,28 @@ fun changeMealType(@RequestBody bundleId: Int,@RequestBody mealType: String) {
         }
     }
 
+
+    //Order
+
+    @GetMapping("/orders/complete")
+    fun isOrderComplete() =  model.isOrderComplete()
+
+    @GetMapping("/orders/price")
+    fun getOrderPrice() = model.total
+
+
+    @DeleteMapping("/orders")
+    fun deleteOrder() {
+        model.deleteOrder()
+    }
+
+    
     @PostMapping("/orders")
     fun finalizeOrder() {
         try {
             model.finalizeOrder()
 
-            model.deleteOrder()
+            deleteOrder()
             //currentMeal = -1
             //mealType = "Bowl"
             //currentItemType = "ENTREE"
@@ -137,13 +158,6 @@ fun changeMealType(@RequestBody bundleId: Int,@RequestBody mealType: String) {
     }
 
 
-
-
-
-    @PutMapping("/orders/bundles/{bundleId}/split-sides")
-    fun toggleSplitSide(@PathVariable bundleId: Int) {
-        model.getMeal(bundleId).toggleSplitSide()
-    }
 
     //TODO: add endpoints that pertain to bundle and meal validity, etc
 
