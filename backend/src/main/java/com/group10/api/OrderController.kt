@@ -4,6 +4,7 @@ package com.group10.api
 import com.group10.Discount
 import com.group10.MenuItem
 import com.group10.ServerModel
+import org.apache.coyote.Response
 import org.springframework.boot.autoconfigure.SpringBootApplication
 import org.springframework.http.ResponseEntity
 import org.springframework.web.bind.annotation.*
@@ -22,13 +23,19 @@ data class DiscountSummaryDto(
 )
 
 
-@SpringBootApplication
+@RestController
+@RequestMapping("/api")
 class OrderController {
 
     private val model = ServerModel()
 
 
 
+
+    @GetMapping("/error")
+    fun whitePage(): ResponseEntity<String> {
+        return ResponseEntity.ok("Your backend is working")
+    }
     //Discounts
     @PutMapping("/orders/discounts")
 fun setDiscount(@RequestBody discount: Discount?) {
@@ -66,6 +73,7 @@ fun changeMealType(@RequestBody bundleId: Int,@RequestBody mealType: String) {
     fun addMeal(@RequestBody bundleType: String?) {
         model.addMeal(bundleType ?: "Bowl")
         val newMealIndex = model.size() - 1
+        println("Meal added")
     }
 
     @DeleteMapping("/orders/bundles")
