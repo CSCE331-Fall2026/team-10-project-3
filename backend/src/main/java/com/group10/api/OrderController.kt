@@ -55,7 +55,7 @@ fun setDiscount(@RequestBody discount: Discount?) {
     @GetMapping("/orders/bundles/number")
     fun getMealNum () = model.size()
 
-    
+
     @PatchMapping("/orders/bundles")
 fun changeMealType(@RequestBody bundleId: Int,@RequestBody mealType: String) {
 
