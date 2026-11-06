@@ -20,7 +20,7 @@ data class Type(val type: String)
 
 
 @RestController
-//@RequestMapping("/api")
+@RequestMapping("/orders")
 class OrderController {
 
     private val model = ServerModel()
@@ -33,54 +33,54 @@ class OrderController {
         return ResponseEntity.ok("Your backend is working")
     }
     //Discounts
-    @PutMapping("/orders/discounts")
+    @PutMapping("/discounts")
     fun setDiscount(@RequestBody discount: Discount) {
         model.setDiscount(discount)
     }
 
-    @GetMapping("/orders/discounts")
+    @GetMapping("/discounts")
     fun getDiscounts(): ResponseEntity<List<Discount>?> {
         return ResponseEntity.ok(model.discounts)
     }
-    @DeleteMapping("/orders/discounts")
+    @DeleteMapping("/discounts")
     fun removeDiscount() {
         model.removeDiscount()
     }
 
     //Meals/Bundles
-    @GetMapping("/orders/bundles/{bundleId}/price")
+    @GetMapping("/bundles/{bundleId}/price")
     fun getMealPrice(@PathVariable("bundleId") bundleId: Int) = model.calculatePrice(model.getMeal(bundleId))
     // maybe add @NotBlank
 
-    @GetMapping("/orders/bundles/number")
+    @GetMapping("/bundles/number")
     fun numberOfBundles (): Int = model.size()
 
-    @GetMapping("/orders/bundles/{bundleId}/type")
+    @GetMapping("/bundles/{bundleId}/type")
     fun getMealType(@PathVariable("bundleId") bundleId: Int) : String = model.getMeal(bundleId).type
 
 
-    @GetMapping("/orders/bundles/{bundleId}/entrees")
+    @GetMapping("/bundles/{bundleId}/entrees")
     fun getMealEntrees(@PathVariable("bundleId") bundleId: Int): ResponseEntity<List<String>> {
         return ResponseEntity.ok(model.getMeal(bundleId).entrees.toList())
     }
 
-    @GetMapping("/orders/bundles/{bundleId}/sides")
+    @GetMapping("/bundles/{bundleId}/sides")
     fun getMealSides(@PathVariable("bundleId") bundleId: Int): ResponseEntity<List<String>> {
         return ResponseEntity.ok(model.getMeal(bundleId).sides.toList())
     }
 
-    @GetMapping("/orders/bundles/drinks")
+    @GetMapping("/bundles/drinks")
     fun getMealDrinks(@PathVariable("bundleId") bundleId: Int): ResponseEntity<List<String>> {
         return ResponseEntity.ok(model.getMeal(bundleId).drinks.toList())
     }
 
-    @PatchMapping("/orders/bundles/{bundleId}")
+    @PatchMapping("/bundles/{bundleId}")
 fun changeMealType(@PathVariable("bundleId") bundleId: Int,@RequestBody mealType: String) {
 
     model.getMeal(bundleId).setType(mealType)
 }
 
-    @PostMapping("/orders/bundles")
+    @PostMapping("/bundles")
     fun addMeal(@RequestBody request: Type?) {
         val bundleType: String = request?.type ?: "Bowl"
         model.addMeal(bundleType)
@@ -88,7 +88,7 @@ fun changeMealType(@PathVariable("bundleId") bundleId: Int,@RequestBody mealType
         println("Meal added")
     }
 
-    @DeleteMapping("/orders/bundles/{bundleId}")
+    @DeleteMapping("/bundles/{bundleId}")
     fun removeMeal(@PathVariable("bundleId") bundleId: Int) {
         if (model.size() == 1) {
             model.removeMeal(0)
@@ -100,7 +100,7 @@ fun changeMealType(@PathVariable("bundleId") bundleId: Int,@RequestBody mealType
         model.removeMeal(bundleId)
     }
 
-    @PutMapping("/orders/bundles/{bundleId}/split-sides")
+    @PutMapping("/bundles/{bundleId}/split-sides")
     fun toggleSplitSide(@PathVariable("bundleId") bundleId: Int) {
         model.getMeal(bundleId).toggleSplitSide()
     }
@@ -109,7 +109,7 @@ fun changeMealType(@PathVariable("bundleId") bundleId: Int,@RequestBody mealType
 
     //Menu Items
     //TODO: add endpoint for loadmenuitems
-    @GetMapping("/orders/{itemType}")
+    @GetMapping("/{itemType}")
     fun getMenuItems(@PathVariable("itemType") itemType: String?): ResponseEntity<List<MenuItemSummaryDto>> {
 
         val items: ArrayList<MenuItem> =  model.getMenuItems(itemType)
@@ -119,7 +119,7 @@ fun changeMealType(@PathVariable("bundleId") bundleId: Int,@RequestBody mealType
         return ResponseEntity.ok(menuItems)
     }
 
-    @GetMapping("/orders/{itemName}")
+    @GetMapping("/{itemName}")
     fun getMenuItem(@PathVariable("itemName") itemName: String): ResponseEntity<MenuItemSummaryDto?> {
 
         val item: MenuItem =  model.getMenuItem(itemName)
@@ -129,7 +129,7 @@ fun changeMealType(@PathVariable("bundleId") bundleId: Int,@RequestBody mealType
 
     }
 
-    @DeleteMapping("/orders/bundles/{bundleId}/{selectedItem}")
+    @DeleteMapping("/bundles/{bundleId}/{selectedItem}")
     fun removeItem(@PathVariable("bundleId") bundleId: Int?, @PathVariable("selectedItem") selectedItem: String?) {
         bundleId?.let {
             val typeAndName = model.getMeal(bundleId).findTypeAndName(selectedItem)
@@ -140,7 +140,7 @@ fun changeMealType(@PathVariable("bundleId") bundleId: Int,@RequestBody mealType
             else if (type == "DRINK") model.getMeal(bundleId).removeDrink(name)
         }
     }
-    @PostMapping("/orders/bundles/{bundleId}/{selectedItem}")
+    @PostMapping("/bundles/{bundleId}/{selectedItem}")
     fun addItem(@PathVariable("bundleId") bundleId: Int?, @PathVariable("selectedItem") selectedItem: String?) {
         bundleId?.let{
             val meal = model.getMeal(bundleId)
@@ -156,14 +156,14 @@ fun changeMealType(@PathVariable("bundleId") bundleId: Int,@RequestBody mealType
 
     //Order
 
-    @GetMapping("/orders/complete")
+    @GetMapping("/complete")
     fun isOrderComplete() =  model.isOrderComplete()
 
-    @GetMapping("/orders/price")
+    @GetMapping("/price")
     fun getOrderPrice() = model.total
 
 
-    @DeleteMapping("/orders")
+    @DeleteMapping("")
     fun deleteOrder() {
         model.deleteOrder()
     }
