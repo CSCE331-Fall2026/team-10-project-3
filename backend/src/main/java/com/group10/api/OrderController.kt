@@ -22,6 +22,8 @@ data class DiscountSummaryDto(
     val value: Double
 )
 
+data class Type(val type: String)
+
 
 @RestController
 //@RequestMapping("/api")
@@ -61,7 +63,7 @@ fun setDiscount(@RequestBody discount: Discount?) {
 
     @GetMapping("/orders/bundles/number")
     fun numberOfBundles (): Int = model.size()
-    
+
     @GetMapping("/orders/bundles/{bundleId}/type")
     fun getMealType(@PathVariable("bundleId") bundleId: Int) : String = model.getMeal(bundleId).type
 
@@ -88,14 +90,15 @@ fun changeMealType(@PathVariable("bundleId") bundleId: Int,@RequestBody mealType
 }
 
     @PostMapping("/orders/bundles")
-    fun addMeal(@RequestBody bundleType: String?) {
-        model.addMeal(bundleType ?: "Bowl")
-        val newMealIndex = model.size() - 1
+    fun addMeal(@RequestBody request: Type?) {
+        val bundleType: String = request?.type ?: "Bowl"
+        model.addMeal(bundleType)
+        //val newMealIndex = model.size() - 1
         println("Meal added")
     }
 
-    @DeleteMapping("/orders/bundles")
-    fun removeMeal(@RequestBody bundleId: Int) {
+    @DeleteMapping("/orders/bundles/{bundleId}")
+    fun removeMeal(@PathVariable("bundleId") bundleId: Int) {
         if (model.size() == 1) {
             model.removeMeal(0)
 
