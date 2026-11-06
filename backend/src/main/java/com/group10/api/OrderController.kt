@@ -62,6 +62,25 @@ fun setDiscount(@RequestBody discount: Discount?) {
     @GetMapping("/orders/bundles/number")
     fun numberOfBundles (): Int = model.size()
     
+    @GetMapping("/orders/bundles/{bundleId}/type")
+    fun getMealType(@PathVariable("bundleId") bundleId: Int) : String = model.getMeal(bundleId).type
+
+
+    @GetMapping("/orders/bundles/{bundleId}/entrees")
+    fun getMealEntrees(@PathVariable("bundleId") bundleId: Int): ResponseEntity<List<String>> {
+        return ResponseEntity.ok(model.getMeal(bundleId).entrees.toList())
+    }
+
+    @GetMapping("/orders/bundles/{bundleId}/sides")
+    fun getMealSides(@PathVariable("bundleId") bundleId: Int): ResponseEntity<List<String>> {
+        return ResponseEntity.ok(model.getMeal(bundleId).sides.toList())
+    }
+
+    @GetMapping("/orders/bundles/drinks")
+    fun getMealDrinks(@PathVariable("bundleId") bundleId: Int): ResponseEntity<List<String>> {
+        return ResponseEntity.ok(model.getMeal(bundleId).drinks.toList())
+    }
+
     @PatchMapping("/orders/bundles/{bundleId}")
 fun changeMealType(@PathVariable("bundleId") bundleId: Int,@RequestBody mealType: String) {
 
