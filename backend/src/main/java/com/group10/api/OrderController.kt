@@ -101,7 +101,7 @@ fun changeMealType(@PathVariable("bundleId") bundleId: Int,@RequestBody mealType
     }
 
     @PutMapping("/orders/bundles/{bundleId}/split-sides")
-    fun toggleSplitSide(@PathVariable bundleId: Int) {
+    fun toggleSplitSide(@PathVariable("bundleId") bundleId: Int) {
         model.getMeal(bundleId).toggleSplitSide()
     }
 
@@ -141,7 +141,7 @@ fun changeMealType(@PathVariable("bundleId") bundleId: Int,@RequestBody mealType
         }
     }
     @PostMapping("/orders/bundles/{bundleId}/{selectedItem}")
-    fun addItem(@PathVariable bundleId: Int?, @PathVariable selectedItem: String?) {
+    fun addItem(@PathVariable("bundleId") bundleId: Int?, @PathVariable("selectedItem") selectedItem: String?) {
         bundleId?.let{
             val meal = model.getMeal(bundleId)
 
