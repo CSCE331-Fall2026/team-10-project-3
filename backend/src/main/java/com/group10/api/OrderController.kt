@@ -15,12 +15,6 @@ data class MenuItemSummaryDto(
     val id: Int,
     val name: String
 )
-data class DiscountSummaryDto(
-    val id: Int,
-    val name: String,
-    val type: String,
-    val value: Double
-)
 
 data class Type(val type: String)
 
@@ -40,16 +34,13 @@ class OrderController {
     }
     //Discounts
     @PutMapping("/orders/discounts")
-fun setDiscount(@RequestBody discount: Discount?) {
-    discount?.let{ model.setDiscount(discount) }
+    fun setDiscount(@RequestBody discount: Discount) {
+        model.setDiscount(discount)
     }
 
     @GetMapping("/orders/discounts")
-    fun getDiscounts(): ResponseEntity<List<DiscountSummaryDto>?> {
-        val discounts = model.discounts.map { discount ->
-            DiscountSummaryDto(discount.id,discount.name,discount.type,discount.value)
-        }
-        return ResponseEntity.ok(discounts)
+    fun getDiscounts(): ResponseEntity<List<Discount>?> {
+        return ResponseEntity.ok(model.discounts)
     }
     @DeleteMapping("/orders/discounts")
     fun removeDiscount() {
