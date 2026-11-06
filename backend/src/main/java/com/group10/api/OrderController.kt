@@ -24,7 +24,7 @@ data class DiscountSummaryDto(
 
 
 @RestController
-@RequestMapping("/api")
+//@RequestMapping("/api")
 class OrderController {
 
     private val model = ServerModel()
@@ -55,16 +55,15 @@ fun setDiscount(@RequestBody discount: Discount?) {
     }
 
     //Meals/Bundles
-    @GetMapping("/orders/bundles/{bundleId}")
+    @GetMapping("/orders/bundles/{bundleId}/price")
     fun getMealPrice(@PathVariable("bundleId") bundleId: Int) = model.calculatePrice(model.getMeal(bundleId))
     // maybe add @NotBlank
 
     @GetMapping("/orders/bundles/number")
-    fun getMealNum () = model.size()
-
-
-    @PatchMapping("/orders/bundles")
-fun changeMealType(@RequestBody bundleId: Int,@RequestBody mealType: String) {
+    fun numberOfBundles (): Int = model.size()
+    
+    @PatchMapping("/orders/bundles/{bundleId}")
+fun changeMealType(@PathVariable("bundleId") bundleId: Int,@RequestBody mealType: String) {
 
     model.getMeal(bundleId).setType(mealType)
 }
