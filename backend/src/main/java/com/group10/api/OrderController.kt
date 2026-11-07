@@ -109,7 +109,7 @@ class OrderController {
     = ResponseEntity.ok(model.getMeal(bundleId).completeOrder())
 
     /**
-     * Toggles the split side status of the meal
+     * Gets split side status of a bundle (does the bundle have split sides?)
      */
     @GetMapping("/bundles/{bundleId}/split-sides")
     fun isSplitSide(@PathVariable("bundleId") bundleId: Int): ResponseEntity<Boolean>
@@ -156,48 +156,76 @@ class OrderController {
     //Meal Items
 
     //get
+
+    /**
+     * Gets a list containing all entrees in bundle
+     */
     @GetMapping("/bundles/{bundleId}/entrees")
     fun getMealEntrees(@PathVariable("bundleId") bundleId: Int): ResponseEntity<List<String>>
     = ResponseEntity.ok(model.getMeal(bundleId).entrees.toList())
 
-
+    /**
+     * Gets a list containing all sides in bundle
+     */
     @GetMapping("/bundles/{bundleId}/sides")
     fun getMealSides(@PathVariable("bundleId") bundleId: Int): ResponseEntity<List<String>>
     = ResponseEntity.ok(model.getMeal(bundleId).sides.toList())
 
-
+    /**
+     * Gets a list containing all drinks in bundle
+     */
     @GetMapping("/bundles/{bundleId}/drinks")
     fun getMealDrinks(@PathVariable("bundleId") bundleId: Int): ResponseEntity<List<String>>
     = ResponseEntity.ok(model.getMeal(bundleId).drinks.toList())
 
 
     //add
+
+    /**
+     * Adds an entree to the bundle
+     */
     @PostMapping("/bundles/{bundleId}/entrees")
     fun addMealEntree(@PathVariable("bundleId") bundleId: Int, @RequestBody request : MenuItemSummaryDto) {
         model.getMeal(bundleId).addEntree(request.name)
     }
 
+    /**
+     * Adds a side to the bundle
+     */
     @PostMapping("/bundles/{bundleId}/sides")
     fun addMealSide(@PathVariable("bundleId") bundleId: Int, @RequestBody request : MenuItemSummaryDto) {
         model.getMeal(bundleId).addSide(request.name)
     }
 
+    /**
+     * Adds a drink to the bundle
+     */
     @PostMapping("/bundles/{bundleId}/drinks")
     fun addMealDrink(@PathVariable("bundleId") bundleId: Int, @RequestBody request : MenuItemSummaryDto) {
         model.getMeal(bundleId).addDrink(request.name)
     }
 
     //delete
+
+    /**
+     * Removes an entree from the bundle
+     */
     @DeleteMapping("/bundles/{bundleId}/entrees")
     fun deleteMealEntree(@PathVariable("bundleId") bundleId: Int, @RequestBody request : MenuItemSummaryDto) {
             model.getMeal(bundleId).removeEntree(request.name)
-        }
+    }
 
+    /**
+     * Removes a side from the bundle
+     */
     @DeleteMapping("/bundles/{bundleId}/sides")
     fun deleteMealSide(@PathVariable("bundleId") bundleId: Int, @RequestBody request : MenuItemSummaryDto) {
         model.getMeal(bundleId).removeSide(request.name)
     }
 
+    /**
+     * Removes a drink from the bundle
+     */
     @DeleteMapping("/bundles/{bundleId}/drinks")
     fun deleteMealDrink(@PathVariable("bundleId") bundleId: Int, @RequestBody request : MenuItemSummaryDto) {
         model.getMeal(bundleId).removeDrink(request.name)
@@ -206,6 +234,10 @@ class OrderController {
 
 
     //Menu Items
+
+    /**
+     * Returns a list containing all menu items per type (where each item contains the item's id and name)
+     */
     @GetMapping("/{itemType}")
     fun getMenuItems(@PathVariable("itemType") itemType: String?): ResponseEntity<List<MenuItemSummaryDto>> {
 
@@ -216,6 +248,9 @@ class OrderController {
         return ResponseEntity.ok(menuItems)
     }
 
+    /**
+     * Gets a specific menu item in the order
+     */
     @GetMapping("/{itemName}")
     fun getMenuItem(@PathVariable("itemName") itemName: String): ResponseEntity<MenuItemSummaryDto?> {
 
@@ -228,6 +263,9 @@ class OrderController {
 
     //UNTESTED
     //Legacy: likely to be removed
+    /**
+     * Deletes an item from the bundle, given its name
+     */
     @DeleteMapping("/bundles/{bundleId}/{selectedItem}")
     fun removeItem(@PathVariable("bundleId") bundleId: Int?, @PathVariable("selectedItem") selectedItem: String?) {
         bundleId?.let {
@@ -242,6 +280,9 @@ class OrderController {
 
     //UNTESTED
     //Legacy: likely to be removed
+    /**
+     * Adds an item to the bundle, given its name
+     */
     @PostMapping("/bundles/{bundleId}/{selectedItem}")
     fun addItem(@PathVariable("bundleId") bundleId: Int?, @PathVariable("selectedItem") selectedItem: String?) {
         bundleId?.let{
@@ -258,18 +299,30 @@ class OrderController {
 
     //Order
 
+    /**
+     * Gets completion status of order (does the order meet all requirements?)
+     */
     @GetMapping("/complete")
     fun isOrderComplete(): ResponseEntity<Boolean> =  ResponseEntity.ok(model.isOrderComplete())
 
+    /**
+     * Returns the total price of the order
+     */
     @GetMapping("/price")
     fun getOrderPrice(): ResponseEntity<Double> = ResponseEntity.ok(model.total)
 
 
+    /**
+     * Deletes the entire order
+     */
     @DeleteMapping("")
     fun deleteOrder() {
         model.deleteOrder()
     }
 
+    /**
+     * Pushes the order to the database
+     */
     @PostMapping("")
     fun finalizeOrder() {
         try {
