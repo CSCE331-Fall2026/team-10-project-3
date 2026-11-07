@@ -9,6 +9,8 @@ import org.springframework.boot.autoconfigure.SpringBootApplication
 import org.springframework.http.ResponseEntity
 import org.springframework.web.bind.annotation.*
 import java.sql.SQLException
+import java.util.Locale
+import java.util.Locale.getDefault
 
 
 data class MenuItemSummaryDto(
@@ -16,7 +18,7 @@ data class MenuItemSummaryDto(
     val name: String?
 )
 
-data class Type(val type: String)
+data class Type(val type: String? = null)
 
 
 @RestController
@@ -74,7 +76,7 @@ class OrderController {
      * @param an body request that contains the type; if there is no body the type will automatically be a "Bowl"
      */
     @PostMapping("/bundles")
-    fun addMeal(@RequestBody request: Type?) {
+    fun addMeal(@RequestBody(required = false) request: Type?) {
         val bundleType: String = request?.type ?: "Bowl"
         model.addMeal(bundleType)
         println("Meal added")
@@ -238,10 +240,10 @@ class OrderController {
     /**
      * Gets a list containing all menu items per type (where each item contains the item's id and name)
      */
-    @GetMapping("/{itemType}")
+    @GetMapping("/types/{itemType}")
     fun getMenuItems(@PathVariable("itemType") itemType: String?): ResponseEntity<List<MenuItemSummaryDto>> {
 
-        val items: ArrayList<MenuItem> =  model.getMenuItems(itemType)
+        val items: ArrayList<MenuItem> =  model.getMenuItems(itemType?.uppercase(getDefault()))
         val menuItems =  items.map{ item->
             MenuItemSummaryDto(id = item.id, name = item.name) //Maybe add other menu item attributes
         }
@@ -251,7 +253,7 @@ class OrderController {
     /**
      * Gets a specific menu item in the order
      */
-    @GetMapping("/{itemName}")
+    @GetMapping("/items/{itemName}")
     fun getMenuItem(@PathVariable("itemName") itemName: String): ResponseEntity<MenuItemSummaryDto?> {
 
         val item: MenuItem =  model.getMenuItem(itemName)
