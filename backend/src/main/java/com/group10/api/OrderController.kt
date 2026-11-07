@@ -77,24 +77,42 @@ class OrderController {
 
     //delete
     @DeleteMapping("/bundles/{bundleId}/entrees")
-    fun deleteMealEntrees(@PathVariable("bundleId") bundleId: Int, @RequestBody request : MenuItemSummaryDto) {
+    fun deleteMealEntree(@PathVariable("bundleId") bundleId: Int, @RequestBody request : MenuItemSummaryDto) {
             model.getMeal(bundleId).removeEntree(request.name)
         }
 
 
 
     @DeleteMapping("/bundles/{bundleId}/sides")
-    fun deleteMealSides(@PathVariable("bundleId") bundleId: Int, @RequestBody request : MenuItemSummaryDto) {
+    fun deleteMealSide(@PathVariable("bundleId") bundleId: Int, @RequestBody request : MenuItemSummaryDto) {
         model.getMeal(bundleId).removeSide(request.name)
     }
 
     @DeleteMapping("/bundles/drinks")
-    fun deleteMealDrinks(@PathVariable("bundleId") bundleId: Int, @RequestBody request : MenuItemSummaryDto) {
-        model.getMeal(bundleId).removeSide(request.name)
+    fun deleteMealDrink(@PathVariable("bundleId") bundleId: Int, @RequestBody request : MenuItemSummaryDto) {
+        model.getMeal(bundleId).removeDrink(request.name)
     }
 
 
     //add
+
+    @PostMapping("/bundles/{bundleId}/entrees")
+    fun addMealEntree(@PathVariable("bundleId") bundleId: Int, @RequestBody request : MenuItemSummaryDto) {
+        model.getMeal(bundleId).addEntree(request.name)
+    }
+
+
+
+    @PostMapping("/bundles/{bundleId}/sides")
+    fun addMealSide(@PathVariable("bundleId") bundleId: Int, @RequestBody request : MenuItemSummaryDto) {
+        model.getMeal(bundleId).addSide(request.name)
+    }
+
+    @PostMapping("/bundles/drinks")
+    fun addMealDrink(@PathVariable("bundleId") bundleId: Int, @RequestBody request : MenuItemSummaryDto) {
+        model.getMeal(bundleId).addDrink(request.name)
+    }
+
 
     @PatchMapping("/bundles/{bundleId}")
 fun changeMealType(@PathVariable("bundleId") bundleId: Int,@RequestBody mealType: String) {
