@@ -32,6 +32,9 @@ class OrderController {
     fun whitePage(): ResponseEntity<String> {
         return ResponseEntity.ok("Your backend is working")
     }
+
+
+
     //Discounts
     @PutMapping("/discounts")
     fun setDiscount(@RequestBody discount: Discount) {
@@ -47,16 +50,53 @@ class OrderController {
         model.removeDiscount()
     }
 
-    //Meals/Bundles
+    //Bundle-macro (deals with bundles as a whole)
+    @GetMapping("/bundles/number")
+    fun numberOfBundles (): Int = model.size()
+
+    @PostMapping("/bundles")
+    fun addMeal(@RequestBody request: Type?) {
+        val bundleType: String = request?.type ?: "Bowl"
+        model.addMeal(bundleType)
+        println("Meal added")
+    }
+
+
+    //Specific Bundles
+
+    //Bundle-micro (deals with specific bundles)
     @GetMapping("/bundles/{bundleId}/price")
     fun getMealPrice(@PathVariable("bundleId") bundleId: Int) = model.calculatePrice(model.getMeal(bundleId))
     // maybe add @NotBlank
 
-    @GetMapping("/bundles/number")
-    fun numberOfBundles (): Int = model.size()
-
     @GetMapping("/bundles/{bundleId}/type")
     fun getMealType(@PathVariable("bundleId") bundleId: Int) : String = model.getMeal(bundleId).type
+
+    @PatchMapping("/bundles/{bundleId}")
+    fun changeMealType(@PathVariable("bundleId") bundleId: Int,@RequestBody mealType: String) {
+        model.getMeal(bundleId).setType(mealType)
+    }
+
+    @PutMapping("/bundles/{bundleId}/split-sides")
+    fun toggleSplitSide(@PathVariable("bundleId") bundleId: Int) {
+        model.getMeal(bundleId).toggleSplitSide()
+    }
+
+    @DeleteMapping("/bundles/{bundleId}")
+    fun removeMeal(@PathVariable("bundleId") bundleId: Int) {
+        if (model.size() == 1) {
+            model.removeMeal(0)
+
+            model.removeDiscount() //this line may need to be removed
+            return
+        }
+
+        model.removeMeal(bundleId)
+    }
+
+
+
+
 
 
     //get
@@ -70,9 +110,25 @@ class OrderController {
         return ResponseEntity.ok(model.getMeal(bundleId).sides.toList())
     }
 
-    @GetMapping("/bundles/drinks")
+    @GetMapping("/bundles/{bundleId}/drinks")
     fun getMealDrinks(@PathVariable("bundleId") bundleId: Int): ResponseEntity<List<String>> {
         return ResponseEntity.ok(model.getMeal(bundleId).drinks.toList())
+    }
+
+    //add
+    @PostMapping("/bundles/{bundleId}/entrees")
+    fun addMealEntree(@PathVariable("bundleId") bundleId: Int, @RequestBody request : MenuItemSummaryDto) {
+        model.getMeal(bundleId).addEntree(request.name)
+    }
+
+    @PostMapping("/bundles/{bundleId}/sides")
+    fun addMealSide(@PathVariable("bundleId") bundleId: Int, @RequestBody request : MenuItemSummaryDto) {
+        model.getMeal(bundleId).addSide(request.name)
+    }
+
+    @PostMapping("/bundles/{bundleId}/drinks")
+    fun addMealDrink(@PathVariable("bundleId") bundleId: Int, @RequestBody request : MenuItemSummaryDto) {
+        model.getMeal(bundleId).addDrink(request.name)
     }
 
     //delete
@@ -81,73 +137,19 @@ class OrderController {
             model.getMeal(bundleId).removeEntree(request.name)
         }
 
-
-
     @DeleteMapping("/bundles/{bundleId}/sides")
     fun deleteMealSide(@PathVariable("bundleId") bundleId: Int, @RequestBody request : MenuItemSummaryDto) {
         model.getMeal(bundleId).removeSide(request.name)
     }
 
-    @DeleteMapping("/bundles/drinks")
+    @DeleteMapping("/bundles/{bundleId}/drinks")
     fun deleteMealDrink(@PathVariable("bundleId") bundleId: Int, @RequestBody request : MenuItemSummaryDto) {
         model.getMeal(bundleId).removeDrink(request.name)
     }
 
 
-    //add
-
-    @PostMapping("/bundles/{bundleId}/entrees")
-    fun addMealEntree(@PathVariable("bundleId") bundleId: Int, @RequestBody request : MenuItemSummaryDto) {
-        model.getMeal(bundleId).addEntree(request.name)
-    }
-
-
-
-    @PostMapping("/bundles/{bundleId}/sides")
-    fun addMealSide(@PathVariable("bundleId") bundleId: Int, @RequestBody request : MenuItemSummaryDto) {
-        model.getMeal(bundleId).addSide(request.name)
-    }
-
-    @PostMapping("/bundles/drinks")
-    fun addMealDrink(@PathVariable("bundleId") bundleId: Int, @RequestBody request : MenuItemSummaryDto) {
-        model.getMeal(bundleId).addDrink(request.name)
-    }
-
-
-    @PatchMapping("/bundles/{bundleId}")
-fun changeMealType(@PathVariable("bundleId") bundleId: Int,@RequestBody mealType: String) {
-        model.getMeal(bundleId).setType(mealType)
-    }
-
-    @PostMapping("/bundles")
-    fun addMeal(@RequestBody request: Type?) {
-        val bundleType: String = request?.type ?: "Bowl"
-        model.addMeal(bundleType)
-        //val newMealIndex = model.size() - 1
-        println("Meal added")
-    }
-
-    @DeleteMapping("/bundles/{bundleId}")
-    fun removeMeal(@PathVariable("bundleId") bundleId: Int) {
-        if (model.size() == 1) {
-            model.removeMeal(0)
-
-            model.removeDiscount()
-            return
-        }
-
-        model.removeMeal(bundleId)
-    }
-
-    @PutMapping("/bundles/{bundleId}/split-sides")
-    fun toggleSplitSide(@PathVariable("bundleId") bundleId: Int) {
-        model.getMeal(bundleId).toggleSplitSide()
-    }
-
-    //TODO: Add endpoint for get meal???
 
     //Menu Items
-    //TODO: add endpoint for loadmenuitems
     @GetMapping("/{itemType}")
     fun getMenuItems(@PathVariable("itemType") itemType: String?): ResponseEntity<List<MenuItemSummaryDto>> {
 
@@ -168,6 +170,7 @@ fun changeMealType(@PathVariable("bundleId") bundleId: Int,@RequestBody mealType
 
     }
 
+    //Legacy: likely to be removed
     @DeleteMapping("/bundles/{bundleId}/{selectedItem}")
     fun removeItem(@PathVariable("bundleId") bundleId: Int?, @PathVariable("selectedItem") selectedItem: String?) {
         bundleId?.let {
@@ -179,6 +182,7 @@ fun changeMealType(@PathVariable("bundleId") bundleId: Int,@RequestBody mealType
             else if (type == "DRINK") model.getMeal(bundleId).removeDrink(name)
         }
     }
+    //Legacy: likely to be removed
     @PostMapping("/bundles/{bundleId}/{selectedItem}")
     fun addItem(@PathVariable("bundleId") bundleId: Int?, @PathVariable("selectedItem") selectedItem: String?) {
         bundleId?.let{
@@ -207,8 +211,7 @@ fun changeMealType(@PathVariable("bundleId") bundleId: Int,@RequestBody mealType
         model.deleteOrder()
     }
 
-    
-    @PostMapping("/orders")
+    @PostMapping("")
     fun finalizeOrder() {
         try {
             model.finalizeOrder()
