@@ -26,8 +26,9 @@ class OrderController {
     private val model = ServerModel()
 
 
-
-
+    /**
+     * Error endpoint for testing.
+     */
     @GetMapping("/error")
     fun whitePage(): ResponseEntity<String> = ResponseEntity.ok("Your backend is working")
 
@@ -35,23 +36,43 @@ class OrderController {
 
 
     //Discounts
+
+    /**
+     * Sets the discount for the order given a discount
+     *
+     * @param the discount in the form of a Discount object
+     */
     @PutMapping("/discounts")
     fun setDiscount(@RequestBody discount: Discount) {
         model.setDiscount(discount)
     }
 
+    /**
+     * Returns the current discount that the order has applied
+     */
     @GetMapping("/discounts")
     fun getDiscounts(): ResponseEntity<List<Discount>?> = ResponseEntity.ok(model.discounts)
 
+    /**
+     * Deletes the order's discount
+     */
     @DeleteMapping("/discounts")
     fun removeDiscount() {
         model.removeDiscount()
     }
 
     //Bundle-macro (deals with bundles as a whole)
+    /**
+     * Returns the number of bundles in the order
+     */
     @GetMapping("/bundles/number")
     fun numberOfBundles (): ResponseEntity<Int> = ResponseEntity.ok(model.size())
 
+    /**
+     * Adds a bundle to the order
+     *
+     * @param an body request that contains the type; if there is no body the type will automatically be a "Bowl"
+     */
     @PostMapping("/bundles")
     fun addMeal(@RequestBody request: Type?) {
         val bundleType: String = request?.type ?: "Bowl"
@@ -63,30 +84,51 @@ class OrderController {
     //Specific Bundles
 
     //Bundle-micro (deals with specific bundles)
+
+    /**
+     * Gets the cost of a specific bundle
+     */
     @GetMapping("/bundles/{bundleId}/price")
     fun getMealPrice(@PathVariable("bundleId") bundleId: Int): ResponseEntity<Double>
     = ResponseEntity.ok(model.calculatePrice(model.getMeal(bundleId)))
 
     // maybe add @NotBlank
 
+    /**
+     * Gets the type of a specific bundle (i.e. "Bowl", "Plate", "Bigger Plate")
+     */
     @GetMapping("/bundles/{bundleId}/type")
     fun getMealType(@PathVariable("bundleId") bundleId: Int) : ResponseEntity<String>
     = ResponseEntity.ok(model.getMeal(bundleId).type)
 
+    /**
+     * Gets the status of completion of a bundle (is the bundle complete)
+     */
     @GetMapping("/bundles/{bundleId}/complete")
     fun isMealComplete(@PathVariable("bundleId") bundleId: Int) : ResponseEntity<Boolean>
     = ResponseEntity.ok(model.getMeal(bundleId).completeOrder())
 
-    @PatchMapping("/bundles/{bundleId}")
-    fun changeMealType(@PathVariable("bundleId") bundleId: Int,@RequestBody mealType: String) {
-        model.getMeal(bundleId).setType(mealType)
+    /**
+     * Changes the type of a bundle (i.e. "Bowl", "Plate", "Bigger Plate")
+     *
+     * @param a required request body that specifies the type
+     */
+    @PutMapping("/bundles/{bundleId}")
+    fun changeMealType(@PathVariable("bundleId") bundleId: Int,@RequestBody request: Type) {
+        model.getMeal(bundleId).setType(request.type)
     }
 
+    /**
+     * Toggles the split side status of the bundle
+     */
     @PutMapping("/bundles/{bundleId}/split-sides")
     fun toggleSplitSide(@PathVariable("bundleId") bundleId: Int) {
         model.getMeal(bundleId).toggleSplitSide()
     }
 
+    /**
+     * Delete a specific bundle from the order
+     */
     @DeleteMapping("/bundles/{bundleId}")
     fun removeMeal(@PathVariable("bundleId") bundleId: Int) {
         if (model.size() == 1) {
@@ -176,6 +218,7 @@ class OrderController {
 
     }
 
+    //UNTESTED
     //Legacy: likely to be removed
     @DeleteMapping("/bundles/{bundleId}/{selectedItem}")
     fun removeItem(@PathVariable("bundleId") bundleId: Int?, @PathVariable("selectedItem") selectedItem: String?) {
@@ -188,6 +231,8 @@ class OrderController {
             else if (type == "DRINK") model.getMeal(bundleId).removeDrink(name)
         }
     }
+
+    //UNTESTED
     //Legacy: likely to be removed
     @PostMapping("/bundles/{bundleId}/{selectedItem}")
     fun addItem(@PathVariable("bundleId") bundleId: Int?, @PathVariable("selectedItem") selectedItem: String?) {
@@ -228,9 +273,5 @@ class OrderController {
             e.printStackTrace()
         }
     }
-
-
-
-    //TODO: add endpoints that pertain to bundle and meal validity, etc
 
 }
