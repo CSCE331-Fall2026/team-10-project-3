@@ -28,6 +28,16 @@ This section goes through what each endpoint does and how it works.
 - **Description:** Deletes the entire order.
 
 ---
+
+### **`/orders/error`**
+**`GET`:**
+
+- **Description:** Error endpoint for testing if backend is running.
+
+- **Return Body:** "Your backend is working"
+
+---
+
 ### **`/orders/complete`**
 **`GET`:**
 
