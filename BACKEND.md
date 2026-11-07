@@ -38,16 +38,22 @@ This section goes through what each endpoint does and how it works.
 
 ---
 
-### **`/orders/complete`**
+### **`/orders`**
 **`GET`:**
 
 - **Description:** Gets completion status of order (does the order meet all requirements?).
 
-- **Return Body:** Boolean
+- **Return Body:**
+```json
+{
+  "complete" : Boolean,
+  "price": Double
+}
+```
 
 ---
 
-### **`/orders/price`**
+### **`/orders`**
 **`GET`:**
 
 - **Description:** Gets the total price of the order.

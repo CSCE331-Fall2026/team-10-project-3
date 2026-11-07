@@ -20,6 +20,8 @@ data class MenuItemSummaryDto(
 
 data class Type(val type: String? = null)
 
+data class Order(val complete: Boolean, val price: Double)
+
 
 @RestController
 @RequestMapping("/orders")
@@ -315,18 +317,12 @@ class OrderController {
     //Order
 
     /**
-     * Gets completion status of order (does the order meet all requirements?)
+     * Gets completion status (does the order meet all requirements?) and the total price of the order
      */
-    @GetMapping("/complete")
-    fun isOrderComplete(): ResponseEntity<Boolean> =  ResponseEntity.ok(model.isOrderComplete())
-
-    /**
-     * Gets the total price of the order
-     */
-    @GetMapping("/price")
-    fun getOrderPrice(): ResponseEntity<Double> = ResponseEntity.ok(model.total)
-
-
+    @GetMapping("")
+    fun getOrderInformation():ResponseEntity<Order> {
+        return ResponseEntity.ok(Order(model.isOrderComplete,model.total))
+    }
     /**
      * Deletes the entire order
      */
