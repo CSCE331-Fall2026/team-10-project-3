@@ -41,12 +41,12 @@ This section goes through what each endpoint does and how it works.
 
 ---
 
-### **`/orders/error`**
+### **`/orders/health`**
 **`GET`:**
 
-- **Description:** Error endpoint for testing if backend is running.
+- **Description:** Health endpoint for testing if backend is running.
 
-- **Return Body:** "Your backend is working"
+- **Return Body:** "The backend is working"
 
 ---
 

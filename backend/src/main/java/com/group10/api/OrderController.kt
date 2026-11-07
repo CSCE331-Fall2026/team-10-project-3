@@ -33,8 +33,8 @@ class OrderController {
     /**
      * Error endpoint for testing.
      */
-    @GetMapping("/error")
-    fun whitePage(): ResponseEntity<String> = ResponseEntity.ok("Your backend is working")
+    @GetMapping("/health")
+    fun whitePage(): ResponseEntity<String> = ResponseEntity.ok("The backend is working")
 
 
 
