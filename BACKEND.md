@@ -18,6 +18,17 @@ This section goes through what each endpoint does and how it works.
 ---
 
 ### **`/orders`**
+
+**`GET`:**
+
+- **Description:** Gets completion status (does the order meet all requirements?) and the total price of the order.
+- **Return Body:**
+```json
+{
+  "complete" : Boolean,
+  "price": Double
+}
+```
 **`POST`:** 
 
 - **Description:** Pushes the order to the database.
@@ -38,29 +49,6 @@ This section goes through what each endpoint does and how it works.
 
 ---
 
-### **`/orders`**
-**`GET`:**
-
-- **Description:** Gets completion status of order (does the order meet all requirements?).
-
-- **Return Body:**
-```json
-{
-  "complete" : Boolean,
-  "price": Double
-}
-```
-
----
-
-### **`/orders`**
-**`GET`:**
-
-- **Description:** Gets the total price of the order.
-
-- **Return Body:** Double
-
----
 
 ### **`/orders/item/{itemName}`**
 _**UNTESTED:** This is a legacy endpoint that is likely to be deleted unless requested otherwise._
@@ -72,8 +60,8 @@ _**UNTESTED:** This is a legacy endpoint that is likely to be deleted unless req
 - **Return Body:**  
 ```json
 {
-  "id" : [int],
-  "name": [name of item]
+  "id" : Int,
+  "name": String
 }
 ```
 ---
@@ -87,8 +75,8 @@ _**UNTESTED:** This is a legacy endpoint that is likely to be deleted unless req
 - **Return Body:**  A list of items in this format:
 ```json
 {
-  "id" : [int],
-  "name": [name of item]
+  "id" : Int,
+  "name": String
 }
 ```
 ---
@@ -119,7 +107,7 @@ _**UNTESTED:** This is a legacy endpoint that is likely to be deleted unless req
 - **Request Body:** This is not required. If there is no body, it will automatically be set to "Bowl"
 ```json
   {
-  "type" : [order type (i.e. "Bowl","Plate", "Bigger Plate")]
+  "type" : String (i.e. "Bowl","Plate", "Bigger Plate")
   }
 ```
 
@@ -166,7 +154,7 @@ _**UNTESTED:** This is a legacy endpoint that is likely to be deleted unless req
 - **Request Body:**
 ```json 
 {
-  "type" : [order type (i.e. "Bowl","Plate", "Bigger Plate")]
+  "type" : String (i.e. "Bowl","Plate", "Bigger Plate")
 }
 ```
 ---
@@ -209,8 +197,8 @@ _**UNTESTED:** This is a legacy endpoint that is likely to be deleted unless req
 - **Request Body:** Either can be excluded (as of now, only name is used).
 ```json 
 {
-  "id" : [int],
-  "name": [name of item]
+  "id" : Int,
+  "name": String
 }
 ```
 
@@ -220,8 +208,8 @@ _**UNTESTED:** This is a legacy endpoint that is likely to be deleted unless req
 - **Request Body:** Either can be excluded (as of now, only name is used).
 ```json 
 {
-  "id" : [int],
-  "name": [name of item]
+  "id" : Int,
+  "name": String
 }
 ```
 
@@ -255,8 +243,8 @@ _**UNTESTED:** This is a legacy endpoint that is likely to be deleted unless req
 - **Request Body:** Either can be excluded (as of now, only name is used).
 ```json 
 {
-  "id" : [int],
-  "name": [name of item]
+  "id" : Int,
+  "name": String
 }
 ```
 ---
@@ -277,8 +265,8 @@ _**UNTESTED:** This is a legacy endpoint that is likely to be deleted unless req
 - **Request Body:** Either can be excluded (as of now, only name is used).
 ```json
 {
-  "id" : [int],
-  "name": [name of item]
+  "id" : Int,
+  "name": String
 }
 ```
 
@@ -299,8 +287,8 @@ _**UNTESTED:** This is a legacy endpoint that is likely to be deleted unless req
 - **Request Body:** Either can be excluded (as of now, only name is used).
 ```json
 {
-  "id" : [int],
-  "name": [name of item]
+  "id" : Int,
+  "name": String
 }
 ```
 
@@ -310,8 +298,8 @@ _**UNTESTED:** This is a legacy endpoint that is likely to be deleted unless req
 - **Request Body:** Either can be excluded (as of now, only name is used).
 ```json
 {
-  "id" : [int],
-  "name": [name of item]
+  "id" : Int,
+  "name": String
 }
 ```
 
