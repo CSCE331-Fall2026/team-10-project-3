@@ -109,6 +109,14 @@ class OrderController {
     = ResponseEntity.ok(model.getMeal(bundleId).completeOrder())
 
     /**
+     * Toggles the split side status of the meal
+     */
+    @GetMapping("/bundles/{bundleId}/split-sides")
+    fun isSplitSide(@PathVariable("bundleId") bundleId: Int): ResponseEntity<Boolean>
+    = ResponseEntity.ok(model.getMeal(bundleId).isSplitSide)
+
+
+    /**
      * Changes the type of a bundle (i.e. "Bowl", "Plate", "Bigger Plate")
      *
      * @param a required request body that specifies the type
