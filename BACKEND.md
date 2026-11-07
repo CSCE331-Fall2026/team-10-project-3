@@ -241,7 +241,7 @@ _**UNTESTED:** This is a legacy endpoint that is likely to be deleted unless req
 }
 ```
 ---
-### **`/orders/bundles/{bundleId}/entrees/complete`**
+### **`/orders/bundles/{bundleId}/sides/complete`**
 - **Path Variable:** Gets a boolean denoting whether the sides have reached or exceeded their upper limit.
 
 
