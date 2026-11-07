@@ -33,7 +33,7 @@ This section goes through what each endpoint does and how it works.
 
 - **Description:** Gets completion status of order (does the order meet all requirements?).
 
-- **Return Body:** Boolean [add proper body]
+- **Return Body:** Boolean
 
 ---
 
@@ -42,26 +42,39 @@ This section goes through what each endpoint does and how it works.
 
 - **Description:** Gets the total price of the order.
 
-- **Return Body:** Double [add proper body]
+- **Return Body:** Double
 
 ---
 
 ### **`/orders/item/{itemName}`**
+_**UNTESTED:** This is a legacy endpoint that is likely to be deleted unless requested otherwise._
+
 **`GET`:**
 - **Path Variable:** The name of the menu item being returned.
 - **Description:** Gets a specific menu item in the order.
 
-- **Return Body:** MenuItemSummaryDto [add proper body]
-
+- **Return Body:**  
+```json
+{
+  "id" : [int],
+  "name": [name of item]
+}
+```
 ---
 ### **`/orders/types/{itemType}`**
+
 **`GET`:**
 
 - **Path Variable:** The name of the menu item being returned.
 - **Description:** Gets a list containing all menu items per type (where each item contains the item's id and name).
 
-- **Return Body:** MenuItemSummaryDto [add proper body]
-
+- **Return Body:**  A list of items in this format:
+```json
+{
+  "id" : [int],
+  "name": [name of item]
+}
+```
 ---
 
 ### **`/orders/discounts`**
@@ -87,12 +100,12 @@ This section goes through what each endpoint does and how it works.
 **`POST`:**
 
 - **Description:** Adds a bundle to the order.
-- **Request Body:** [add proper body]
-
-
-**`DELETE`:**
-
-- **Description:** Deletes the entire order.
+- **Request Body:** This is not required. If there is no body, it will automatically be set to "Bowl"
+```json
+  {
+  "type" : [order type (i.e. "Bowl","Plate", "Bigger Plate")]
+  }
+```
 
 ---
 
@@ -101,7 +114,7 @@ This section goes through what each endpoint does and how it works.
 
 - **Description:** Gets the number of bundles in the order.
 
-- **Return Body:** Int [add proper body]
+- **Return Body:** Int 
 
 ---
 ### **`/orders/bundles/{bundleId}`**
@@ -121,7 +134,7 @@ This section goes through what each endpoint does and how it works.
 
 - **Description:** Gets the cost of a specific bundle.
 
-- **Return Body:** Double [add proper body]
+- **Return Body:** Double
 
 ---
 ### **`/orders/bundles/{bundleId}/type`**
@@ -130,11 +143,16 @@ This section goes through what each endpoint does and how it works.
 **`GET`:**
 - **Description:** Gets the type of a specific bundle (i.e. "Bowl", "Plate", "Bigger Plate").
 
-- **Return Body:** String [add proper body]
+- **Return Body:** String
 
 **`PUT`:**
 - **Description:** Changes the type of a bundle (i.e. "Bowl", "Plate", "Bigger Plate").
-- **Request Body:** [add proper body]
+- **Request Body:**
+```json 
+{
+  "type" : [order type (i.e. "Bowl","Plate", "Bigger Plate")]
+}
+```
 ---
 ### **`/orders/bundles/{bundleId}/complete`**
 - **Path Variable:** The index assigned to the specific bundle.
@@ -143,7 +161,7 @@ This section goes through what each endpoint does and how it works.
 
 - **Description:** Gets the status of completion of a bundle (is the bundle complete).
 
-- **Return Body:** Boolean [add proper body]
+- **Return Body:** Boolean 
 
 ---
 ### **`/orders/bundles/{bundleId}/split-sides`**
@@ -153,7 +171,7 @@ This section goes through what each endpoint does and how it works.
 
 - **Description:** Gets split side status of a bundle (does the bundle have split sides?).
 
-- **Return Body:** Double [add proper body]
+- **Return Body:** Double 
 
 **`PUT`:**
 
@@ -171,12 +189,24 @@ This section goes through what each endpoint does and how it works.
 **`POST`:**
 
 - **Description:** Adds an entree to the bundle.
-- **Request Body:** [add proper body]
+- **Request Body:** Either can be excluded (as of now, only name is used).
+```json 
+{
+  "id" : [int],
+  "name": [name of item]
+}
+```
 
 **`DELETE`:**
 
 - **Description:** Removes an entree from the bundle.
-- **Request Body:** [add proper body]
+- **Request Body:** Either can be excluded (as of now, only name is used).
+```json 
+{
+  "id" : [int],
+  "name": [name of item]
+}
+```
 
 ---
 ### **`/orders/bundles/{bundleId}/sides`**
@@ -190,12 +220,25 @@ This section goes through what each endpoint does and how it works.
 **`POST`:**
 
 - **Description:** Adds a side to the bundle.
-- **Request Body:** [add proper body]
+- **Request Body:** 
+- **Request Body:** Either can be excluded (as of now, only name is used).
+```json 
+{
+  "id" : [int],
+  "name": [name of item]
+}
+```
 
 **`DELETE`:**
 
 - **Description:** Removes a side from the bundle.
-- **Request Body:** [add proper body]
+- **Request Body:** Either can be excluded (as of now, only name is used).
+```json
+{
+  "id" : [int],
+  "name": [name of item]
+}
+```
 
 ---
 
@@ -210,16 +253,28 @@ This section goes through what each endpoint does and how it works.
 **`POST`:**
 
 - **Description:** Adds a drink to the bundle.
-- **Request Body:** [add proper body]
+- **Request Body:** Either can be excluded (as of now, only name is used).
+```json
+{
+  "id" : [int],
+  "name": [name of item]
+}
+```
 
 **`DELETE`:**
 
 - **Description:** Removes a drink from the bundle.
-- **Request Body:** [add proper body]
+- **Request Body:** Either can be excluded (as of now, only name is used).
+```json
+{
+  "id" : [int],
+  "name": [name of item]
+}
+```
 
 ---
 ### **`/orders/bundles/{bundleId}/{selectedItem}`** 
-_These are legacy endpoints that are likely to be deleted, unless requested otherwise._
+_**UNTESTED:** These are legacy endpoints that are likely to be deleted unless requested otherwise._
 - **Path Variable:** The index assigned to the specific bundle.
 - **Path Variable:** The name of the selected item.
 
