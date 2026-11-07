@@ -48,7 +48,7 @@ class OrderController {
     }
 
     /**
-     * Returns the current discount that the order has applied
+     * Gets the current discount that the order has applied
      */
     @GetMapping("/discounts")
     fun getDiscounts(): ResponseEntity<List<Discount>?> = ResponseEntity.ok(model.discounts)
@@ -63,7 +63,7 @@ class OrderController {
 
     //Bundle-macro (deals with bundles as a whole)
     /**
-     * Returns the number of bundles in the order
+     * Gets the number of bundles in the order
      */
     @GetMapping("/bundles/number")
     fun numberOfBundles (): ResponseEntity<Int> = ResponseEntity.ok(model.size())
@@ -236,7 +236,7 @@ class OrderController {
     //Menu Items
 
     /**
-     * Returns a list containing all menu items per type (where each item contains the item's id and name)
+     * Gets a list containing all menu items per type (where each item contains the item's id and name)
      */
     @GetMapping("/{itemType}")
     fun getMenuItems(@PathVariable("itemType") itemType: String?): ResponseEntity<List<MenuItemSummaryDto>> {
@@ -306,7 +306,7 @@ class OrderController {
     fun isOrderComplete(): ResponseEntity<Boolean> =  ResponseEntity.ok(model.isOrderComplete())
 
     /**
-     * Returns the total price of the order
+     * Gets the total price of the order
      */
     @GetMapping("/price")
     fun getOrderPrice(): ResponseEntity<Double> = ResponseEntity.ok(model.total)
