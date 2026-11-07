@@ -29,9 +29,8 @@ class OrderController {
 
 
     @GetMapping("/error")
-    fun whitePage(): ResponseEntity<String> {
-        return ResponseEntity.ok("Your backend is working")
-    }
+    fun whitePage(): ResponseEntity<String> = ResponseEntity.ok("Your backend is working")
+
 
 
 
@@ -42,9 +41,8 @@ class OrderController {
     }
 
     @GetMapping("/discounts")
-    fun getDiscounts(): ResponseEntity<List<Discount>?> {
-        return ResponseEntity.ok(model.discounts)
-    }
+    fun getDiscounts(): ResponseEntity<List<Discount>?> = ResponseEntity.ok(model.discounts)
+
     @DeleteMapping("/discounts")
     fun removeDiscount() {
         model.removeDiscount()
@@ -52,7 +50,7 @@ class OrderController {
 
     //Bundle-macro (deals with bundles as a whole)
     @GetMapping("/bundles/number")
-    fun numberOfBundles (): Int = model.size()
+    fun numberOfBundles (): ResponseEntity<Int> = ResponseEntity.ok(model.size())
 
     @PostMapping("/bundles")
     fun addMeal(@RequestBody request: Type?) {
@@ -66,11 +64,16 @@ class OrderController {
 
     //Bundle-micro (deals with specific bundles)
     @GetMapping("/bundles/{bundleId}/price")
-    fun getMealPrice(@PathVariable("bundleId") bundleId: Int) = model.calculatePrice(model.getMeal(bundleId))
+    fun getMealPrice(@PathVariable("bundleId") bundleId: Int): ResponseEntity<Double>
+    = ResponseEntity.ok(model.calculatePrice(model.getMeal(bundleId)))
+
     // maybe add @NotBlank
 
     @GetMapping("/bundles/{bundleId}/type")
-    fun getMealType(@PathVariable("bundleId") bundleId: Int) : String = model.getMeal(bundleId).type
+    fun getMealType(@PathVariable("bundleId") bundleId: Int) : ResponseEntity<String>
+    = ResponseEntity.ok(model.getMeal(bundleId).type)
+
+    
 
     @PatchMapping("/bundles/{bundleId}")
     fun changeMealType(@PathVariable("bundleId") bundleId: Int,@RequestBody mealType: String) {
@@ -98,22 +101,23 @@ class OrderController {
 
 
 
+    //Meal Items
 
     //get
     @GetMapping("/bundles/{bundleId}/entrees")
-    fun getMealEntrees(@PathVariable("bundleId") bundleId: Int): ResponseEntity<List<String>> {
-        return ResponseEntity.ok(model.getMeal(bundleId).entrees.toList())
-    }
+    fun getMealEntrees(@PathVariable("bundleId") bundleId: Int): ResponseEntity<List<String>>
+    = ResponseEntity.ok(model.getMeal(bundleId).entrees.toList())
+
 
     @GetMapping("/bundles/{bundleId}/sides")
-    fun getMealSides(@PathVariable("bundleId") bundleId: Int): ResponseEntity<List<String>> {
-        return ResponseEntity.ok(model.getMeal(bundleId).sides.toList())
-    }
+    fun getMealSides(@PathVariable("bundleId") bundleId: Int): ResponseEntity<List<String>>
+    = ResponseEntity.ok(model.getMeal(bundleId).sides.toList())
+
 
     @GetMapping("/bundles/{bundleId}/drinks")
-    fun getMealDrinks(@PathVariable("bundleId") bundleId: Int): ResponseEntity<List<String>> {
-        return ResponseEntity.ok(model.getMeal(bundleId).drinks.toList())
-    }
+    fun getMealDrinks(@PathVariable("bundleId") bundleId: Int): ResponseEntity<List<String>>
+    = ResponseEntity.ok(model.getMeal(bundleId).drinks.toList())
+
 
     //add
     @PostMapping("/bundles/{bundleId}/entrees")
@@ -200,10 +204,10 @@ class OrderController {
     //Order
 
     @GetMapping("/complete")
-    fun isOrderComplete() =  model.isOrderComplete()
+    fun isOrderComplete(): ResponseEntity<Boolean> =  ResponseEntity.ok(model.isOrderComplete())
 
     @GetMapping("/price")
-    fun getOrderPrice() = model.total
+    fun getOrderPrice(): ResponseEntity<Double> = ResponseEntity.ok(model.total)
 
 
     @DeleteMapping("")
