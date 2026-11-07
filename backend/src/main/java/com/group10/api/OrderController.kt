@@ -73,7 +73,9 @@ class OrderController {
     fun getMealType(@PathVariable("bundleId") bundleId: Int) : ResponseEntity<String>
     = ResponseEntity.ok(model.getMeal(bundleId).type)
 
-    
+    @GetMapping("/bundles/{bundleId}/complete")
+    fun isMealComplete(@PathVariable("bundleId") bundleId: Int) : ResponseEntity<Boolean>
+    = ResponseEntity.ok(model.getMeal(bundleId).completeOrder())
 
     @PatchMapping("/bundles/{bundleId}")
     fun changeMealType(@PathVariable("bundleId") bundleId: Int,@RequestBody mealType: String) {
