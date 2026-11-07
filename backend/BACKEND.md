@@ -1,6 +1,19 @@
-# Endpoints
-This file contains a summary of what each endpoint does.
+# Backend 
+This file explains how to run the backend locally and summarizes what each endpoint does.
 
+---
+## How to Run:
+
+Install Maven; then, from the root repo, run this in the terminal:
+```shell
+mvn clean spring-boot:run
+```
+For local running, use: `localhost:8081`.
+
+---
+## Endpoints
+
+This section goes through what each endpoint does and how it works.
 
 ---
 
