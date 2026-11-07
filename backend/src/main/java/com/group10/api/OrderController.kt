@@ -12,8 +12,8 @@ import java.sql.SQLException
 
 
 data class MenuItemSummaryDto(
-    val id: Int,
-    val name: String
+    val id: Int?,
+    val name: String?
 )
 
 data class Type(val type: String)
@@ -59,6 +59,7 @@ class OrderController {
     fun getMealType(@PathVariable("bundleId") bundleId: Int) : String = model.getMeal(bundleId).type
 
 
+    //get
     @GetMapping("/bundles/{bundleId}/entrees")
     fun getMealEntrees(@PathVariable("bundleId") bundleId: Int): ResponseEntity<List<String>> {
         return ResponseEntity.ok(model.getMeal(bundleId).entrees.toList())
@@ -74,11 +75,31 @@ class OrderController {
         return ResponseEntity.ok(model.getMeal(bundleId).drinks.toList())
     }
 
+    //delete
+    @DeleteMapping("/bundles/{bundleId}/entrees")
+    fun deleteMealEntrees(@PathVariable("bundleId") bundleId: Int, @RequestBody request : MenuItemSummaryDto) {
+            model.getMeal(bundleId).removeEntree(request.name)
+        }
+
+
+
+    @DeleteMapping("/bundles/{bundleId}/sides")
+    fun deleteMealSides(@PathVariable("bundleId") bundleId: Int, @RequestBody request : MenuItemSummaryDto) {
+        model.getMeal(bundleId).removeSide(request.name)
+    }
+
+    @DeleteMapping("/bundles/drinks")
+    fun deleteMealDrinks(@PathVariable("bundleId") bundleId: Int, @RequestBody request : MenuItemSummaryDto) {
+        model.getMeal(bundleId).removeSide(request.name)
+    }
+
+
+    //add
+
     @PatchMapping("/bundles/{bundleId}")
 fun changeMealType(@PathVariable("bundleId") bundleId: Int,@RequestBody mealType: String) {
-
-    model.getMeal(bundleId).setType(mealType)
-}
+        model.getMeal(bundleId).setType(mealType)
+    }
 
     @PostMapping("/bundles")
     fun addMeal(@RequestBody request: Type?) {
