@@ -181,6 +181,19 @@ class OrderController {
     = ResponseEntity.ok(model.getMeal(bundleId).drinks.toList())
 
 
+    /**
+     * Gets a boolean denoting whether the entrees have reached or exceeded their upper limit
+     */
+    @GetMapping("/bundles/{bundleId}/entrees/complete")
+    fun completeEntrees(@PathVariable("bundleId") bundleId: Int): ResponseEntity<Boolean>
+            = ResponseEntity.ok(model.getMeal(bundleId).fullEntrees())
+
+    /**
+     * Gets a boolean denoting whether the sides have reached or exceeded their upper limit
+     */
+    @GetMapping("/bundles/{bundleId}/sides/complete")
+    fun completeSides(@PathVariable("bundleId") bundleId: Int): ResponseEntity<Boolean>
+            = ResponseEntity.ok(model.getMeal(bundleId).fullSides())
     //add
 
     /**

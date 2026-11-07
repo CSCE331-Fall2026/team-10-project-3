@@ -184,6 +184,7 @@ _**UNTESTED:** This is a legacy endpoint that is likely to be deleted unless req
 **`GET`:**
 
 - **Description:** Gets a list containing all entrees in bundle.
+- **Return Body:** [String]
 
 
 **`POST`:**
@@ -209,12 +210,26 @@ _**UNTESTED:** This is a legacy endpoint that is likely to be deleted unless req
 ```
 
 ---
+
+### **`/orders/bundles/{bundleId}/entrees/complete`**
+- **Path Variable:** Gets a boolean denoting whether the entrees have reached or exceeded their upper limit.
+
+
+**`GET`:**
+
+- **Description:** Gets a list containing all entrees in bundle.
+- **Return Body:** Boolean
+
+
+---
+
 ### **`/orders/bundles/{bundleId}/sides`**
 - **Path Variable:** The index assigned to the specific bundle.
 
 **`GET`:**
 
 - **Description:** Gets a list containing all sides in bundle.
+- **Return Body:** [String]
 
 
 **`POST`:**
@@ -228,7 +243,18 @@ _**UNTESTED:** This is a legacy endpoint that is likely to be deleted unless req
   "name": [name of item]
 }
 ```
+---
+### **`/orders/bundles/{bundleId}/entrees/complete`**
+- **Path Variable:** Gets a boolean denoting whether the sides have reached or exceeded their upper limit.
 
+
+**`GET`:**
+
+- **Description:** Gets a list containing all sides in bundle.
+- **Return Body:** Boolean
+
+
+---
 **`DELETE`:**
 
 - **Description:** Removes a side from the bundle.
@@ -248,6 +274,7 @@ _**UNTESTED:** This is a legacy endpoint that is likely to be deleted unless req
 **`GET`:**
 
 - **Description:** Gets a list containing all drinks in bundle.
+- **Return Body:** [String]
 
 
 **`POST`:**
