@@ -21,12 +21,13 @@ This section goes through what each endpoint does and how it works.
 
 **`GET`:**
 
-- **Description:** Gets completion status (does the order meet all requirements?) and the total price of the order.
+- **Description:** Gets completion status (does the order meet all requirements?), the total price of the order, and the number of bundles.
 - **Return Body:**
 ```json
 {
   "complete" : Boolean,
-  "price": Double
+  "price": Double,
+  "size": Int
 }
 ```
 **`POST`:** 
@@ -113,14 +114,6 @@ _**UNTESTED:** This is a legacy endpoint that is likely to be deleted unless req
 
 ---
 
-### **`/orders/bundles/number`**
-**`GET`:**
-
-- **Description:** Gets the number of bundles in the order.
-
-- **Return Body:** Int 
-
----
 ### **`/orders/bundles/{bundleId}`**
 - **Path Variable:** The index assigned to the specific bundle.
 

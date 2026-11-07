@@ -20,7 +20,7 @@ data class MenuItemSummaryDto(
 
 data class Type(val type: String? = null)
 
-data class Order(val complete: Boolean, val price: Double)
+data class Order(val complete: Boolean, val price: Double, val size: Int)
 
 
 @RestController
@@ -66,11 +66,6 @@ class OrderController {
     }
 
     //Bundle-macro (deals with bundles as a whole)
-    /**
-     * Gets the number of bundles in the order
-     */
-    @GetMapping("/bundles/number")
-    fun numberOfBundles (): ResponseEntity<Int> = ResponseEntity.ok(model.size())
 
     /**
      * Adds a bundle to the order
@@ -317,11 +312,11 @@ class OrderController {
     //Order
 
     /**
-     * Gets completion status (does the order meet all requirements?) and the total price of the order
+     * Gets completion status (does the order meet all requirements?), the number of bundles, and the total price of the order
      */
     @GetMapping("")
     fun getOrderInformation():ResponseEntity<Order> {
-        return ResponseEntity.ok(Order(model.isOrderComplete,model.total))
+        return ResponseEntity.ok(Order(model.isOrderComplete,model.total,model.size()))
     }
     /**
      * Deletes the entire order
