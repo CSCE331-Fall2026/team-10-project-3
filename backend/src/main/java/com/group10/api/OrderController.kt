@@ -53,7 +53,7 @@ class OrderController {
      * Gets the current discount that the order has applied
      */
     @GetMapping("/discounts")
-    fun getDiscounts(): ResponseEntity<List<Discount>?> = ResponseEntity.ok(model.discounts)
+    fun getDiscounts(): ResponseEntity<Discount?> = ResponseEntity.ok(model.selectedDiscount)
 
     /**
      * Deletes the order's discount
