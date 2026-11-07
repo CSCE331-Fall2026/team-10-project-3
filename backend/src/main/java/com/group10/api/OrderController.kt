@@ -123,7 +123,7 @@ class OrderController {
      *
      * @param a required request body that specifies the type
      */
-    @PutMapping("/bundles/{bundleId}")
+    @PutMapping("/bundles/{bundleId}/type")
     fun changeMealType(@PathVariable("bundleId") bundleId: Int,@RequestBody request: Type) {
         model.getMeal(bundleId).setType(request.type)
     }

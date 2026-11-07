@@ -46,7 +46,7 @@ This section goes through what each endpoint does and how it works.
 
 ---
 
-### **`/orders/{itemName}`**
+### **`/orders/item/{itemName}`**
 **`GET`:**
 - **Path Variable:** The name of the menu item being returned.
 - **Description:** Gets a specific menu item in the order.
@@ -54,7 +54,7 @@ This section goes through what each endpoint does and how it works.
 - **Return Body:** MenuItemSummaryDto [add proper body]
 
 ---
-### **`/orders/{itemType}`**
+### **`/orders/types/{itemType}`**
 **`GET`:**
 
 - **Path Variable:** The name of the menu item being returned.
@@ -107,9 +107,6 @@ This section goes through what each endpoint does and how it works.
 ### **`/orders/bundles/{bundleId}`**
 - **Path Variable:** The index assigned to the specific bundle.
 
-**`PUT`:**
-- **Description:** Changes the type of a bundle (i.e. "Bowl", "Plate", "Bigger Plate").
-- **Request Body:** [add proper body]
 
 **`DELETE`:**
 
@@ -135,6 +132,9 @@ This section goes through what each endpoint does and how it works.
 
 - **Return Body:** String [add proper body]
 
+**`PUT`:**
+- **Description:** Changes the type of a bundle (i.e. "Bowl", "Plate", "Bigger Plate").
+- **Request Body:** [add proper body]
 ---
 ### **`/orders/bundles/{bundleId}/complete`**
 - **Path Variable:** The index assigned to the specific bundle.
