@@ -66,12 +66,12 @@ _**UNTESTED:** This is a legacy endpoint that is likely to be deleted unless req
 }
 ```
 ---
-### **`/orders/types/{itemType}`**
+### **`/orders/load/{itemType}`**
 
 **`GET`:**
 
-- **Path Variable:** The name of the menu item being returned.
-- **Description:** Gets a list containing all menu items per type (where each item contains the item's id and name); note that itemType must be: "ENTREE", "SIDE", "DRINK".
+- **Path Variable:** The type of the menu items being returned.
+- **Description:** Gets a list containing all menu items of the given type (where each item contains the item's id and name); note that itemType must be: "ENTREE", "SIDE", "DRINK" (not case-sensitive).
 
 - **Return Body:**  A list of items in this format:
 ```json
