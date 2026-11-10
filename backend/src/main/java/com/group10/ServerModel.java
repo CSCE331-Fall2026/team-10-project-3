@@ -372,7 +372,7 @@ public class ServerModel {
      *
      * @return an int denoting the number of meals in the order.
      */
-    public int size() {
+    public int getMaxIndex() {
         return maxIndex;
     }
 

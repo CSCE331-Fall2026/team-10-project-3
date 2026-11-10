@@ -4,12 +4,9 @@ package com.group10.api
 import com.group10.Discount
 import com.group10.MenuItem
 import com.group10.ServerModel
-import org.apache.coyote.Response
-import org.springframework.boot.autoconfigure.SpringBootApplication
 import org.springframework.http.ResponseEntity
 import org.springframework.web.bind.annotation.*
 import java.sql.SQLException
-import java.util.Locale
 import java.util.Locale.getDefault
 
 
@@ -79,10 +76,10 @@ class OrderController {
      * @param an body request that contains the type; if there is no body the type will automatically be a "Bowl"
      */
     @PostMapping("/bundles")
-    fun addMeal(@RequestBody(required = false) request: Type?) {
+    fun addMeal(@RequestBody(required = false) request: Type?): ResponseEntity<Int> {
         val bundleType: String = request?.type ?: "Bowl"
         model.addMeal(bundleType)
-        println("Meal added")
+        return ResponseEntity.ok(model.maxIndex - 1)
     }
 
 
@@ -144,7 +141,7 @@ class OrderController {
      */
     @DeleteMapping("/bundles/{bundleId}")
     fun removeMeal(@PathVariable("bundleId") bundleId: Int) {
-        if (model.size() == 1) {
+        if (model.maxIndex == 1) {
             model.removeMeal(0)
 
             model.removeDiscount() //this line may need to be removed
@@ -322,7 +319,7 @@ class OrderController {
      */
     @GetMapping("")
     fun getOrderInformation():ResponseEntity<Order> {
-        return ResponseEntity.ok(Order(model.isOrderComplete,model.total,model.size()))
+        return ResponseEntity.ok(Order(model.isOrderComplete,model.total,model.maxIndex))
     }
     /**
      * Deletes the entire order
