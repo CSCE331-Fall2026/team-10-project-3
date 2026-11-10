@@ -65,6 +65,12 @@ class OrderController {
         model.removeDiscount()
     }
 
+    /**
+     * Gets all available discounts
+     */
+    @GetMapping("/discounts/load")
+    fun loadDiscounts(): ResponseEntity<List<Discount>?> = ResponseEntity.ok(model.discounts)
+
     //Bundle-macro (deals with bundles as a whole)
 
     /**
@@ -250,7 +256,7 @@ class OrderController {
     /**
      * Gets a list containing all menu items per type (where each item contains the item's id and name)
      */
-    @GetMapping("/types/{itemType}")
+    @GetMapping("/load/{itemType}")
     fun getMenuItems(@PathVariable("itemType") itemType: String?): ResponseEntity<List<MenuItemSummaryDto>> {
 
         val items: ArrayList<MenuItem> =  model.getMenuItems(itemType?.uppercase(getDefault()))
