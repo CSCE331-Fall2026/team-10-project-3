@@ -17,11 +17,12 @@ import java.time.ZoneId;
  * @author Garrett Morris
  */
 public class ServerModel {
-    private ArrayList<Meal> meals = new ArrayList<>();
+    private LinkedHashMap<Integer,Meal> meals = new LinkedHashMap<>();
     private HashMap<String, ArrayList<MenuItem>> menuItems;
     private HashMap<String, Double> bundlePrices;
     private ArrayList<Discount> discounts;
     private Discount selectedDiscount;
+    private int maxIndex;
 
     /**
      * The only constructor method; used to set up all necessary attributes for the class to function.
@@ -30,11 +31,12 @@ public class ServerModel {
      * connected to the database to populate the discounts and menu items array lists. </p>
      */
     public ServerModel() {
-        meals = new ArrayList<>();
+        meals = new LinkedHashMap<>();
         menuItems = new HashMap<>();
         bundlePrices = new HashMap<>();
         discounts = new ArrayList<>();
         selectedDiscount = null;
+        maxIndex = 0;
 
         bundlePrices.put("Bowl", 8.50);
         bundlePrices.put("Plate", 10.50);
@@ -120,7 +122,8 @@ public class ServerModel {
      * @param mealType The type of the meal (i.e.: "Bowl", "Plate", or "Bigger Plate").
      */
     public void addMeal(String mealType) {
-        meals.add(new Meal(mealType));
+        meals.put(maxIndex,new Meal(mealType));
+        maxIndex++;
     }
 
 
@@ -132,7 +135,7 @@ public class ServerModel {
      * @param index The index of the meal (in the meals ArrayList) the user wants to remove.
      */
     public void removeMeal(int index) {
-        meals.remove(index);
+            meals.remove(index);
     }
 
     /**
@@ -370,7 +373,7 @@ public class ServerModel {
      * @return an int denoting the number of meals in the order.
      */
     public int size() {
-        return meals.size();
+        return maxIndex;
     }
 
     /**
@@ -380,7 +383,7 @@ public class ServerModel {
      *
      * @return An ArrayList that contains every meal ordered.
      */
-    public ArrayList<Meal> getMeals() {
+    public LinkedHashMap<Integer,Meal> getMeals() {
         return meals;
     }
 
@@ -420,7 +423,7 @@ public class ServerModel {
         if (meals.isEmpty())
             return false;
 
-        for (Meal meal : meals) {
+        for (Meal meal : meals.values()) {
             if (!meal.completeOrder()) {
                 return false;
             }
@@ -477,7 +480,7 @@ public class ServerModel {
     public double getSubtotal() {
         double subtotal = 0.0;
 
-        for (Meal meal : meals) {
+        for (Meal meal : meals.values()) {
             subtotal += calculatePrice(meal);
         }
 
@@ -621,7 +624,7 @@ public class ServerModel {
             try (
                     PreparedStatement bundleStatement = connection.prepareStatement(bundleSql);
                     PreparedStatement itemStatement = connection.prepareStatement(itemSql);) {
-                for (Meal meal : meals) {
+                for (Meal meal : meals.values()) {
                     int currentBundleId = bundleId;
 
                     bundleStatement.setInt(1, currentBundleId);
