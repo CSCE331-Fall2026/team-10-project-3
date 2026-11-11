@@ -4,6 +4,8 @@ import {
   useState,
 } from "react";
 
+import logo from "../assets/panda-express-logo.png";
+
 import type { CheckoutDataSource } from "../components/checkout/checkoutDataSource";
 
 import { mockCheckoutDataSource } from "../components/checkout/mockCheckoutDataSource";
@@ -175,22 +177,26 @@ export default function CheckoutPage({
         <button
           type="button"
           onClick={onBackToStart}
-          className="font-black tracking-widest"
+          className="flex h-[90%] items-center"
         >
-          LOGO
+          <img
+            className="h-full w-auto object-contain"
+            src={logo}
+            alt="Panda Express's logo"
+          />
         </button>
 
         <nav className="flex items-center gap-6">
           <button
             type="button"
-            className="font-semibold hover:text-orange-400"
+            className="font-semibold hover:text-red-400"
           >
             Rewards
           </button>
 
           <button
             type="button"
-            className="font-semibold hover:text-orange-400"
+            className="font-semibold hover:text-red-400"
           >
             Account
           </button>
@@ -215,7 +221,7 @@ export default function CheckoutPage({
               onClick={() => {
                 void loadOrder();
               }}
-              className="mt-4 rounded-full bg-orange-600 px-6 py-3 font-bold text-white hover:bg-orange-700"
+              className="mt-4 rounded-full bg-red-600 px-6 py-3 font-bold text-white hover:bg-red-700"
             >
               Try again
             </button>

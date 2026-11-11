@@ -141,7 +141,7 @@ export function OrderSummaryPanel({
     <aside
       aria-labelledby="order-summary-title"
       className="
-        bg-stone-200/70 p-6
+        bg-red-600 p-6
         lg:min-h-0
         lg:overflow-y-auto
         lg:overscroll-contain
@@ -149,7 +149,7 @@ export function OrderSummaryPanel({
       "
     >
       <div className="mx-auto w-full max-w-lg rounded-2xl border border-stone-200 bg-white p-6 shadow-xl shadow-stone-900/5 lg:p-8">
-        <span className="text-xs font-extrabold uppercase tracking-widest text-orange-600">
+        <span className="text-xs font-extrabold uppercase tracking-widest text-red-600">
           Checkout
         </span>
 
@@ -239,7 +239,7 @@ export function OrderSummaryPanel({
           type="button"
           disabled={cannotPlaceOrder}
           onClick={onPlaceOrder}
-          className="mt-7 min-h-[52px] w-full rounded-full bg-orange-600 px-6 font-bold text-white transition hover:bg-orange-700 disabled:cursor-not-allowed disabled:opacity-50"
+          className="mt-7 min-h-[52px] w-full rounded-full bg-red-600 px-6 font-bold text-white transition hover:bg-red-700 disabled:cursor-not-allowed disabled:opacity-50"
         >
           {placingOrder
             ? "Placing order…"

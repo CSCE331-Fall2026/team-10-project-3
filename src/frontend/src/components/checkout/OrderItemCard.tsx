@@ -76,7 +76,7 @@ export function OrderItemCard({
         {!item.available && (
           <p
             role="alert"
-            className="mt-4 rounded-lg bg-red-50 p-3 text-sm font-medium text-red-700"
+            className="mt-5 rounded-lg bg-amber-50 p-3 text-sm text-amber-800"
           >
             This item is no longer available.
             Remove it before placing your order.
@@ -127,7 +127,7 @@ export function OrderItemCard({
               type="button"
               disabled={itemControlsDisabled}
               onClick={() => onEdit(item)}
-              className="font-semibold text-orange-600 hover:text-orange-700 disabled:cursor-not-allowed disabled:opacity-50"
+              className="font-semibold text-red-600 hover:text-red-700 disabled:cursor-not-allowed disabled:opacity-50"
             >
               Edit
             </button>
@@ -138,7 +138,7 @@ export function OrderItemCard({
               onClick={() =>
                 onRemove(item.id)
               }
-              className="font-semibold text-orange-600 hover:text-orange-700 disabled:cursor-not-allowed disabled:opacity-50"
+              className="font-semibold text-red-600 hover:text-red-700 disabled:cursor-not-allowed disabled:opacity-50"
             >
               Remove
             </button>
@@ -161,7 +161,7 @@ export function OrderItemCard({
                   item.quantity - 1,
                 )
               }
-              className="h-9 bg-stone-100 text-lg text-orange-600 hover:bg-stone-200 disabled:cursor-not-allowed disabled:opacity-40"
+              className="h-9 bg-stone-100 text-lg text-red-600 hover:bg-stone-200 disabled:cursor-not-allowed disabled:opacity-40"
             >
               −
             </button>
@@ -180,7 +180,7 @@ export function OrderItemCard({
                   item.quantity + 1,
                 )
               }
-              className="h-9 bg-stone-100 text-lg text-orange-600 hover:bg-stone-200 disabled:cursor-not-allowed disabled:opacity-40"
+              className="h-9 bg-stone-100 text-lg text-red-600 hover:bg-stone-200 disabled:cursor-not-allowed disabled:opacity-40"
             >
               +
             </button>

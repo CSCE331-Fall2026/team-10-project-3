@@ -46,7 +46,7 @@ export function OrderItemsPanel({
       <div className="mx-auto max-w-3xl">
         <div className="mb-7 flex items-end justify-between gap-5">
           <div>
-            <span className="text-xs font-extrabold uppercase tracking-widest text-orange-600">
+            <span className="text-xs font-extrabold uppercase tracking-widest text-red-600">
               Current order
             </span>
 
