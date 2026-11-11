@@ -21,13 +21,14 @@ This section goes through what each endpoint does and how it works.
 
 **`GET`:**
 
-- **Description:** Gets completion status (does the order meet all requirements?), the total price of the order, and the number of bundles.
+- **Description:** Gets completion status (does the order meet all requirements?), the number of bundles, the total price of the order, and a list containing each bundle id.
 - **Return Body:**
 ```json
 {
   "complete" : Boolean,
   "price": Double,
-  "size": Int
+  "size": Int,
+  "bundleIds": [Int]
 }
 ```
 **`POST`:** 
