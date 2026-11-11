@@ -16,7 +16,7 @@ Upgrade POS and inventory solution for Panda Express to have a locally hosted GU
 **Motivation:** These systems encourage customer loyalty and website engagement, all with the intention of improving customer experience and business outcomes.
 ## Tech Stack
 - **Front-end:** React
-- **Back-end:** Java/JDBC
+- **Back-end:** Java/JDBC, Kotlin/Spring Boot
 - **Database:** PostgreSQL on AWS
 - **Hosting service:** Vercel
 - **Authentication:** Clerk

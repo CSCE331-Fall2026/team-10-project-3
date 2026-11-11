@@ -38,6 +38,11 @@ public class Discount {
     }
 
     /**
+     * Constructor for Spring Boot to use
+     */
+    public Discount() {}
+
+    /**
      * Getter for the id.
      *
      * <p>Gets the discount's id.</p>

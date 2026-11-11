@@ -39,7 +39,7 @@ public class DatabaseConnection {
      * <p>Retrives the database credentials from the dbSetup class
      * and uses them to establish a connection.</p>
      * 
-     * @return a Connection object, represents the databse connection
+     * @return a Connection object, represents the database connection
      * @throws SQLException if error occurs with access
      */
     public static Connection getConnection() throws SQLException {
