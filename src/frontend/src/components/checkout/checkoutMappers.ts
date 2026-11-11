@@ -1,142 +1,147 @@
 import type {
   CheckoutOrder,
   MenuItem,
-  OrderItem,
-  OrderModifier,
+  OrderBundle,
   PlacedOrder,
-  SelectableOrderOption,
+  SelectableDiscount,
 } from "./checkoutTypes";
 
 import type {
-  KotlinMenuItemDto,
-  KotlinOrderDto,
-  KotlinOrderItemDto,
-  KotlinOrderModifierDto,
-  KotlinPlacedOrderDto,
-  KotlinSelectableOrderOptionDto,
+  BackendDiscountDto,
+  BackendMenuItemDto,
+  BackendOrderBundleDto,
+  BackendOrderSummaryDto,
+  BackendPlacedOrderDto,
 } from "./checkoutDtos";
 
 import { decimalMoneyToCents } from "./money";
 
 export function mapMenuItemDto(
-  dto: KotlinMenuItemDto,
+  dto: BackendMenuItemDto,
 ): MenuItem {
   return {
     id: dto.id,
     name: dto.name,
     category: dto.category,
-    priceCents: decimalMoneyToCents(dto.price),
-    premiumUpchargeCents: decimalMoneyToCents(
-      dto.premiumUpcharge,
+
+    priceCents: decimalMoneyToCents(
+      dto.price,
     ),
+
+    premiumUpchargeCents:
+      decimalMoneyToCents(
+        dto.premiumUpcharge,
+      ),
+
     status: dto.status,
   };
 }
 
-export function mapOrderModifierDto(
-  dto: KotlinOrderModifierDto,
-): OrderModifier {
+export function mapOrderBundleDto(
+  dto: BackendOrderBundleDto,
+): OrderBundle {
   return {
     id: dto.id,
-    name: dto.name,
-    priceAdjustmentCents:
-      dto.priceAdjustment === undefined
-        ? undefined
-        : decimalMoneyToCents(
-            dto.priceAdjustment,
-          ),
+    bundleType: dto.type,
+
+    priceCents: decimalMoneyToCents(
+      dto.price,
+    ),
+
+    complete: dto.complete,
+    entrees: dto.entrees,
+    sides: dto.sides,
+    drinks: dto.drinks,
   };
 }
 
-export function mapOrderItemDto(
-  dto: KotlinOrderItemDto,
-): OrderItem {
-  return {
-    id: dto.id,
-    menuItemId: dto.menuItemId,
-    name: dto.name,
-    category: dto.category,
-    quantity: dto.quantity,
+function getDiscountDescription(
+  dto: BackendDiscountDto,
+): string {
+  const normalizedType =
+    dto.type.trim().toUpperCase();
 
-    basePriceCents: decimalMoneyToCents(
-      dto.basePrice,
-    ),
+  const numericValue = Number(dto.value);
 
-    premiumUpchargeCents: decimalMoneyToCents(
-      dto.appliedPremiumUpcharge,
-    ),
+  if (
+    normalizedType.includes("PERCENT") &&
+    Number.isFinite(numericValue)
+  ) {
+    return `${numericValue}% off`;
+  }
 
-    totalPriceCents: decimalMoneyToCents(
-      dto.totalPrice,
-    ),
+  if (
+    (
+      normalizedType.includes("FIXED") ||
+      normalizedType.includes("AMOUNT") ||
+      normalizedType.includes("DOLLAR")
+    ) &&
+    Number.isFinite(numericValue)
+  ) {
+    return `${new Intl.NumberFormat(
+      "en-US",
+      {
+        style: "currency",
+        currency: "USD",
+      },
+    ).format(numericValue)} off`;
+  }
 
-    available: dto.available,
-    imageUrl: dto.imageUrl,
-
-    modifiers: dto.modifiers.map(
-      mapOrderModifierDto,
-    ),
-  };
+  return `${dto.type}: ${dto.value}`;
 }
 
-export function mapSelectableOrderOptionDto(
-  dto: KotlinSelectableOrderOptionDto,
-): SelectableOrderOption {
+export function mapDiscountDto(
+  dto: BackendDiscountDto,
+  selectedDiscountId?: number,
+): SelectableDiscount {
   return {
     id: dto.id,
-    label: dto.label,
-    description: dto.description,
-    selected: dto.selected,
-    available: dto.available,
+    name: dto.name,
+
+    description:
+      getDiscountDescription(dto),
+
+    selected:
+      dto.id === selectedDiscountId,
   };
 }
 
 export function mapCheckoutOrderDto(
-  dto: KotlinOrderDto,
+  summary: BackendOrderSummaryDto,
+  bundleDtos: BackendOrderBundleDto[],
+  discountDtos: BackendDiscountDto[],
+  currentDiscount: BackendDiscountDto | null,
 ): CheckoutOrder {
   return {
-    id: dto.id,
+    complete: summary.complete,
+    size: summary.size,
 
-    items: dto.items.map(mapOrderItemDto),
+    bundles:
+      bundleDtos.map(mapOrderBundleDto),
 
-    rewards: dto.rewards.map(
-      mapSelectableOrderOptionDto,
-    ),
-
-    discounts: dto.discounts.map(
-      mapSelectableOrderOptionDto,
-    ),
-
-    totals: {
-      subtotalCents: decimalMoneyToCents(
-        dto.totals.subtotal,
-      ),
-
-      taxCents: decimalMoneyToCents(
-        dto.totals.tax,
-      ),
-
-      rewardDiscountCents:
-        decimalMoneyToCents(
-          dto.totals.rewardDiscount,
+    discounts: discountDtos.map(
+      (discount) =>
+        mapDiscountDto(
+          discount,
+          currentDiscount?.id,
         ),
+    ),
 
-      discountCents: decimalMoneyToCents(
-        dto.totals.discount,
-      ),
-
-      totalCents: decimalMoneyToCents(
-        dto.totals.total,
-      ),
-    },
+    totalCents: decimalMoneyToCents(
+      summary.price,
+    ),
   };
 }
 
 export function mapPlacedOrderDto(
-  dto: KotlinPlacedOrderDto,
+  dto?: BackendPlacedOrderDto | null,
 ): PlacedOrder {
+  if (!dto) {
+    return {};
+  }
+
   return {
-    orderId: dto.orderId,
+    orderId: dto.orderId ?? dto.id,
     displayNumber: dto.displayNumber,
   };
 }

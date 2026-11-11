@@ -1,100 +1,98 @@
-import type { CheckoutDataSource } from "./checkoutDataSource";
+import type {
+  CheckoutDataSource,
+} from "./checkoutDataSource";
 
 import type {
   CheckoutOrder,
   PlacedOrder,
 } from "./checkoutTypes";
 
-let mockOrder: CheckoutOrder = {
-  id: 1,
+const initialMockOrder: CheckoutOrder = {
+  complete: true,
+  size: 3,
 
-  items: [
+  bundles: [
     {
-      id: 101,
-      menuItemId: 1001,
-      name: "Placeholder Entree",
-      category: "ENTREE",
-      quantity: 1,
-      basePriceCents: 1099,
-      premiumUpchargeCents: 150,
-      totalPriceCents: 1249,
-      available: true,
-      modifiers: [
-        {
-          id: 201,
-          name: "Regular",
-        },
-        {
-          id: 202,
-          name: "Premium option",
-        },
-        {
-          id: 203,
-          name: "Sauce option",
-        },
-      ],
-    },
-    {
-      id: 102,
-      menuItemId: 1002,
-      name: "Placeholder Side",
-      category: "SIDE",
-      quantity: 2,
-      basePriceCents: 700,
-      premiumUpchargeCents: 0,
-      totalPriceCents: 1400,
-      available: true,
-      modifiers: [
-        {
-          id: 204,
-          name: "Base option",
-        },
-      ],
-    },
-    {
-      id: 103,
-      menuItemId: 1003,
-      name: "Unavailable Example",
-      category: "DRINK",
-      quantity: 1,
-      basePriceCents: 300,
-      premiumUpchargeCents: 0,
-      totalPriceCents: 300,
-      available: false,
-      modifiers: [],
-    },
-  ],
+      id: 0,
+      bundleType: "Bowl",
+      priceCents: 1090,
+      complete: true,
 
-  rewards: [
+      entrees: [
+        "Orange Chicken",
+      ],
+
+      sides: [
+        "Chow Mein",
+      ],
+
+      drinks: [],
+    },
     {
-      id: 301,
-      label: "$5 reward",
-      description: "Placeholder available reward",
-      selected: false,
-      available: true,
+      id: 1,
+      bundleType: "Plate",
+      priceCents: 1240,
+      complete: true,
+
+      entrees: [
+        "Beijing Beef",
+        "Broccoli Beef",
+      ],
+
+      sides: [
+        "Fried Rice",
+      ],
+
+      drinks: [],
+    },
+    {
+      id: 2,
+      bundleType: "Bigger Plate",
+      priceCents: 1390,
+      complete: true,
+
+      entrees: [
+        "Honey Walnut Shrimp",
+        "Kung Pao Chicken",
+        "Grilled Teriyaki Chicken",
+      ],
+
+      sides: [
+        "Super Greens",
+      ],
+
+      drinks: [
+        "Medium Fountain Drink",
+      ],
     },
   ],
 
   discounts: [
     {
       id: 401,
-      label: "Example discount",
-      description: "Placeholder 10% discount",
+      name: "10% Off",
+      description:
+        "Save 10% on your current order.",
       selected: false,
-      available: true,
+    },
+    {
+      id: 402,
+      name: "$5 Off",
+      description:
+        "Save $5 on eligible orders.",
+      selected: false,
     },
   ],
 
-  totals: {
-    subtotalCents: 2949,
-    taxCents: 243,
-    rewardDiscountCents: 0,
-    discountCents: 0,
-    totalCents: 3192,
-  },
+  totalCents: 3720,
 };
 
-function wait(duration = 250): Promise<void> {
+let mockOrder: CheckoutOrder =
+  structuredClone(initialMockOrder);
+
+function wait(
+  duration = 250,
+): Promise<void> {
   return new Promise((resolve) => {
     setTimeout(resolve, duration);
   });
@@ -104,213 +102,186 @@ function copyOrder(): CheckoutOrder {
   return structuredClone(mockOrder);
 }
 
-function recalculateMockOrder(): CheckoutOrder {
-  const subtotalCents = mockOrder.items.reduce(
-    (total, item) =>
-      total + item.totalPriceCents,
-    0,
-  );
-
-  const rewardSelected = mockOrder.rewards.some(
-    (reward) => reward.selected,
-  );
-
-  const discountSelected =
-    mockOrder.discounts.some(
+function getSelectedDiscountAmount(
+  subtotalCents: number,
+): number {
+  const selectedDiscount =
+    mockOrder.discounts.find(
       (discount) => discount.selected,
     );
 
-  const rewardDiscountCents = rewardSelected
-    ? Math.min(500, subtotalCents)
-    : 0;
+  if (!selectedDiscount) {
+    return 0;
+  }
 
-  const discountCents = discountSelected
-    ? Math.round(subtotalCents * 0.1)
-    : 0;
+  switch (selectedDiscount.id) {
+    case 401:
+      return Math.round(
+        subtotalCents * 0.1,
+      );
 
-  const taxableCents = Math.max(
-    0,
-    subtotalCents -
-      rewardDiscountCents -
-      discountCents,
-  );
+    case 402:
+      return Math.min(
+        500,
+        subtotalCents,
+      );
 
-  const taxCents = Math.round(
-    taxableCents * 0.0825,
-  );
+    default:
+      return 0;
+  }
+}
+
+function recalculateMockOrder():
+CheckoutOrder {
+  const subtotalCents =
+    mockOrder.bundles.reduce(
+      (total, bundle) =>
+        total + bundle.priceCents,
+      0,
+    );
+
+  const discountCents =
+    getSelectedDiscountAmount(
+      subtotalCents,
+    );
+
+  const bundlesComplete =
+    mockOrder.bundles.length > 0 &&
+    mockOrder.bundles.every(
+      (bundle) => bundle.complete,
+    );
 
   mockOrder = {
     ...mockOrder,
-    totals: {
-      subtotalCents,
-      taxCents,
-      rewardDiscountCents,
-      discountCents,
-      totalCents: taxableCents + taxCents,
-    },
+
+    complete: bundlesComplete,
+    size: mockOrder.bundles.length,
+
+    totalCents: Math.max(
+      0,
+      subtotalCents - discountCents,
+    ),
   };
 
   return copyOrder();
 }
 
-export const mockCheckoutDataSource: CheckoutDataSource =
-  {
-    async getOrder(): Promise<CheckoutOrder> {
-      await wait();
+export const mockCheckoutDataSource:
+CheckoutDataSource = {
+  async getOrder():
+  Promise<CheckoutOrder> {
+    await wait();
 
-      return recalculateMockOrder();
-    },
+    return recalculateMockOrder();
+  },
 
-    async updateItemQuantity(
-      orderItemId: number,
-      quantity: number,
-    ): Promise<CheckoutOrder> {
-      await wait();
+  async removeBundle(
+    bundleId: number,
+  ): Promise<CheckoutOrder> {
+    await wait();
 
-      if (!Number.isInteger(quantity) || quantity < 1) {
-        throw new Error(
-          "Quantity must be a positive whole number.",
-        );
-      }
-
-      const targetItem = mockOrder.items.find(
-        (item) => item.id === orderItemId,
+    const bundleExists =
+      mockOrder.bundles.some(
+        (bundle) =>
+          bundle.id === bundleId,
       );
 
-      if (!targetItem) {
-        throw new Error("Order item was not found.");
-      }
+    if (!bundleExists) {
+      throw new Error(
+        "The selected bundle was not found.",
+      );
+    }
 
-      if (!targetItem.available) {
-        throw new Error(
-          `${targetItem.name} is no longer available.`,
-        );
-      }
+    mockOrder = {
+      ...mockOrder,
 
-      mockOrder = {
-        ...mockOrder,
+      bundles:
+        mockOrder.bundles.filter(
+          (bundle) =>
+            bundle.id !== bundleId,
+        ),
+    };
 
-        items: mockOrder.items.map((item) => {
-          if (item.id !== orderItemId) {
-            return item;
-          }
+    return recalculateMockOrder();
+  },
 
-          const unitTotalCents =
-            item.quantity > 0
-              ? Math.round(
-                  item.totalPriceCents /
-                    item.quantity,
-                )
-              : item.basePriceCents +
-                item.premiumUpchargeCents;
+  async selectDiscount(
+    discountId: number,
+    selected: boolean,
+  ): Promise<CheckoutOrder> {
+    await wait();
 
-          return {
-            ...item,
-            quantity,
-            totalPriceCents:
-              unitTotalCents * quantity,
-          };
-        }),
-      };
-
-      return recalculateMockOrder();
-    },
-
-    async removeItem(
-      orderItemId: number,
-    ): Promise<CheckoutOrder> {
-      await wait();
-
-      const itemExists = mockOrder.items.some(
-        (item) => item.id === orderItemId,
+    const discountExists =
+      mockOrder.discounts.some(
+        (discount) =>
+          discount.id === discountId,
       );
 
-      if (!itemExists) {
-        throw new Error("Order item was not found.");
-      }
+    if (!discountExists) {
+      throw new Error(
+        "The selected discount was not found.",
+      );
+    }
 
-      mockOrder = {
-        ...mockOrder,
+    mockOrder = {
+      ...mockOrder,
 
-        items: mockOrder.items.filter(
-          (item) => item.id !== orderItemId,
-        ),
-      };
-
-      return recalculateMockOrder();
-    },
-
-    async selectReward(
-      rewardId: number,
-      selected: boolean,
-    ): Promise<CheckoutOrder> {
-      await wait();
-
-      mockOrder = {
-        ...mockOrder,
-
-        rewards: mockOrder.rewards.map(
-          (reward) => ({
-            ...reward,
-
-            selected:
-              reward.id === rewardId
-                ? selected
-                : false,
-          }),
-        ),
-      };
-
-      return recalculateMockOrder();
-    },
-
-    async selectDiscount(
-      discountId: number,
-      selected: boolean,
-    ): Promise<CheckoutOrder> {
-      await wait();
-
-      mockOrder = {
-        ...mockOrder,
-
-        discounts: mockOrder.discounts.map(
+      discounts:
+        mockOrder.discounts.map(
           (discount) => ({
             ...discount,
 
+            /*
+             * The backend supports only one
+             * applied discount at a time.
+             */
             selected:
               discount.id === discountId
                 ? selected
                 : false,
           }),
         ),
-      };
+    };
 
-      return recalculateMockOrder();
-    },
+    return recalculateMockOrder();
+  },
 
-    async placeOrder(): Promise<PlacedOrder> {
-      await wait(600);
+  async placeOrder():
+  Promise<PlacedOrder> {
+    await wait(600);
 
-      if (mockOrder.items.length === 0) {
-        throw new Error(
-          "An empty order cannot be placed.",
-        );
-      }
+    if (
+      mockOrder.bundles.length === 0
+    ) {
+      throw new Error(
+        "An empty order cannot be placed.",
+      );
+    }
 
-      const unavailableItem =
-        mockOrder.items.find(
-          (item) => !item.available,
-        );
+    const incompleteBundle =
+      mockOrder.bundles.find(
+        (bundle) => !bundle.complete,
+      );
 
-      if (unavailableItem) {
-        throw new Error(
-          `${unavailableItem.name} is no longer available. Remove it before placing the order.`,
-        );
-      }
+    if (incompleteBundle) {
+      throw new Error(
+        `${incompleteBundle.bundleType} is incomplete. Add the required selections before placing the order.`,
+      );
+    }
 
-      return {
-        orderId: 501,
-        displayNumber: 15,
-      };
-    },
-  };
+    return {
+      orderId: 501,
+      displayNumber: 15,
+    };
+  },
+};
+
+/*
+ * Optional utility for tests or Storybook stories that need to
+ * restore the mock after mutating it.
+ */
+export function resetMockCheckoutOrder():
+void {
+  mockOrder =
+    structuredClone(initialMockOrder);
+}

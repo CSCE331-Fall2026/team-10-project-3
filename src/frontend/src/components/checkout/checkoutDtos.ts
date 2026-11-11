@@ -1,87 +1,59 @@
-export type KotlinMenuItemStatusDto =
+export type BackendMenuItemStatusDto =
   | "ACTIVE"
   | "INACTIVE";
 
-/**
- * Matches the menu-item information returned by Kotlin.
- *
- * BigDecimal fields may be serialized as either JSON strings
- * or JSON numbers, depending on the Kotlin/Jackson setup.
- */
-export interface KotlinMenuItemDto {
+export interface BackendMenuItemDto {
   id: number;
   name: string;
   category: string;
   price: string | number;
   premiumUpcharge: string | number;
-  status: KotlinMenuItemStatusDto;
+  status: BackendMenuItemStatusDto;
 }
 
-export interface KotlinOrderModifierDto {
-  id: number;
-  name: string;
-  priceAdjustment?: string | number;
-}
-
-/**
- * This DTO requires an order/cart-line endpoint.
- *
- * The menu_item table alone does not contain quantity,
- * applied modifiers, applied premium upcharge, or line total.
+/*
+ * Response from GET /orders.
  */
-export interface KotlinOrderItemDto {
-  /**
-   * ID of the order/cart line.
-   */
+export interface BackendOrderSummaryDto {
+  complete: boolean;
+  price: string | number;
+  size: number;
+}
+
+/*
+ * This DTO is assembled by the frontend from the individual
+ * bundle endpoints.
+ */
+export interface BackendOrderBundleDto {
   id: number;
+  type: string;
+  price: string | number;
+  complete: boolean;
 
-  /**
-   * References menu_item.id.
-   */
-  menuItemId: number;
+  entrees: string[];
+  sides: string[];
+  drinks: string[];
+}
 
+/*
+ * Used by:
+ * GET    /orders/discounts
+ * PUT    /orders/discounts
+ * GET    /orders/discounts/load
+ */
+export interface BackendDiscountDto {
+  id: number;
   name: string;
-  category: string;
-  quantity: number;
-
-  basePrice: string | number;
-  appliedPremiumUpcharge: string | number;
-  totalPrice: string | number;
-
-  /**
-   * The server can derive this from menu_item.status.
-   */
-  available: boolean;
-
-  imageUrl?: string;
-  modifiers: KotlinOrderModifierDto[];
+  type: string;
+  value: string | number;
 }
 
-export interface KotlinSelectableOrderOptionDto {
-  id: number;
-  label: string;
-  description?: string;
-  selected: boolean;
-  available: boolean;
-}
-
-export interface KotlinOrderTotalsDto {
-  subtotal: string | number;
-  tax: string | number;
-  rewardDiscount: string | number;
-  discount: string | number;
-  total: string | number;
-}
-
-export interface KotlinOrderDto {
-  id: number;
-  items: KotlinOrderItemDto[];
-  rewards: KotlinSelectableOrderOptionDto[];
-  discounts: KotlinSelectableOrderOptionDto[];
-  totals: KotlinOrderTotalsDto;
-}
-
-export interface KotlinPlacedOrderDto {
-  orderId: number;
-  displayNumber: number;
+/*
+ * POST /orders has no documented response body, but this allows
+ * the frontend to use IDs if the backend returns them later.
+ */
+export interface BackendPlacedOrderDto {
+  orderId?: number;
+  displayNumber?: number;
+  id?: number;
 }

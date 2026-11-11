@@ -6,24 +6,37 @@ import {
 
 import logo from "../assets/panda-express-logo.png";
 
-import type { CheckoutDataSource } from "../components/checkout/checkoutDataSource";
+import {
+  mockCheckoutDataSource,
+} from "../components/checkout/mockCheckoutDataSource";
 
-import { mockCheckoutDataSource } from "../components/checkout/mockCheckoutDataSource";
+import {
+  kotlinCheckoutDataSource,
+  type CheckoutDataSource,
+} from "../components/checkout/checkoutDataSource";
 
 import type {
   CheckoutOrder,
-  OrderItem,
   PlacedOrder,
 } from "../components/checkout/checkoutTypes";
 
-import { OrderItemsPanel } from "../components/checkout/OrderItemsPanel";
-import { OrderSummaryPanel } from "../components/checkout/OrderSummaryPanel";
-import { OrderConfirmation } from "../components/checkout/OrderConfirmation";
+import {
+  OrderItemsPanel,
+} from "../components/checkout/OrderItemsPanel";
+
+import {
+  OrderSummaryPanel,
+} from "../components/checkout/OrderSummaryPanel";
+
+import {
+  OrderConfirmation,
+} from "../components/checkout/OrderConfirmation";
 
 interface CheckoutPageProps {
   dataSource?: CheckoutDataSource;
+
   onBackToStart?: () => void;
-  onEditItem?: (item: OrderItem) => void;
+  onAddMoreItems?: () => void;
 }
 
 function getErrorMessage(
@@ -42,15 +55,8 @@ export default function CheckoutPage({
     window.location.assign("/");
   },
 
-  onEditItem = (item: OrderItem) => {
-    const searchParams =
-      new URLSearchParams({
-        orderItemId: item.id.toString(),
-      });
-
-    window.location.assign(
-      `/configure/${item.menuItemId}?${searchParams.toString()}`,
-    );
+  onAddMoreItems = () => {
+    window.location.assign("/");
   },
 }: CheckoutPageProps) {
   const [order, setOrder] =
@@ -79,6 +85,8 @@ export default function CheckoutPage({
 
         setOrder(currentOrder);
       } catch (requestError: unknown) {
+        setOrder(null);
+
         setError(
           getErrorMessage(
             requestError,
@@ -106,7 +114,9 @@ export default function CheckoutPage({
     setError(null);
 
     try {
-      const updatedOrder = await action();
+      const updatedOrder =
+        await action();
+
       setOrder(updatedOrder);
     } catch (requestError: unknown) {
       setError(
@@ -120,25 +130,14 @@ export default function CheckoutPage({
     }
   }
 
-  async function handlePlaceOrder(): Promise<void> {
+  async function handlePlaceOrder():
+  Promise<void> {
     if (
       !order ||
-      order.items.length === 0 ||
+      order.bundles.length === 0 ||
+      !order.complete ||
       pendingAction !== null
     ) {
-      return;
-    }
-
-    const hasUnavailableItems =
-      order.items.some(
-        (item) => !item.available,
-      );
-
-    if (hasUnavailableItems) {
-      setError(
-        "Remove unavailable items before placing the order.",
-      );
-
       return;
     }
 
@@ -178,22 +177,16 @@ export default function CheckoutPage({
           type="button"
           onClick={onBackToStart}
           className="flex h-[90%] items-center"
+          aria-label="Back to start"
         >
           <img
             className="h-full w-auto object-contain"
             src={logo}
-            alt="Panda Express's logo"
+            alt="Panda Express logo"
           />
         </button>
 
         <nav className="flex items-center gap-6">
-          <button
-            type="button"
-            className="font-semibold hover:text-red-400"
-          >
-            Rewards
-          </button>
-
           <button
             type="button"
             className="font-semibold hover:text-red-400"
@@ -212,8 +205,12 @@ export default function CheckoutPage({
       ) : !order ? (
         <div className="grid min-h-0 flex-1 place-items-center overflow-y-auto p-6 text-center">
           <div>
-            <p className="text-red-700">
-              {error ?? "Unable to load the order."}
+            <p
+              role="alert"
+              className="text-red-700"
+            >
+              {error ??
+                "Unable to load the order."}
             </p>
 
             <button
@@ -228,37 +225,23 @@ export default function CheckoutPage({
           </div>
         </div>
       ) : (
-        /*
-        * Below lg:
-        * - A single vertically stacked layout.
-        * - This parent scrolls both panels together.
-        *
-        * At lg and above:
-        * - Two-column layout.
-        * - The parent does not scroll.
-        * - Each panel manages its own vertical overflow.
-        */
         <div className="min-h-0 flex-1 overflow-y-auto lg:grid lg:grid-cols-[minmax(0,1.2fr)_minmax(360px,0.8fr)] lg:overflow-hidden">
           <OrderItemsPanel
             order={order}
-            disabled={pendingAction !== null}
-            onEditItem={onEditItem}
-            onRemoveItem={(itemId: number) => {
-              void updateOrder(
-                `remove-${itemId}`,
-                () => dataSource.removeItem(itemId),
-              );
-            }}
-            onQuantityChange={(
-              itemId: number,
-              quantity: number,
+            disabled={
+              pendingAction !== null
+            }
+            onAddMoreItems={
+              onAddMoreItems
+            }
+            onRemoveBundle={(
+              bundleId: number,
             ) => {
               void updateOrder(
-                `quantity-${itemId}`,
+                `remove-bundle-${bundleId}`,
                 () =>
-                  dataSource.updateItemQuantity(
-                    itemId,
-                    quantity,
+                  dataSource.removeBundle(
+                    bundleId,
                   ),
               );
             }}
@@ -267,23 +250,13 @@ export default function CheckoutPage({
           <OrderSummaryPanel
             order={order}
             error={error}
-            disabled={pendingAction !== null}
-            placingOrder={
-              pendingAction === "place-order"
+            disabled={
+              pendingAction !== null
             }
-            onRewardChange={(
-              rewardId: number,
-              selected: boolean,
-            ) => {
-              void updateOrder(
-                `reward-${rewardId}`,
-                () =>
-                  dataSource.selectReward(
-                    rewardId,
-                    selected,
-                  ),
-              );
-            }}
+            placingOrder={
+              pendingAction ===
+              "place-order"
+            }
             onDiscountChange={(
               discountId: number,
               selected: boolean,

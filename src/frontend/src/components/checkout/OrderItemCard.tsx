@@ -31,23 +31,12 @@ export function OrderItemCard({
   return (
     <article
       className={[
-        "grid grid-cols-1 gap-5 rounded-2xl border bg-white p-5 shadow-sm sm:grid-cols-[88px_minmax(0,1fr)] sm:p-6",
+        "rounded-2xl border bg-white p-5 shadow-sm sm:p-6",
         item.available
           ? "border-stone-200"
           : "border-red-200",
       ].join(" ")}
     >
-      <div className="flex h-[88px] w-[88px] items-center justify-center overflow-hidden rounded-xl border border-dashed border-stone-300 bg-stone-100 text-xs font-bold text-stone-400">
-        {item.imageUrl ? (
-          <img
-            src={item.imageUrl}
-            alt=""
-            className="h-full w-full object-cover"
-          />
-        ) : (
-          "IMAGE"
-        )}
-      </div>
 
       <div className="min-w-0">
         <div className="flex items-start justify-between gap-5">
@@ -141,48 +130,6 @@ export function OrderItemCard({
               className="font-semibold text-red-600 hover:text-red-700 disabled:cursor-not-allowed disabled:opacity-50"
             >
               Remove
-            </button>
-          </div>
-
-          <div
-            className="grid grid-cols-[36px_40px_36px] items-center overflow-hidden rounded-full border border-stone-300 text-center"
-            aria-label={`Quantity for ${item.name}`}
-          >
-            <button
-              type="button"
-              aria-label={`Decrease ${item.name} quantity`}
-              disabled={
-                itemControlsDisabled ||
-                item.quantity <= 1
-              }
-              onClick={() =>
-                onQuantityChange(
-                  item.id,
-                  item.quantity - 1,
-                )
-              }
-              className="h-9 bg-stone-100 text-lg text-red-600 hover:bg-stone-200 disabled:cursor-not-allowed disabled:opacity-40"
-            >
-              −
-            </button>
-
-            <span aria-live="polite">
-              {item.quantity}
-            </span>
-
-            <button
-              type="button"
-              aria-label={`Increase ${item.name} quantity`}
-              disabled={itemControlsDisabled}
-              onClick={() =>
-                onQuantityChange(
-                  item.id,
-                  item.quantity + 1,
-                )
-              }
-              className="h-9 bg-stone-100 text-lg text-red-600 hover:bg-stone-200 disabled:cursor-not-allowed disabled:opacity-40"
-            >
-              +
             </button>
           </div>
         </div>
