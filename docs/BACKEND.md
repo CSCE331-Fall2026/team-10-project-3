@@ -21,13 +21,15 @@ This section goes through what each endpoint does and how it works.
 
 **`GET`:**
 
-- **Description:** Gets completion status (does the order meet all requirements?), the total price of the order, and the number of bundles.
+- **Description:** Gets completion status (does the order meet all requirements?), the number of bundles, the total price of the order, and a list containing each bundle id.
 - **Return Body:**
 ```json
 {
   "complete" : Boolean,
   "price": Double,
-  "size": Int
+  "size": Int,
+  "nextId": Int,
+  "bundleIds": [Int]
 }
 ```
 **`POST`:** 
@@ -66,12 +68,12 @@ _**UNTESTED:** This is a legacy endpoint that is likely to be deleted unless req
 }
 ```
 ---
-### **`/orders/types/{itemType}`**
+### **`/orders/load/{itemType}`**
 
 **`GET`:**
 
-- **Path Variable:** The name of the menu item being returned.
-- **Description:** Gets a list containing all menu items per type (where each item contains the item's id and name).
+- **Path Variable:** The type of the menu items being returned.
+- **Description:** Gets a list containing all menu items of the given type (where each item contains the item's id and name); note that itemType must be: "ENTREE", "SIDE", "DRINK" (not case-sensitive).
 
 - **Return Body:**  A list of items in this format:
 ```json
@@ -87,17 +89,50 @@ _**UNTESTED:** This is a legacy endpoint that is likely to be deleted unless req
 
 - **Description:** Gets the current discount that the order has applied.
 
-- **Return Body:** MenuItemSummaryDto [add proper body]
+- **Return Body:**
+```json
+{
+        "id": Int,
+        "name": String,
+        "type": String,
+        "value": Double
+    }
+```
 
 **`PUT`:**
 
 - **Description:** Sets the discount for the order given a discount.
-- **Request Body:** [add proper body]
+- **Request Body:**
 
+```json
+{
+        "id": Int,
+        "name": String,
+        "type": String,
+        "value": Double
+    }
+```
 
 **`DELETE`:**
 
 - **Description:** Deletes the order's discount.
+
+---
+
+### **`/orders/discounts/load`**
+**`GET`:**
+
+- **Description:** Gets a list of all discounts available to be added.
+
+- **Return Body:** A list containing elements of the form:
+```json
+{
+        "id": Int,
+        "name": String,
+        "type": String,
+        "value": Double
+    }
+```
 
 ---
 

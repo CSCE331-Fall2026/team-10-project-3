@@ -4,12 +4,9 @@ package com.group10.api
 import com.group10.Discount
 import com.group10.MenuItem
 import com.group10.ServerModel
-import org.apache.coyote.Response
-import org.springframework.boot.autoconfigure.SpringBootApplication
 import org.springframework.http.ResponseEntity
 import org.springframework.web.bind.annotation.*
 import java.sql.SQLException
-import java.util.Locale
 import java.util.Locale.getDefault
 
 
@@ -20,7 +17,7 @@ data class MenuItemSummaryDto(
 
 data class Type(val type: String? = null)
 
-data class Order(val complete: Boolean, val price: Double, val size: Int)
+data class Order(val complete: Boolean, val price: Double, val size: Int, val nextId: Int, val bundleIds: List<Int>)
 
 
 @RestController
@@ -65,6 +62,12 @@ class OrderController {
         model.removeDiscount()
     }
 
+    /**
+     * Gets all available discounts
+     */
+    @GetMapping("/discounts/load")
+    fun loadDiscounts(): ResponseEntity<List<Discount>?> = ResponseEntity.ok(model.discounts)
+
     //Bundle-macro (deals with bundles as a whole)
 
     /**
@@ -73,10 +76,10 @@ class OrderController {
      * @param an body request that contains the type; if there is no body the type will automatically be a "Bowl"
      */
     @PostMapping("/bundles")
-    fun addMeal(@RequestBody(required = false) request: Type?) {
+    fun addMeal(@RequestBody(required = false) request: Type?): ResponseEntity<Int> {
         val bundleType: String = request?.type ?: "Bowl"
         model.addMeal(bundleType)
-        println("Meal added")
+        return ResponseEntity.ok(model.maxIndex - 1)
     }
 
 
@@ -138,7 +141,7 @@ class OrderController {
      */
     @DeleteMapping("/bundles/{bundleId}")
     fun removeMeal(@PathVariable("bundleId") bundleId: Int) {
-        if (model.size() == 1) {
+        if (model.maxIndex == 1) {
             model.removeMeal(0)
 
             model.removeDiscount() //this line may need to be removed
@@ -250,7 +253,7 @@ class OrderController {
     /**
      * Gets a list containing all menu items per type (where each item contains the item's id and name)
      */
-    @GetMapping("/types/{itemType}")
+    @GetMapping("/load/{itemType}")
     fun getMenuItems(@PathVariable("itemType") itemType: String?): ResponseEntity<List<MenuItemSummaryDto>> {
 
         val items: ArrayList<MenuItem> =  model.getMenuItems(itemType?.uppercase(getDefault()))
@@ -312,12 +315,12 @@ class OrderController {
     //Order
 
     /**
-     * Gets completion status (does the order meet all requirements?), the number of bundles, and the total price of the order
+     * Gets completion status (does the order meet all requirements?), the number of bundles, the total price of the order, and a list containing each bundle id
      */
     @GetMapping("")
-    fun getOrderInformation():ResponseEntity<Order> {
-        return ResponseEntity.ok(Order(model.isOrderComplete,model.total,model.size()))
-    }
+    fun getOrderInformation():ResponseEntity<Order>
+    =  ResponseEntity.ok(Order(model.isOrderComplete,model.total,model.size(), model.maxIndex, model.mealIds.toList()))
+
     /**
      * Deletes the entire order
      */
