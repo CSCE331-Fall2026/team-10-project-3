@@ -4,7 +4,7 @@ This file explains how to run the backend locally and summarizes what each endpo
 ---
 ## How to Run:
 
-Install Maven; then, from the root repo, run this in the terminal:
+Install Maven; then, from /backend, run this in the terminal:
 ```shell
 mvn clean spring-boot:run
 ```
