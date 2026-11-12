@@ -1,8 +1,5 @@
-import { Link } from "react-router-dom";
 import logo from "../assets/panda-express-logo.png";
-import bowl from "../assets/bowl.png";
 import ButtonLink from "../components/ButtonLink";
-import LargeCard from "../components/LargeCard";
 
 export default function Landing() {
   return (

@@ -6,7 +6,7 @@ import Footer from "../components/Footer";
 import SimpleCard from "../components/SimpleCard";
 import { useSearchParams } from "react-router-dom";
 
-import { getCurrentBundleId, addEntree, removeEntree, addSide, removeSide, addDrink, removeDrink, toggleSplitSide } from "../services/requests";
+import { addEntree, removeEntree, addSide, removeSide, addDrink, removeDrink, toggleSplitSide } from "../services/requests";
 //let selectedItems = [];
 
 type BundleType = { maxEntrees: number };

@@ -14,10 +14,6 @@ import {
   kotlinCheckoutDataSource,
 } from "../components/checkout/checkoutDataSource";
 
-import {
-  mockCheckoutDataSource,
-} from "../components/checkout/mockCheckoutDataSource";
-
 import type {
   CheckoutOrder,
   PlacedOrder,
