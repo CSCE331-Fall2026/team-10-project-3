@@ -374,7 +374,7 @@ public class ServerModel {
     }
 
     /**
-     *  Returns the number of meals.
+     *  Returns the next meal index.
      *
      *  <p>Returns the size of the meals ArrayList.</p>
      *
@@ -382,6 +382,15 @@ public class ServerModel {
      */
     public int getMaxIndex() {
         return maxIndex;
+    }
+
+    /**
+     * Returns the number of bundles in the order
+     *
+     * @return an int denoting the number of bundles in the order.
+     */
+    public int size(){
+        return meals.size();
     }
 
     /**
