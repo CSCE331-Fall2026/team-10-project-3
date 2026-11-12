@@ -3,14 +3,14 @@ import { useState } from "react";
 //import Button from "../components/Button";
 import NavBar from "../components/NavBar";
 import Footer from "../components/Footer";
-import SimpleCard from "../components/SimpleCard.tsx";
+import SimpleCard from "../components/SimpleCard";
 
 //let selectedItems = [];
-let trackedPrice = 8.50;
 
 type BundleType = { maxEntrees: number };
 export default function Meal({ maxEntrees }: BundleType) {
     let bt = "";
+    let trackedPrice = 8.50;
     if (maxEntrees === 1) {
         bt = "Bowl";
         trackedPrice = 8.50;
@@ -34,7 +34,7 @@ export default function Meal({ maxEntrees }: BundleType) {
 
 
     return(
-        <div className="bg-orange-100 min-h-screen flex flex-col">
+        <main className="bg-orange-100 min-h-screen flex flex-col">
             <NavBar currentPrice={trackedPrice} bundleType={bt}></NavBar>
             <h2 className="text-4xl font-bold text-black mt-8">
                 Pick a Side
@@ -46,17 +46,43 @@ export default function Meal({ maxEntrees }: BundleType) {
                 selected={side === "Fried Rice"}
                 onSelect={() => setSide("Fried Rice")}
             />
+            <SimpleCard
+                title="White Steamed Rice"
+                upcharge="0.00"
+                selected={side === "White Steamed Rice"}
+                onSelect={() => setSide("White Steamed Rice")}
+            />
+            <SimpleCard
+                title="Chow Mein"
+                upcharge="0.00"
+                selected={side === "Chow Mein"}
+                onSelect={() => setSide("Chow Mein")}
+            />
+            <SimpleCard
+                title="Brown Steamed Rice"
+                upcharge="0.00"
+                selected={side === "Brown Steamed Rice"}
+                onSelect={() => setSide("Brown Steamed Rice")}
+            />
+            <SimpleCard
+                title="Mixed Vegetables"
+                upcharge="0.00"
+                selected={side === "Mixed Vegetables"}
+                onSelect={() => setSide("Mixed Vegetables")}
+            />
+
+
 
             <h2 className="text-4xl font-bold text-black mt-8">
                 Pick {maxEntrees} Entree(s) ({entrees.length} chosen)
             </h2>
             <SimpleCard
-                title="Orange Chicken "
+                title="Orange Chicken"
                 upcharge="0.00"
                 selected={entrees.includes("Orange Chicken")}
                 onSelect={() => toggleEntree("Orange Chicken")}
             />
             <Footer></Footer>
-        </div>
+        </main>
     );
 }
