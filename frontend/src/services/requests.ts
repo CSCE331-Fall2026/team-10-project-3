@@ -5,7 +5,7 @@ const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
  * @returns bundle id and type of bundle packaged as json
  */
 export async function createBundle(type: string): Promise<number>{
-    const response = await fetch("`${API_BASE_URL}/orders`/bundles", {
+    const response = await fetch(`${API_BASE_URL}/orders/bundles`, {
         method: "POST",
         headers: {"Content-Type": "application/json"},
         body: JSON.stringify({type})
