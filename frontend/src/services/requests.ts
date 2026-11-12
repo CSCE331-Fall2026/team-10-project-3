@@ -19,20 +19,6 @@ export async function createBundle(type: string){
     return text ? JSON.parse(text) : null;
 }
 
-
-/**
- * Gets the number of bundles in an order
- * @return number of bundles
- */
-export async function getBundleCount() {
-    const response = await fetch(`http://localhost:8081/orders`);
-    if (!response.ok) {
-        throw new Error("Failed to get order");
-    }
-    const order = await response.json();
-    return order.size;
-}
-
 /**
  * Gets a list of Bundle Ids
  * @return list of Bundle Ids
@@ -46,9 +32,13 @@ export async function getBundleIds() {
     return order.bundleIds;
 }
 
-async function getCurrentBundleId() {
-    const count = await getBundleCount();
-    return count - 1;
+/**
+ * Get the id of the most recently created bundle
+ * @returns id of the newest bundle
+ */
+export async function getCurrentBundleId() {
+    const ids = await getBundleIds();
+    return ids[ids.length - 1];
 }
 
 /**
@@ -80,6 +70,22 @@ export async function addEntree(bundleId: number, name: string) {
     });
     if (!response.ok) {
         throw new Error("Failed to add entree");
+    }
+}
+
+/**
+ * Removes a side from a bundle.
+ * @param bundleId index of the bundle
+ * @param name entree name
+ */
+export async function removeSide(bundleId: number, name: string) {
+    const response = await fetch(`http://localhost:8081/orders/bundles/${bundleId}/sides`, {
+        method: "DELETE",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({name})
+    });
+    if (!response.ok) {
+        throw new Error("Failed to remove an side");
     }
 }
 

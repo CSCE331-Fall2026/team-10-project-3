@@ -5,6 +5,7 @@ import NavBar from "../components/NavBar";
 import Footer from "../components/Footer";
 import SimpleCard from "../components/SimpleCard";
 
+import { getCurrentBundleId, addEntree, removeEntree, addSide, removeSide } from "../services/requests";
 //let selectedItems = [];
 
 type BundleType = { maxEntrees: number };
@@ -23,11 +24,22 @@ export default function Meal({ maxEntrees }: BundleType) {
     }
 
     const [side, setSide] = useState("");
+    async function selectSide(name: string) {
+        const bundleId = await getCurrentBundleId();
+        if (side !== "") {
+            await removeSide(bundleId, side);
+        }
+            await addSide(bundleId, name);
+            setSide(name);
+    } 
     const [entrees, setEntrees] = useState<string[]>([]);                 
-    function toggleEntree(name: string) {
+    async function toggleEntree(name: string) {
+        const bundleId = await getCurrentBundleId();
         if (entrees.includes(name)) {
+            await removeEntree(bundleId, name);
             setEntrees(entrees.filter(e => e !== name));
         } else if (entrees.length < maxEntrees) {
+            await addEntree(bundleId, name);
             setEntrees([...entrees, name]);
         }
     }                 
@@ -44,33 +56,32 @@ export default function Meal({ maxEntrees }: BundleType) {
                 title="Fried Rice"
                 upcharge="0.00"
                 selected={side === "Fried Rice"}
-                onSelect={() => setSide("Fried Rice")}
+                onSelect={() => selectSide("Fried Rice")}
             />
             <SimpleCard
                 title="White Steamed Rice"
                 upcharge="0.00"
                 selected={side === "White Steamed Rice"}
-                onSelect={() => setSide("White Steamed Rice")}
+                onSelect={() => selectSide("White Steamed Rice")}
             />
             <SimpleCard
                 title="Chow Mein"
                 upcharge="0.00"
                 selected={side === "Chow Mein"}
-                onSelect={() => setSide("Chow Mein")}
+                onSelect={() => selectSide("Chow Mein")}
             />
             <SimpleCard
                 title="Brown Steamed Rice"
                 upcharge="0.00"
                 selected={side === "Brown Steamed Rice"}
-                onSelect={() => setSide("Brown Steamed Rice")}
+                onSelect={() => selectSide("Brown Steamed Rice")}
             />
             <SimpleCard
                 title="Mixed Vegetables"
                 upcharge="0.00"
                 selected={side === "Mixed Vegetables"}
-                onSelect={() => setSide("Mixed Vegetables")}
+                onSelect={() => selectSide("Mixed Vegetables")}
             />
-
 
 
             <h2 className="text-4xl font-bold text-black mt-8">
