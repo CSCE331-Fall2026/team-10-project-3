@@ -152,6 +152,14 @@ public class ServerModel {
     }
 
     /**
+     * Gets an array containing all Bundle ids
+     * @return an int array containing each active bundle's id, in order of addition
+     */
+    public Integer[] getMealIds(){
+        return meals.keySet().toArray(new Integer[0]);
+    }
+
+    /**
      * Gets an ArrayList which contains all discounts in the order.
      *
      * <p>Returns an ArrayList consisting of all the discounts in the order.</p>
