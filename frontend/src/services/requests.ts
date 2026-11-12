@@ -1,11 +1,11 @@
-
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
 /**
  * 
  * @param type string describing bundle type
  * @returns bundle id and type of bundle packaged as json
  */
 export async function createBundle(type: string): Promise<number>{
-    const response = await fetch("http://localhost:8081/orders/bundles", {
+    const response = await fetch("`${API_BASE_URL}/orders`/bundles", {
         method: "POST",
         headers: {"Content-Type": "application/json"},
         body: JSON.stringify({type})
@@ -25,7 +25,7 @@ export async function createBundle(type: string): Promise<number>{
  * @return list of Bundle Ids
  */
 export async function getBundleIds() {
-    const response = await fetch(`http://localhost:8081/orders`);
+    const response = await fetch(`${API_BASE_URL}/orders`);
     if (!response.ok) {
         throw new Error("Failed to get order");
     }
@@ -48,7 +48,7 @@ export async function getCurrentBundleId() {
  * @param name side name
  */
 export async function addSide (bundleId: number, name: string) {
-    const response = await fetch(`http://localhost:8081/orders/bundles/${bundleId}/sides`, {
+    const response = await fetch(`${API_BASE_URL}/orders/bundles/${bundleId}/sides`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({name})
@@ -64,7 +64,7 @@ export async function addSide (bundleId: number, name: string) {
  * @param name entree name
  */
 export async function addEntree(bundleId: number, name: string) {
-    const response = await fetch(`http://localhost:8081/orders/bundles/${bundleId}/entrees`, {
+    const response = await fetch(`${API_BASE_URL}/orders/bundles/${bundleId}/entrees`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({name})
@@ -80,7 +80,7 @@ export async function addEntree(bundleId: number, name: string) {
  * @param name entree name
  */
 export async function addDrink(bundleId: number, name: string) {
-    const response = await fetch(`http://localhost:8081/orders/bundles/${bundleId}/drinks`, {
+    const response = await fetch(`${API_BASE_URL}/orders/bundles/${bundleId}/drinks`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({name})
@@ -96,7 +96,7 @@ export async function addDrink(bundleId: number, name: string) {
  * @param name entree name
  */
 export async function removeDrink(bundleId: number, name: string) {
-    const response = await fetch(`http://localhost:8081/orders/bundles/${bundleId}/drinks`, {
+    const response = await fetch(`${API_BASE_URL}/orders/bundles/${bundleId}/drinks`, {
         method: "DELETE",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({name})
@@ -112,7 +112,7 @@ export async function removeDrink(bundleId: number, name: string) {
  * @param name entree name
  */
 export async function removeSide(bundleId: number, name: string) {
-    const response = await fetch(`http://localhost:8081/orders/bundles/${bundleId}/sides`, {
+    const response = await fetch(`${API_BASE_URL}/orders/bundles/${bundleId}/sides`, {
         method: "DELETE",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({name})
@@ -128,7 +128,7 @@ export async function removeSide(bundleId: number, name: string) {
  * @param name entree name
  */
 export async function removeEntree(bundleId: number, name: string) {
-    const response = await fetch(`http://localhost:8081/orders/bundles/${bundleId}/entrees`, {
+    const response = await fetch(`${API_BASE_URL}/orders/bundles/${bundleId}/entrees`, {
         method: "DELETE",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({name})
@@ -145,7 +145,7 @@ export async function removeEntree(bundleId: number, name: string) {
  */
 
 export async function toggleSplitSide(bundleId: number){
-    const response = await fetch(`http://localhost:8081/orders/bundles/${bundleId}/split-sides`,
+    const response = await fetch(`${API_BASE_URL}/orders/bundles/${bundleId}/split-sides`,
         {
             method: "PUT"
         }
