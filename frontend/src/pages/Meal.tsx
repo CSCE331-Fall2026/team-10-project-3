@@ -143,12 +143,7 @@ export default function Meal({ maxEntrees }: BundleType) {
                 selected={sides.includes("Mixed Vegetables")}
                 onSelect={() => selectSide("Mixed Vegetables")}
             />
-            <SimpleCard
-                title="Super Greens"
-                upcharge="0.00"
-                selected={sides.includes("Super Greens")}
-                onSelect={() => selectSide("Super Greens")}
-            />
+
 
 
             <h2 className="text-4xl font-bold text-black mt-8">
