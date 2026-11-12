@@ -14,7 +14,9 @@ import type {
   BackendPlacedOrderDto,
 } from "./checkoutDtos";
 
-import { decimalMoneyToCents } from "./money";
+import {
+  decimalMoneyToCents,
+} from "./money";
 
 export function mapMenuItemDto(
   dto: BackendMenuItemDto,
@@ -112,12 +114,26 @@ export function mapCheckoutOrderDto(
   discountDtos: BackendDiscountDto[],
   currentDiscount: BackendDiscountDto | null,
 ): CheckoutOrder {
+  const bundles =
+    bundleDtos.map(mapOrderBundleDto);
+
+  const subtotalCents =
+    bundles.reduce(
+      (total, bundle) =>
+        total + bundle.priceCents,
+      0,
+    );
+
   return {
     complete: summary.complete,
-    size: summary.size,
 
-    bundles:
-      bundleDtos.map(mapOrderBundleDto),
+    /*
+     * bundleIds is safer than model.maxIndex when bundles
+     * have been removed.
+     */
+    size: bundles.length,
+
+    bundles,
 
     discounts: discountDtos.map(
       (discount) =>
@@ -126,6 +142,8 @@ export function mapCheckoutOrderDto(
           currentDiscount?.id,
         ),
     ),
+
+    subtotalCents,
 
     totalCents: decimalMoneyToCents(
       summary.price,
@@ -140,8 +158,18 @@ export function mapPlacedOrderDto(
     return {};
   }
 
+  const orderId =
+    dto.orderId ?? dto.id;
+
+  const rawDisplayNumber =
+    dto.displayNumber ?? orderId;
+
   return {
-    orderId: dto.orderId ?? dto.id,
-    displayNumber: dto.displayNumber,
+    orderId,
+
+    displayNumber:
+      rawDisplayNumber === undefined
+        ? undefined
+        : rawDisplayNumber % 1000,
   };
 }

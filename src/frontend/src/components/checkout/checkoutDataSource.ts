@@ -30,20 +30,14 @@ export interface CheckoutDataSource {
   placeOrder(): Promise<PlacedOrder>;
 }
 
-/*
- * Set VITE_API_BASE_URL in .env when necessary:
- *
- * VITE_API_BASE_URL=http://localhost:8081
- *
- * The localhost fallback connects directly to the currently
- * documented Spring Boot server.
- */
 const API_BASE_URL = (
   import.meta.env.VITE_API_BASE_URL ??
   "http://localhost:8081"
 ).replace(/\/+$/, "");
 
-function createEndpoint(path: string): string {
+function createEndpoint(
+  path: string,
+): string {
   const normalizedPath =
     path.startsWith("/")
       ? path
@@ -52,7 +46,7 @@ function createEndpoint(path: string): string {
   return `${API_BASE_URL}${normalizedPath}`;
 }
 
-async function getErrorMessage(
+async function getResponseError(
   response: Response,
 ): Promise<string> {
   const defaultMessage =
@@ -62,7 +56,7 @@ async function getErrorMessage(
     const responseText =
       await response.text();
 
-    if (!responseText) {
+    if (!responseText.trim()) {
       return defaultMessage;
     }
 
@@ -127,7 +121,7 @@ async function sendRequest(
 
   if (!response.ok) {
     throw new Error(
-      await getErrorMessage(response),
+      await getResponseError(response),
     );
   }
 
@@ -138,10 +132,8 @@ async function requestJson<T>(
   path: string,
   options?: RequestInit,
 ): Promise<T> {
-  const response = await sendRequest(
-    path,
-    options,
-  );
+  const response =
+    await sendRequest(path, options);
 
   const responseText =
     await response.text();
@@ -152,7 +144,45 @@ async function requestJson<T>(
     );
   }
 
-  return JSON.parse(responseText) as T;
+  try {
+    return JSON.parse(responseText) as T;
+  } catch {
+    throw new Error(
+      `The backend returned invalid JSON for ${path}.`,
+    );
+  }
+}
+
+/*
+ * Spring may serialize ResponseEntity<String> as plain text
+ * instead of a JSON string. This handles either format.
+ */
+async function requestString(
+  path: string,
+  options?: RequestInit,
+): Promise<string> {
+  const response =
+    await sendRequest(path, options);
+
+  const responseText =
+    await response.text();
+
+  if (!responseText.trim()) {
+    return "";
+  }
+
+  try {
+    const parsed =
+      JSON.parse(responseText) as unknown;
+
+    if (typeof parsed === "string") {
+      return parsed;
+    }
+  } catch {
+    // The response is plain text.
+  }
+
+  return responseText;
 }
 
 async function requestOptionalJson<T>(
@@ -180,10 +210,6 @@ async function requestOptionalJson<T>(
     },
   );
 
-  /*
-   * A missing current discount may reasonably be represented by
-   * either 204 No Content or 404 Not Found.
-   */
   if (
     response.status === 204 ||
     response.status === 404
@@ -193,7 +219,7 @@ async function requestOptionalJson<T>(
 
   if (!response.ok) {
     throw new Error(
-      await getErrorMessage(response),
+      await getResponseError(response),
     );
   }
 
@@ -204,17 +230,21 @@ async function requestOptionalJson<T>(
     return null;
   }
 
-  return JSON.parse(responseText) as T;
+  try {
+    return JSON.parse(responseText) as T;
+  } catch {
+    throw new Error(
+      `The backend returned invalid JSON for ${path}.`,
+    );
+  }
 }
 
-async function requestWithoutRequiredBody(
+async function requestText(
   path: string,
   options?: RequestInit,
 ): Promise<string> {
-  const response = await sendRequest(
-    path,
-    options,
-  );
+  const response =
+    await sendRequest(path, options);
 
   return response.text();
 }
@@ -233,7 +263,7 @@ async function loadBundle(
     sides,
     drinks,
   ] = await Promise.all([
-    requestJson<string>(
+    requestString(
       `/orders/bundles/${encodedBundleId}/type`,
     ),
 
@@ -278,9 +308,12 @@ Promise<BackendDiscountDto | null> {
 
 async function loadAvailableDiscounts():
 Promise<BackendDiscountDto[]> {
-  return requestJson<BackendDiscountDto[]>(
-    "/orders/discounts/load",
-  );
+  const discounts =
+    await requestOptionalJson<
+      BackendDiscountDto[]
+    >("/orders/discounts/load");
+
+  return discounts ?? [];
 }
 
 async function loadCheckoutOrder():
@@ -290,29 +323,17 @@ Promise<CheckoutOrder> {
       "/orders",
     );
 
-  /*
-   * The backend documentation describes bundleId as the index
-   * assigned to a bundle and only exposes the number of bundles
-   * in GET /orders. Therefore the integration loads bundle
-   * indexes from 0 through size - 1.
-   *
-   * A future aggregate GET /orders response containing bundle IDs
-   * would remove the need for these additional requests.
-   */
-  const bundleIds = Array.from(
-    {
-      length: summary.size,
-    },
-    (_, index) => index,
-  );
-
   const [
     bundles,
     availableDiscounts,
     currentDiscount,
   ] = await Promise.all([
+    /*
+     * Use the real IDs returned by the backend instead
+     * of assuming they are sequential.
+     */
     Promise.all(
-      bundleIds.map(loadBundle),
+      summary.bundleIds.map(loadBundle),
     ),
 
     loadAvailableDiscounts(),
@@ -328,6 +349,22 @@ Promise<CheckoutOrder> {
   );
 }
 
+function generateDisplayNumber(): number {
+  if (
+    typeof crypto !== "undefined" &&
+    typeof crypto.getRandomValues ===
+      "function"
+  ) {
+    const values = new Uint32Array(1);
+
+    crypto.getRandomValues(values);
+
+    return values[0] % 1000;
+  }
+
+  return Date.now() % 1000;
+}
+
 export const kotlinCheckoutDataSource:
 CheckoutDataSource = {
   getOrder(): Promise<CheckoutOrder> {
@@ -337,7 +374,7 @@ CheckoutDataSource = {
   async removeBundle(
     bundleId: number,
   ): Promise<CheckoutOrder> {
-    await requestWithoutRequiredBody(
+    await requestText(
       `/orders/bundles/${encodeURIComponent(
         bundleId,
       )}`,
@@ -354,7 +391,7 @@ CheckoutDataSource = {
     selected: boolean,
   ): Promise<CheckoutOrder> {
     if (!selected) {
-      await requestWithoutRequiredBody(
+      await requestText(
         "/orders/discounts",
         {
           method: "DELETE",
@@ -365,8 +402,7 @@ CheckoutDataSource = {
     }
 
     /*
-     * PUT /orders/discounts expects the complete backend discount
-     * object rather than only its ID.
+     * The backend expects the complete Discount object.
      */
     const availableDiscounts =
       await loadAvailableDiscounts();
@@ -383,10 +419,11 @@ CheckoutDataSource = {
       );
     }
 
-    await requestWithoutRequiredBody(
+    await requestText(
       "/orders/discounts",
       {
         method: "PUT",
+
         body: JSON.stringify(
           selectedDiscount,
         ),
@@ -399,31 +436,38 @@ CheckoutDataSource = {
   async placeOrder():
   Promise<PlacedOrder> {
     const responseText =
-      await requestWithoutRequiredBody(
+      await requestText(
         "/orders",
         {
           method: "POST",
         },
       );
 
-    if (!responseText.trim()) {
-      return mapPlacedOrderDto();
+    if (responseText.trim()) {
+      try {
+        const dto =
+          JSON.parse(
+            responseText,
+          ) as BackendPlacedOrderDto;
+
+        const placedOrder =
+          mapPlacedOrderDto(dto);
+
+        return {
+          ...placedOrder,
+
+          displayNumber:
+            placedOrder.displayNumber ??
+            generateDisplayNumber(),
+        };
+      } catch {
+        // The current endpoint does not promise JSON.
+      }
     }
 
-    try {
-      const dto =
-        JSON.parse(
-          responseText,
-        ) as BackendPlacedOrderDto;
-
-      return mapPlacedOrderDto(dto);
-    } catch {
-      /*
-       * The documented endpoint does not promise JSON, so a
-       * successful non-JSON response still means placement
-       * succeeded.
-       */
-      return mapPlacedOrderDto();
-    }
+    return {
+      displayNumber:
+        generateDisplayNumber(),
+    };
   },
 };

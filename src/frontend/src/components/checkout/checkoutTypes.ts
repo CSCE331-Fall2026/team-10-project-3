@@ -2,11 +2,6 @@ export type MenuItemStatus =
   | "ACTIVE"
   | "INACTIVE";
 
-/*
- * These menu-item types can remain available for the menu and
- * bundle-configuration screens. Checkout itself now works with
- * OrderBundle instead of individual cart lines.
- */
 export interface MenuItem {
   id: number;
   name: string;
@@ -14,12 +9,6 @@ export interface MenuItem {
   priceCents: number;
   premiumUpchargeCents: number;
   status: MenuItemStatus;
-}
-
-export interface OrderModifier {
-  id: number;
-  name: string;
-  priceAdjustmentCents?: number;
 }
 
 export interface OrderBundle {
@@ -47,14 +36,18 @@ export interface CheckoutOrder {
   bundles: OrderBundle[];
   discounts: SelectableDiscount[];
 
+  /*
+   * Calculated by adding the prices returned by each
+   * bundle-price endpoint.
+   */
+  subtotalCents: number;
+
+  /*
+   * Authoritative price returned by GET /orders.
+   */
   totalCents: number;
 }
 
-/*
- * POST /orders currently has no documented response body.
- * These values are optional so the frontend can also support a
- * future backend response containing an order ID or display number.
- */
 export interface PlacedOrder {
   orderId?: number;
   displayNumber?: number;

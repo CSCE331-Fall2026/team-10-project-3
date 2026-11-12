@@ -6,14 +6,17 @@ import {
 
 import logo from "../assets/panda-express-logo.png";
 
-import {
-  mockCheckoutDataSource,
-} from "../components/checkout/mockCheckoutDataSource";
+import type {
+  CheckoutDataSource,
+} from "../components/checkout/checkoutDataSource";
 
 import {
   kotlinCheckoutDataSource,
-  type CheckoutDataSource,
 } from "../components/checkout/checkoutDataSource";
+
+import {
+  mockCheckoutDataSource,
+} from "../components/checkout/mockCheckoutDataSource";
 
 import type {
   CheckoutOrder,
@@ -39,6 +42,12 @@ interface CheckoutPageProps {
   onAddMoreItems?: () => void;
 }
 
+const defaultCheckoutDataSource =
+  import.meta.env.VITE_USE_REAL_CHECKOUT ===
+  "true"
+    ? kotlinCheckoutDataSource
+    : mockCheckoutDataSource;
+
 function getErrorMessage(
   error: unknown,
   fallback: string,
@@ -49,14 +58,21 @@ function getErrorMessage(
 }
 
 export default function CheckoutPage({
-  dataSource = mockCheckoutDataSource,
+  dataSource = defaultCheckoutDataSource,
 
   onBackToStart = () => {
-    window.location.assign("/");
+    window.location.assign("/order");
   },
 
+  /*
+   * This only navigates away. It deliberately does not delete
+   * the current backend order, so newly selected items are added
+   * to the same in-progress order.
+   *
+   * Replace "/" if your menu uses a different route.
+   */
   onAddMoreItems = () => {
-    window.location.assign("/");
+    window.location.assign("/order");
   },
 }: CheckoutPageProps) {
   const [order, setOrder] =

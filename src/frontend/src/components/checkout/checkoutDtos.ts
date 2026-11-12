@@ -18,10 +18,11 @@ export interface BackendOrderSummaryDto {
   complete: boolean;
   price: string | number;
   size: number;
+  bundleIds: number[];
 }
 
 /*
- * This DTO is assembled by the frontend from the individual
+ * Assembled by the frontend from the individual
  * bundle endpoints.
  */
 export interface BackendOrderBundleDto {
@@ -36,10 +37,7 @@ export interface BackendOrderBundleDto {
 }
 
 /*
- * Used by:
- * GET    /orders/discounts
- * PUT    /orders/discounts
- * GET    /orders/discounts/load
+ * Matches the backend Discount JSON shape.
  */
 export interface BackendDiscountDto {
   id: number;
@@ -49,8 +47,9 @@ export interface BackendDiscountDto {
 }
 
 /*
- * POST /orders has no documented response body, but this allows
- * the frontend to use IDs if the backend returns them later.
+ * POST /orders currently returns no body. These properties
+ * allow the frontend to support a response later without
+ * requiring another rewrite.
  */
 export interface BackendPlacedOrderDto {
   orderId?: number;

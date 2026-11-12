@@ -13,7 +13,14 @@ export function OrderConfirmation({
 }: OrderConfirmationProps) {
   const confirmationNumber =
     placedOrder.displayNumber ??
-    placedOrder.orderId;
+    (placedOrder.orderId === undefined
+      ? undefined
+      : placedOrder.orderId % 1000);
+
+  const formattedNumber =
+    confirmationNumber
+      ?.toString()
+      .padStart(3, "0");
 
   return (
     <main className="grid min-h-screen min-h-dvh place-items-center bg-stone-100 p-6">
@@ -31,14 +38,14 @@ export function OrderConfirmation({
           to the restaurant.
         </p>
 
-        {confirmationNumber !== undefined && (
+        {formattedNumber !== undefined && (
           <div className="mt-6 rounded-2xl bg-stone-100 p-5">
             <p className="text-sm font-semibold uppercase tracking-wide text-stone-500">
               Order number
             </p>
 
             <p className="mt-1 text-3xl font-black text-stone-950">
-              {confirmationNumber}
+              #{formattedNumber}
             </p>
           </div>
         )}

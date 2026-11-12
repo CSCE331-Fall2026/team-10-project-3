@@ -23,10 +23,28 @@ const currencyFormatter =
     currency: "USD",
   });
 
-function formatMoney(cents: number): string {
+function formatMoney(
+  cents: number,
+): string {
   return currencyFormatter.format(
     cents / 100,
   );
+}
+
+function formatAdjustment(
+  cents: number,
+): string {
+  if (cents > 0) {
+    return `+${formatMoney(cents)}`;
+  }
+
+  if (cents < 0) {
+    return `−${formatMoney(
+      Math.abs(cents),
+    )}`;
+  }
+
+  return formatMoney(0);
 }
 
 export function OrderSummaryPanel({
@@ -41,6 +59,15 @@ export function OrderSummaryPanel({
     order.bundles.length > 0 &&
     order.complete &&
     !disabled;
+
+  /*
+   * The backend does not return tax and discount totals
+   * separately. The difference is still accurate, so the
+   * MVP displays it as a combined adjustment.
+   */
+  const adjustmentCents =
+    order.totalCents -
+    order.subtotalCents;
 
   return (
     <aside className="border-t border-stone-200 bg-white p-5 sm:p-8 lg:overflow-y-auto lg:border-l lg:border-t-0 lg:p-10">
@@ -110,16 +137,47 @@ export function OrderSummaryPanel({
 
         <div className="my-8 border-t border-stone-200" />
 
-        <div className="flex items-center justify-between gap-4">
-          <span className="text-lg font-bold text-stone-950">
-            Total
-          </span>
+        <div className="space-y-3">
+          <div className="flex items-center justify-between gap-4 text-stone-700">
+            <span>Subtotal</span>
 
-          <span className="text-2xl font-black text-stone-950">
-            {formatMoney(
-              order.totalCents,
-            )}
-          </span>
+            <span>
+              {formatMoney(
+                order.subtotalCents,
+              )}
+            </span>
+          </div>
+
+          <div className="flex items-center justify-between gap-4 text-stone-700">
+            <span>
+              Taxes &amp; discounts
+            </span>
+
+            <span>
+              {formatAdjustment(
+                adjustmentCents,
+              )}
+            </span>
+          </div>
+
+          <p className="text-xs text-stone-500">
+            Tax and discount adjustments are
+            reflected in the final total.
+          </p>
+
+          <div className="border-t border-stone-200 pt-4">
+            <div className="flex items-center justify-between gap-4">
+              <span className="text-lg font-bold text-stone-950">
+                Total
+              </span>
+
+              <span className="text-2xl font-black text-stone-950">
+                {formatMoney(
+                  order.totalCents,
+                )}
+              </span>
+            </div>
+          </div>
         </div>
 
         {!order.complete &&

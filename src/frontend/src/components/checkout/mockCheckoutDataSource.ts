@@ -13,7 +13,7 @@ const initialMockOrder: CheckoutOrder = {
 
   bundles: [
     {
-      id: 0,
+      id: 10,
       bundleType: "Bowl",
       priceCents: 1090,
       complete: true,
@@ -29,7 +29,7 @@ const initialMockOrder: CheckoutOrder = {
       drinks: [],
     },
     {
-      id: 1,
+      id: 12,
       bundleType: "Plate",
       priceCents: 1240,
       complete: true,
@@ -46,7 +46,7 @@ const initialMockOrder: CheckoutOrder = {
       drinks: [],
     },
     {
-      id: 2,
+      id: 15,
       bundleType: "Bigger Plate",
       priceCents: 1390,
       complete: true,
@@ -84,7 +84,8 @@ const initialMockOrder: CheckoutOrder = {
     },
   ],
 
-  totalCents: 3720,
+  subtotalCents: 3720,
+  totalCents: 4027,
 };
 
 let mockOrder: CheckoutOrder =
@@ -145,7 +146,16 @@ CheckoutOrder {
       subtotalCents,
     );
 
-  const bundlesComplete =
+  const taxableCents = Math.max(
+    0,
+    subtotalCents - discountCents,
+  );
+
+  const taxCents = Math.round(
+    taxableCents * 0.0825,
+  );
+
+  const complete =
     mockOrder.bundles.length > 0 &&
     mockOrder.bundles.every(
       (bundle) => bundle.complete,
@@ -154,16 +164,32 @@ CheckoutOrder {
   mockOrder = {
     ...mockOrder,
 
-    complete: bundlesComplete,
+    complete,
     size: mockOrder.bundles.length,
 
-    totalCents: Math.max(
-      0,
-      subtotalCents - discountCents,
-    ),
+    subtotalCents,
+
+    totalCents:
+      taxableCents + taxCents,
   };
 
   return copyOrder();
+}
+
+function generateDisplayNumber(): number {
+  if (
+    typeof crypto !== "undefined" &&
+    typeof crypto.getRandomValues ===
+      "function"
+  ) {
+    const values = new Uint32Array(1);
+
+    crypto.getRandomValues(values);
+
+    return values[0] % 1000;
+  }
+
+  return Date.now() % 1000;
 }
 
 export const mockCheckoutDataSource:
@@ -231,10 +257,6 @@ CheckoutDataSource = {
           (discount) => ({
             ...discount,
 
-            /*
-             * The backend supports only one
-             * applied discount at a time.
-             */
             selected:
               discount.id === discountId
                 ? selected
@@ -271,15 +293,13 @@ CheckoutDataSource = {
 
     return {
       orderId: 501,
-      displayNumber: 15,
+
+      displayNumber:
+        generateDisplayNumber(),
     };
   },
 };
 
-/*
- * Optional utility for tests or Storybook stories that need to
- * restore the mock after mutating it.
- */
 export function resetMockCheckoutOrder():
 void {
   mockOrder =
