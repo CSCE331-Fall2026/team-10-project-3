@@ -1,36 +1,44 @@
 export function decimalMoneyToCents(
   value: string | number,
 ): number {
-  const normalized = String(value).trim();
+  const numericValue =
+    typeof value === "number"
+      ? value
+      : Number(value);
 
-  if (!/^\d+(\.\d{1,2})?$/.test(normalized)) {
+  if (
+    !Number.isFinite(numericValue) ||
+    numericValue < 0
+  ) {
     throw new Error(
-      `Invalid non-negative monetary value: ${normalized}`,
+      `Invalid non-negative monetary value: ${value}`,
     );
   }
 
-  const [wholePart, decimalPart = ""] =
-    normalized.split(".");
-
-  const paddedDecimalPart = decimalPart.padEnd(
-    2,
-    "0",
+  /*
+   * The backend may return calculated prices with more than
+   * two decimal places, such as 9.20125. Checkout displays
+   * currency to the nearest cent.
+   */
+  return Math.round(
+    (numericValue + Number.EPSILON) * 100,
   );
-
-  const wholeCents =
-    Number.parseInt(wholePart, 10) * 100;
-
-  const fractionalCents = Number.parseInt(
-    paddedDecimalPart,
-    10,
-  );
-
-  return wholeCents + fractionalCents;
 }
 
-export function formatMoney(cents: number): string {
-  return new Intl.NumberFormat("en-US", {
+const currencyFormatter =
+  new Intl.NumberFormat("en-US", {
     style: "currency",
     currency: "USD",
-  }).format(cents / 100);
+  });
+
+export function formatMoney(
+  cents: number,
+): string {
+  if (!Number.isFinite(cents)) {
+    return currencyFormatter.format(0);
+  }
+
+  return currencyFormatter.format(
+    cents / 100,
+  );
 }

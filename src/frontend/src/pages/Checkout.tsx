@@ -42,11 +42,11 @@ interface CheckoutPageProps {
   onAddMoreItems?: () => void;
 }
 
-const defaultCheckoutDataSource =
-  import.meta.env.VITE_USE_REAL_CHECKOUT ===
-  "true"
-    ? kotlinCheckoutDataSource
-    : mockCheckoutDataSource;
+const defaultCheckoutDataSource = kotlinCheckoutDataSource;
+  // import.meta.env.VITE_USE_REAL_CHECKOUT ===
+  // "true"
+  //   ? kotlinCheckoutDataSource
+  //   : mockCheckoutDataSource;
 
 function getErrorMessage(
   error: unknown,

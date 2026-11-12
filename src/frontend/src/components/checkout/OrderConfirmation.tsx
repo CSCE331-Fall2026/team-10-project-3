@@ -34,8 +34,7 @@ export function OrderConfirmation({
         </h1>
 
         <p className="mt-3 text-stone-600">
-          Your order was successfully sent
-          to the restaurant.
+          Your order will be ready shortly!
         </p>
 
         {formattedNumber !== undefined && (
