@@ -28,6 +28,7 @@ This section goes through what each endpoint does and how it works.
   "complete" : Boolean,
   "price": Double,
   "size": Int,
+  "nextId": Int,
   "bundleIds": [Int]
 }
 ```

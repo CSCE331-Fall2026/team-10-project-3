@@ -17,7 +17,7 @@ data class MenuItemSummaryDto(
 
 data class Type(val type: String? = null)
 
-data class Order(val complete: Boolean, val price: Double, val size: Int, val bundleIds: List<Int>)
+data class Order(val complete: Boolean, val price: Double, val size: Int, val nextId: Int, val bundleIds: List<Int>)
 
 
 @RestController
@@ -319,7 +319,7 @@ class OrderController {
      */
     @GetMapping("")
     fun getOrderInformation():ResponseEntity<Order>
-    =  ResponseEntity.ok(Order(model.isOrderComplete,model.total,model.maxIndex, model.mealIds.toList()))
+    =  ResponseEntity.ok(Order(model.isOrderComplete,model.total,model.size(), model.maxIndex, model.mealIds.toList()))
 
     /**
      * Deletes the entire order
