@@ -4,6 +4,8 @@ services:
       context: ./frontend
       dockerfile: Dockerfile
     image: frontend-app:latest
+    ports:
+      - "8085:80"
 
   backend:
     build:
