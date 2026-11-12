@@ -166,6 +166,36 @@ export default function Meal({ maxEntrees }: BundleType) {
                 selected={drink === "Watermelon Mango Refresher"}
                 onSelect={() => selectDrink("Watermelon Mango Refresher")}
             />
+            <SimpleCard
+                title="Mango Guava Tea"
+                upcharge="0.00"
+                selected={drink === "Mango Guava Tea"}
+                onSelect={() => selectDrink("Mango Guava Tea")}
+            />
+            <SimpleCard
+                title="Peach Lychee Refresher"
+                upcharge="0.00"
+                selected={drink === "Peach Lychee Refresher "}
+                onSelect={() => selectDrink("Peach Lychee Refresher")}
+            />
+            <SimpleCard
+                title="Dasani Bottled Water"
+                upcharge="0.00"
+                selected={drink === "Dasani Bottled Water"}
+                onSelect={() => selectDrink("Dasani Bottled Water")}
+            />
+            <SimpleCard
+                title="Sprite"
+                upcharge="0.00"
+                selected={drink === "Sprite"}
+                onSelect={() => selectDrink("Sprite")}
+            />
+            <SimpleCard
+                title="Iced Tea"
+                upcharge="0.00"
+                selected={drink === "Iced Tea"}
+                onSelect={() => selectDrink("Iced Tea")}
+            />
             <Footer></Footer>
         </main>
     );
