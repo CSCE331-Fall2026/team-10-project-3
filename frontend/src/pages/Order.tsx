@@ -30,7 +30,7 @@ export default function Order() {
       <div className="grid grid-cols-3 gap-4 ml-auto mr-auto">
         {/**Need to go back and pass data to route*/}
         <LargeCard
-          to="/pickentree"
+          to="/order/bowl"
           title="Bowl"
           price="8.50"
           description="1 Base & 1 Entree"
@@ -39,7 +39,7 @@ export default function Order() {
           onSelect ={() => handleButtonSelection("Bowl")}
         ></LargeCard>
         <LargeCard
-          to="/pickentree"
+          to="/order/plate"
           title="Plate"
           price="10.50"
           description="1 Base & 1 Entree"
@@ -48,7 +48,7 @@ export default function Order() {
           onSelect ={() => handleButtonSelection("Plate")}
         ></LargeCard>
         <LargeCard
-            to="/pickentree"
+            to="/order/bigger-plate"
             title="Bigger Plate"
             price="12.50"
             description="3 Bases & 1 Entree"

@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 
 type CardProps = {
   title: string;
@@ -33,17 +33,19 @@ export default function LargeCard({
   className = "",
   onSelect,
 }: CardProps) {
+  const navigate = useNavigate();
   return (
     <Link
       to={to}
       className="block w-fit"
-      onClick={(event) => {
+      onClick={async (event) => {
         //if onSelect is defined
         if (onSelect) {
           //dont navigate immediately
           event.preventDefault();
           //call function provided
-          onSelect();
+          await onSelect();
+          navigate(to);
         }
       }}
     >

@@ -15,5 +15,6 @@ export async function createBundle(type: string){
         throw new Error("Failed to create bundle");
     }
 
-    return response.json();
+    const text = await response.text();
+    return text ? JSON.parse(text) : null;
 }
