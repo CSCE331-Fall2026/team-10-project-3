@@ -13,6 +13,7 @@
 
 **Blockers:**
 - None
+  
 **Decisions:**
 - Confirm Sprint Goals
   - Move rewards feature to Sprint 3
@@ -48,6 +49,7 @@
 - The integration of various parts of the project makes things difficult
 - Scope of roles and responsibilities needs clarifying
 - Missing User Schema
+  
 **Decisions:**
 - Move OAuth integration to Sprint 2
 - Discuss database & hosting situation next meeting
@@ -67,7 +69,8 @@ Attendees (4/4):
 - Rylan D'Souza
 
 **Blockers:**
-- None  
+- None
+  
 **Decisions:**
 - Slight confusion on who is working on which part, so re-establish who works on which user story tasks
 
@@ -86,7 +89,8 @@ Attendees (4/4):
 - Rylan D'Souza
 
 **Blockers:**
-- None  
+- None
+  
 **Decisions:**
 - Keep working on yesterday's goals and tasks
 
@@ -106,6 +110,7 @@ Attendees (4/4):
 
 **Blockers:**
  - none
+   
 **Decisions:**
 - What went well?
   - Splitting up tasks effectively, adhering to our respective roles with much overlap
