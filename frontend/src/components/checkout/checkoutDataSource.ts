@@ -101,7 +101,6 @@ async function sendRequest(
   const response = await fetch(
     createEndpoint(path),
     {
-      credentials: "include",
       ...options,
 
       headers: {
@@ -192,7 +191,6 @@ async function requestOptionalJson<T>(
   const response = await fetch(
     createEndpoint(path),
     {
-      credentials: "include",
       ...options,
 
       headers: {
