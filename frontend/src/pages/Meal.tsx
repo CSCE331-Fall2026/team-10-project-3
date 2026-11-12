@@ -4,12 +4,17 @@ import { useState } from "react";
 import NavBar from "../components/NavBar";
 import Footer from "../components/Footer";
 import SimpleCard from "../components/SimpleCard";
+import { useSearchParams } from "react-router-dom";
 
-import { getCurrentBundleId, addEntree, removeEntree, addSide, removeSide, addDrink, removeDrink } from "../services/requests";
+import { getCurrentBundleId, addEntree, removeEntree, addSide, removeSide, addDrink, removeDrink, toggleSplitSide } from "../services/requests";
 //let selectedItems = [];
 
 type BundleType = { maxEntrees: number };
 export default function Meal({ maxEntrees }: BundleType) {
+    const [searchParams] = useSearchParams();
+    const bundleIdParam = searchParams.get("bundleId");
+    const bundleId = bundleIdParam ? Number(bundleIdParam) : null;
+
     let bt = "";
     let trackedPrice = 8.50;
     if (maxEntrees === 1) {
@@ -23,18 +28,57 @@ export default function Meal({ maxEntrees }: BundleType) {
         trackedPrice = 12.50;
     }
 
-    const [side, setSide] = useState("");
+    const [sides, setSides] = useState<string[]>([]);
+    const [updatingSide, setUpdatingSides] = useState(false);
+
     async function selectSide(name: string) {
-        const bundleId = await getCurrentBundleId();
-        if (side !== "") {
-            await removeSide(bundleId, side);
+        if(bundleId === null || updatingSide) return;
+        setUpdatingSides(true);
+        try{
+            //remove side if clicked twice
+            if(sides.includes(name)){
+                await removeSide(bundleId, name);
+
+                if(sides.length === 2){
+                    await toggleSplitSide(bundleId);
+                }
+                //delete name from sides
+                setSides(sides.filter(s=> s !== name));
+            }
+            
+            // if no sides, and you click one, add it
+            else if(sides.length === 0){
+
+                await addSide(bundleId, name);
+                setSides([name]);
+            }
+
+            //if one side is already selected, add second half side
+            else if(sides.length === 1){
+                await toggleSplitSide(bundleId);
+
+                try{
+                    await addSide(bundleId, name);
+
+                    setSides([...sides, name]);
+                }
+                catch(e){
+                    //if there is an error, undo
+                    await toggleSplitSide(bundleId);
+                    throw e;
+                }
+            }
         }
-            await addSide(bundleId, name);
-            setSide(name);
+        catch (e){
+            console.error("Failed to update sides:",e);
+        }
+        finally{
+            setUpdatingSides(false);
+        }
     } 
     const [entrees, setEntrees] = useState<string[]>([]);                 
     async function toggleEntree(name: string) {
-        const bundleId = await getCurrentBundleId();
+        if(bundleId === null) return;
         if (entrees.includes(name)) {
             await removeEntree(bundleId, name);
             setEntrees(entrees.filter(e => e !== name));
@@ -45,14 +89,16 @@ export default function Meal({ maxEntrees }: BundleType) {
     }  
     const [drink, setDrink] = useState("");
     async function selectDrink(name: string) {
-        const bundleId = await getCurrentBundleId();
+        if(bundleId === null) return;
         if (drink !== "") {
             await removeDrink(bundleId, drink);
         }
         await addDrink(bundleId, name);
         setDrink(name);
     }                
-
+    if(bundleId === null){
+        return <p>Meal is not valid. Go back.</p>;
+    }
 
     return(
         <main className="bg-orange-100 min-h-screen flex flex-col">
@@ -61,40 +107,46 @@ export default function Meal({ maxEntrees }: BundleType) {
                 Pick a Side
             </h2>
 
+            <p className="text-lg font-bold my-4">
+                {sides.length === 0 && "Choose your side"}
+                {sides.length === 1 && `${sides[0]}`}
+                {sides.length === 2 && `1/2 ${sides[0]} + 1/2 ${sides[1]}`}
+            </p>
+
             <SimpleCard
                 title="Fried Rice"
                 upcharge="0.00"
-                selected={side === "Fried Rice"}
+                selected={sides.includes("Fried Rice")}
                 onSelect={() => selectSide("Fried Rice")}
             />
             <SimpleCard
                 title="White Steamed Rice"
                 upcharge="0.00"
-                selected={side === "White Steamed Rice"}
+                selected={sides.includes("White Steamed Rice")}
                 onSelect={() => selectSide("White Steamed Rice")}
             />
             <SimpleCard
                 title="Chow Mein"
                 upcharge="0.00"
-                selected={side === "Chow Mein"}
+                selected={sides.includes("Chow Mein")}
                 onSelect={() => selectSide("Chow Mein")}
             />
             <SimpleCard
                 title="Brown Steamed Rice"
                 upcharge="0.00"
-                selected={side === "Brown Steamed Rice"}
+                selected={sides.includes("Brown Steamed Rice")}
                 onSelect={() => selectSide("Brown Steamed Rice")}
             />
             <SimpleCard
                 title="Mixed Vegetables"
                 upcharge="0.00"
-                selected={side === "Mixed Vegetables"}
+                selected={sides.includes("Mixed Vegetables")}
                 onSelect={() => selectSide("Mixed Vegetables")}
             />
             <SimpleCard
                 title="Super Greens"
                 upcharge="0.00"
-                selected={side === "Super Greens"}
+                selected={sides.includes("Super Greens")}
                 onSelect={() => selectSide("Super Greens")}
             />
 
@@ -175,7 +227,7 @@ export default function Meal({ maxEntrees }: BundleType) {
             <SimpleCard
                 title="Peach Lychee Refresher"
                 upcharge="0.00"
-                selected={drink === "Peach Lychee Refresher "}
+                selected={drink === "Peach Lychee Refresher"}
                 onSelect={() => selectDrink("Peach Lychee Refresher")}
             />
             <SimpleCard

@@ -4,7 +4,7 @@
  * @param type string describing bundle type
  * @returns bundle id and type of bundle packaged as json
  */
-export async function createBundle(type: string){
+export async function createBundle(type: string): Promise<number>{
     const response = await fetch("http://localhost:8081/orders/bundles", {
         method: "POST",
         headers: {"Content-Type": "application/json"},
@@ -15,8 +15,9 @@ export async function createBundle(type: string){
         throw new Error("Failed to create bundle");
     }
 
-    const text = await response.text();
-    return text ? JSON.parse(text) : null;
+    const bundleId = Number(await response.text());
+
+    return bundleId;
 }
 
 /**
@@ -134,5 +135,23 @@ export async function removeEntree(bundleId: number, name: string) {
     });
     if (!response.ok) {
         throw new Error("Failed to remove an entree");
+    }
+}
+
+
+/**
+ * Toggles if a bundle has two half-sides
+ * @param bundleId id of bundle
+ */
+
+export async function toggleSplitSide(bundleId: number){
+    const response = await fetch(`http://localhost:8081/orders/bundles/${bundleId}/split-sides`,
+        {
+            method: "PUT"
+        }
+    );
+
+    if(!response.ok){
+        throw new Error("Failed to split sides");
     }
 }

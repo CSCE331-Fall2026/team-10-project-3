@@ -8,7 +8,7 @@ type CardProps = {
   img: string;
   alt: string;
   className?: string;
-  onSelect?: () => void;
+  onSelect?: () => Promise<number>;
 };
 
 /**
@@ -43,9 +43,13 @@ export default function LargeCard({
         if (onSelect) {
           //dont navigate immediately
           event.preventDefault();
-          //call function provided
-          await onSelect();
-          navigate(to);
+          try{
+            const bundleId = await onSelect();
+            navigate(`${to}?bundleId=${bundleId}`);
+          }
+          catch (e){
+            console.error("Failed to create bundle ", e);
+          }
         }
       }}
     >

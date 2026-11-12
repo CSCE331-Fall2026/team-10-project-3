@@ -14,9 +14,8 @@ export default function Order() {
    * handles selection of a bundle
    * @param type string describing the bundle type to create
    */
-  async function handleButtonSelection(type: string){
-    const bundle = await createBundle(type);
-    console.log(bundle);
+  async function handleButtonSelection(type: string): Promise<number>{
+    return await createBundle(type);
   }
 
 
