@@ -73,7 +73,7 @@ class OrderController {
     /**
      * Adds a bundle to the order
      *
-     * @param an body request that contains the type; if there is no body the type will automatically be a "Bowl"
+     * @param a body request that contains the type; if there is no body the type will automatically be a "Bowl"
      */
     @PostMapping("/bundles")
     fun addMeal(@RequestBody(required = false) request: Type?): ResponseEntity<Int> {
