@@ -74,6 +74,38 @@ export async function addEntree(bundleId: number, name: string) {
 }
 
 /**
+ * Adds an drink to a bundle.
+ * @param bundleId index of the bundle
+ * @param name entree name
+ */
+export async function addDrink(bundleId: number, name: string) {
+    const response = await fetch(`http://localhost:8081/orders/bundles/${bundleId}/drinks`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({name})
+    });
+    if (!response.ok) {
+        throw new Error("Failed to add drinks");
+    }
+}
+
+/**
+ * Remove a drink from a bundle.
+ * @param bundleId index of the bundle
+ * @param name entree name
+ */
+export async function removeDrink(bundleId: number, name: string) {
+    const response = await fetch(`http://localhost:8081/orders/bundles/${bundleId}/drinks`, {
+        method: "DELETE",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({name})
+    });
+    if (!response.ok) {
+        throw new Error("Failed to add a drinks");
+    }
+}
+
+/**
  * Removes a side from a bundle.
  * @param bundleId index of the bundle
  * @param name entree name

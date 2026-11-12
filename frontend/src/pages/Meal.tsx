@@ -5,7 +5,7 @@ import NavBar from "../components/NavBar";
 import Footer from "../components/Footer";
 import SimpleCard from "../components/SimpleCard";
 
-import { getCurrentBundleId, addEntree, removeEntree, addSide, removeSide } from "../services/requests";
+import { getCurrentBundleId, addEntree, removeEntree, addSide, removeSide, addDrink, removeDrink } from "../services/requests";
 //let selectedItems = [];
 
 type BundleType = { maxEntrees: number };
@@ -42,7 +42,16 @@ export default function Meal({ maxEntrees }: BundleType) {
             await addEntree(bundleId, name);
             setEntrees([...entrees, name]);
         }
-    }                 
+    }  
+    const [drink, setDrink] = useState("");
+    async function selectDrink(name: string) {
+        const bundleId = await getCurrentBundleId();
+        if (drink !== "") {
+            await removeDrink(bundleId, drink);
+        }
+        await addDrink(bundleId, name);
+        setDrink(name);
+    }                
 
 
     return(
@@ -82,6 +91,12 @@ export default function Meal({ maxEntrees }: BundleType) {
                 selected={side === "Mixed Vegetables"}
                 onSelect={() => selectSide("Mixed Vegetables")}
             />
+            <SimpleCard
+                title="Super Greens"
+                upcharge="0.00"
+                selected={side === "Super Greens"}
+                onSelect={() => selectSide("Super Greens")}
+            />
 
 
             <h2 className="text-4xl font-bold text-black mt-8">
@@ -92,6 +107,64 @@ export default function Meal({ maxEntrees }: BundleType) {
                 upcharge="0.00"
                 selected={entrees.includes("Orange Chicken")}
                 onSelect={() => toggleEntree("Orange Chicken")}
+            />
+            <SimpleCard
+                title="Beijing Beef"
+                upcharge="0.00"
+                selected={entrees.includes("Beijing Beef")}
+                onSelect={() => toggleEntree("Beijing Beef")}
+            />
+            <SimpleCard
+                title="Broccoli Beef"
+                upcharge="0.00"
+                selected={entrees.includes("Broccoli Beef")}
+                onSelect={() => toggleEntree("Broccoli Beef")}
+            />
+            <SimpleCard
+                title="Teriyaki Chicken"
+                upcharge="0.00"
+                selected={entrees.includes("Teriyaki Chicken")}
+                onSelect={() => toggleEntree("Teriyaki Chicken")}
+            />
+            <SimpleCard
+                title="Eggplant Tofu"
+                upcharge="0.00"
+                selected={entrees.includes("Eggplant Tofu")}
+                onSelect={() => toggleEntree("Eggplant Tofu")}
+            />
+            <SimpleCard
+                title="Honey Walnut Shrimp"
+                upcharge="1.50"
+                selected={entrees.includes("Honey Walnut Shrimp")}
+                onSelect={() => toggleEntree("Honey Walnut Shrimp")}
+            />
+            <SimpleCard
+                title="Mushroom Chicken"
+                upcharge="0.00"
+                selected={entrees.includes("Mushroom Chicken")}
+                onSelect={() => toggleEntree("Mushroom Chicken")}
+            />
+            <SimpleCard
+                title="Kung Pao Chicken"
+                upcharge="2.00"
+                selected={entrees.includes("Kung Pao Chicken")}
+                onSelect={() => toggleEntree("Kung Pao Chicken")}
+            />
+
+            <h2 className="text-4xl font-bold text-black mt-8">
+                Pick a Drink
+            </h2>
+            <SimpleCard
+                title="Pomegranate Pineapple Lemonade"
+                upcharge="0.00"
+                selected={drink === "Pomegranate Pineapple Lemonade"}
+                onSelect={() => selectDrink("Pomegranate Pineapple Lemonade")}
+            />
+            <SimpleCard
+                title="Watermelon Mango Refresher"
+                upcharge="0.00"
+                selected={drink === "Watermelon Mango Refresher"}
+                onSelect={() => selectDrink("Watermelon Mango Refresher")}
             />
             <Footer></Footer>
         </main>
