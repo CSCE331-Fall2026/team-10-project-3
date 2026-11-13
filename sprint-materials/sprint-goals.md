@@ -12,7 +12,8 @@ should be your final product.*
 
 **Outcome:** A user can successfully place an order and have their "reward meter" (which denotes how close the user is to a reward) respond accordingly. After reaching the required threshold to receive a reward, the user should be able to spin the wheel and have their account respond accordingly.
 ## Sprint 2
-**Goal:** Our goal for Sprint 2 is to have a fully functioning manager view application. This will contain:
+**Goal:** Our goal for Sprint 2 is to have a fully functioning manager view application and authentication system, originally planned for Sprint 1. This will contain:
+- Added kiosk/ordering functionality including authentication for both customers and managers
 - All capabilities that were in place in the manager view from project 2
 - Improved analysis tables that better communicate the inventory
 
