@@ -12,3 +12,11 @@
 
 *pom.xml*
 - Removed JavaFX functionality and added Kotlin and Spring Boot functionality so the current tech stack is runnable.
+
+## The following updates were made to Sprint Goals
+
+*post-sprint 1*
+- Sprint 2 will still cover manager view functionality from Project 2
+- Sprint 2 will now also include...
+  - authentication functionality, originally planned for Sprint 1
+  - incomplete user story points from Sprint 1, such as a menu filtration system, ingredient details, and best seller icons
