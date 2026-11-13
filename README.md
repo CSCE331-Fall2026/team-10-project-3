@@ -1,8 +1,7 @@
 # [Team 10] — Panda Express POS Web App
 Upgrade POS and inventory solution for Panda Express to have a locally hosted GUI with a web application that allows for authenticated logins and a dedicated user-specific rewards system.
 ## Live Links
-- **Deployed app:** TBD  <!-- URL or "TBD" -->
-- **Documentation:** TBD <!-- Cloudflare URL or "TBD" -->
+- **Deployed app:** [Deployed Project URL](https://team10-frontend.onrender.com/)
 - **Project board (backlog + burn-up):** [GitHub Projects URL](https://github.com/orgs/CSCE331-Fall2026/projects/11)
 ## Roles
 | Name | Role |
