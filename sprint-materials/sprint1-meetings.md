@@ -121,8 +121,10 @@ Attendees (4/4):
   - Tasks were harder than anticipated
   - User stories were too big or were vague
 - Thoughts on Sprint Velocity? How many story points completed vs. planned? 
+  - 30 planned user story points, 12 completed
+  - After deciding to move authentication to Sprint 2, we had 17 planned user story points
   - Finished fewer user stories than expected
-  - User Stories also took longer than expected
+  - User Stories also took longer than expected 
 Ideas & Adjustments for future sprints? 
   - Break down user stories into more manageable tasks
   - Aim for greater coordination throughout the team
