@@ -1,0 +1,49 @@
+# User Study 1
+## Study Goals
+- Test the overall experience and functionality of the Project 3 customer-facing ordering process. This includes menu navigation, order customization, and user interface improvements.   
+## Questions Asked
+
+### Likert-scale
+1. The website is overall easy to use. — Strongly disagree, Disagree, Neutral, Agree, Strongly agree
+2. The website is visually appealing. — Strongly disagree, Disagree, Neutral, Agree, Strongly agree
+3. The website's controls behaved as I expected them to. — Strongly disagree, Disagree, Neutral, Agree, Strongly agree
+4. It was easy to find the items you were looking for. — Strongly disagree, Disagree, Neutral, Agree, Strongly agree
+5. Adding items to my order was easy and intuitive. — Strongly disagree, Disagree, Neutral, Agree, Strongly agree
+6. The available customization options were easy to find and understand. — Strongly disagree, Disagree, Neutral, Agree, Strongly agree
+### Open-ended / interview
+1. What was your overall impression of the ordering experience?
+2. Did any interactions with the website produce unexpected results? If so, describe what happened.
+3. Were there any menu items, controls, or options that were difficult to locate?
+4. Did you experience any difficulties navigating between or within pages? If so, where?
+5. How was your experience adding additional items or customizing your order?
+6. Were there any customization options or order details you expected to see but couldn't find?
+7. Were there any steps in the ordering or checkout process that felt unintuitive or unnecessary?
+8. If you could change or improve one thing about the website, what would it be?
+9. Did you encounter any errors during your experience? If so, describe what happened and what you were doing when it occurred. 
+
+## Participant Results & Observations
+<!-- one block per participant / team member -->
+### Participant A — [role] (session run by: Aishwarya)
+- Likert ratings:
+- Notable quotes:
+- Observed behavior (hesitations, errors, friction):
+
+### Participant A — [role] (session run by: Garrett)
+- Likert ratings:
+- Notable quotes:
+- Observed behavior (hesitations, errors, friction):
+
+### Participant A — [role] (session run by: Ben)
+- Likert ratings:
+- Notable quotes:
+- Observed behavior (hesitations, errors, friction):
+
+### Participant A — [role] (session run by: Rylan)
+- Likert ratings:
+- Notable quotes:
+- Observed behavior (hesitations, errors, friction):
+
+## Proposed Design Moves (prioritized)
+| Priority | Proposed change | Evidence / justification | Sprint impact |
+|----------|-----------------|--------------------------|---------------|
+| 1 | | | |
