@@ -89,7 +89,7 @@
 - Notable quotes:
 - Observed behavior (hesitations, errors, friction):
 
-## Proposed Design Moves (prioritized)
+## Proposed Design Moves
 | Priority | Proposed change | Evidence / justification | Sprint impact |
 |----------|-----------------|--------------------------|---------------|
 | 1 | Include the option to order multiple of the same entree | This is a common order for many people and is often expected to be available | We will add a user story to cover this functionality |
