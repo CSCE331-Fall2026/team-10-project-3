@@ -43,7 +43,7 @@
   3. Certain buttons did not work as intended
   4. Checkout page would occasionally show "Internal Server Error: 500" when clicking "To Checkout"
 
-### Participant B — [role] (session run by: Garrett)
+### Participant B — Customer (session run by: Garrett)
 - Likert ratings:
   1. The website is overall easy to use. — 3: Neutral
   2. The website is visually appealing. — 2: Disagree
@@ -92,4 +92,12 @@
 ## Proposed Design Moves (prioritized)
 | Priority | Proposed change | Evidence / justification | Sprint impact |
 |----------|-----------------|--------------------------|---------------|
-| 1 | | | |
+| 1 | Include the option to order multiple of the same entree | This is a common order for many people and is often expected to be available | We will add a user story to cover this functionality |
+| 2 | Fix button functionality to work as intended, including moving back to a previous page | This is a common point of confusion for users | We will add a user story to cover this functionality |
+| 3 | Update entree selection UI to be more condensed and to locate items with less scrolling | Users frequently cite the page as unappealing and slightly difficult to navigate | We will add a user story to update the design |
+| 4 | Previous orders will no longer show up in checkout after an order is made | This is a clear bug that confuses users | We will add a user story to fix this bug |
+| 5 | Remove the default bundle and price shown during the bundle selection page | The value does not update with user interaction, and confuses the user into thinking they’ve selected something they didn’t | We will add a user story to revise this functionality |
+| 6 | Revise system for split sides UI to be more intuitive | Users cite the functionality to be slightly confusing to use | We will add a user story to update the design |
+| 7 | Add a more detailed price breakdown for users in the checkout screen | Users describe this to be a nice Quality-of-Life improvement they’d like to see | We will add a user story to work on this addition |
+| 8 | Include images for sides, entrees, and drinks | Users describe this to be a nice Quality-of-Life improvement they’d like to see | We will add a user story to work on this addition |
+
