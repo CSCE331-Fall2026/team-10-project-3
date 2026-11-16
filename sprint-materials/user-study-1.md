@@ -65,10 +65,24 @@
   4. Incomplete orders remained in cart which caused confusion
   5. No technical errors were found
 
-### Participant C — [role] (session run by: Ben)
+### Participant C — Customer (session run by: Ben)
 - Likert ratings:
+  1. The website is overall easy to use. — 5: Strongly agree
+  2. The website is visually appealing. — 4: Agree
+  3. The website's controls behaved as I expected them to. — 3: Neutral
+  4. It was easy to find the items you were looking for. — 5: Strongly Agree
+  5. Adding items to my order was easy and intuitive. — 2: Disagree
+  6. The available customization options were easy to find and understand. — 3: Neutral
 - Notable quotes:
+  1. Expected ability to choose one entree multiple times in their order
+  2. Noted that Panda Express serves Coke and Dr. Pepper, which our site does not include
+  3. Particularly appreciated that all item choices were made available in one location, not hidden in sub-menus
+  4. Wished that menu item options had images to show what they look like
+  5. Found it strange that using the browser's arrow keys didn't result in different behavior than using the website's navigation
 - Observed behavior (hesitations, errors, friction):
+  1. Participant opted to using the browser's back and forward buttons before trying the website's buttons for returning to previous pages
+  2. When attempting to use the website's buttons for going to previous pages, participant got a black screen with the text "not found"
+  3. Selecting items for the order had a delay before highlighting and communicating their selection on the participant's screen
 
 ### Participant D — [role] (session run by: Rylan)
 - Likert ratings:
