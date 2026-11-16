@@ -84,10 +84,22 @@
   2. When attempting to use the website's buttons for going to previous pages, participant got a black screen with the text "not found"
   3. Selecting items for the order had a delay before highlighting and communicating their selection on the participant's screen
 
-### Participant D — [role] (session run by: Rylan)
+### Participant D — Customer (session run by: Rylan)
 - Likert ratings:
+  1. The website is overall easy to use. — 3: Neutral
+  2. The website is visually appealing. — 3.5: Slightly Agree
+  3. The website's controls behaved as I expected them to. — 5: Strongly Agree
+  4. It was easy to find the items you were looking for. — 5: Strongly Agree
+  5. Adding items to my order was easy and intuitive. — 5: Strongly Agree
+  6. The available customization options were easy to find and understand. — 5: Strongly Agree
 - Notable quotes:
+  1. Felt the process for splitting a side was unintuitive
+  2. Noted that the website should be updated to account for its lack of animations
+  3. Suggested that all charges should be listed separately in checkout, rather than combining some of them as it does now
 - Observed behavior (hesitations, errors, friction):
+  1. The participant did not encounter any errors while using the website
+  2. Had trouble using the website's controls for splitting sides on their order
+  3. Experienced no friction in locating controls to navigate the process of making their order
 
 ## Proposed Design Moves
 | Priority | Proposed change | Evidence / justification | Sprint impact |
