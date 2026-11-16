@@ -45,8 +45,25 @@
 
 ### Participant B — [role] (session run by: Garrett)
 - Likert ratings:
+  1. The website is overall easy to use. — 3: Neutral
+  2. The website is visually appealing. — 2: Disagree
+  3. The website's controls behaved as I expected them to. — 3: Neutral
+  4. It was easy to find the items you were looking for. — 5: Strongly Agree
+  5. Adding items to my order was easy and intuitive. — 4: Agree
+  6. The available customization options were easy to find and understand. — 3: Neutral
 - Notable quotes:
+  1. Suggested adding a cart icon in the top right displaying number of items in order
+  2. Browser back button and home page navigation kept previous order items without indicating they were in cart. Did not find out until checkout
+  3. Entree selection page displayed a long list which made it tedious to locate entrees
+  4. Back arrow hard to find
+  5. Suggested keeping footer at the bottom of the page consistently
+  6. Items were added to cart even when they were not complete
 - Observed behavior (hesitations, errors, friction):
+  1. Difficulty locating back arrow
+  2. Long entree list slowed down his ordering
+  3. Navigating backwards unexpectedly preserved items in cart
+  4. Incomplete orders remained in cart which caused confusion
+  5. No technical errors were found
 
 ### Participant C — [role] (session run by: Ben)
 - Likert ratings:
