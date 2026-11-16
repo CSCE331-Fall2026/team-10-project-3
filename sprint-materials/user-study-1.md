@@ -2,7 +2,6 @@
 ## Study Goals
 - Test the overall experience and functionality of the Project 3 customer-facing ordering process. This includes menu navigation, order customization, and user interface improvements.   
 ## Questions Asked
-
 ### Likert-scale
 1. The website is overall easy to use. — Strongly disagree, Disagree, Neutral, Agree, Strongly agree
 2. The website is visually appealing. — Strongly disagree, Disagree, Neutral, Agree, Strongly agree
@@ -23,22 +22,38 @@
 
 ## Participant Results & Observations
 <!-- one block per participant / team member -->
-### Participant A — [role] (session run by: Aishwarya)
+### Participant A — Customer (session run by: Aishwarya)
+- Likert ratings:
+  1. The website is overall easy to use. — 5: Strongly agree
+  2. The website is visually appealing. — 3: Neutral
+  3. The website's controls behaved as I expected them to. — 5: Strongly agree
+  4. It was easy to find the items you were looking for. — 4: Agree
+  5. Adding items to my order was easy and intuitive. — 4: Agree
+  6. The available customization options were easy to find and understand. — 4: Agree
+- Notable quotes:
+  1. Unable to order multiple of one entree (ex: triple orange chicken)
+  2. Missing Super Greens (currently inactive menu item)
+  3. Previous orders still show up in cart after an order is made
+  4. Buttons on the main page overlapped and behavior was unintuitive
+  5. Bundles page shows bowl selected by default before a bundle is selected
+  6. Adding multiple identical bundles is tedious
+- Observed behavior (hesitations, errors, friction):
+  1. Website appeared unresponsive due to lag when navigating between ordering pages 
+  2. No indication of bundle selection while hovering caused confusion
+  3. Certain buttons did not work as intended
+  4. Checkout page would occasionally show "Internal Server Error: 500" when clicking "To Checkout"
+
+### Participant B — [role] (session run by: Garrett)
 - Likert ratings:
 - Notable quotes:
 - Observed behavior (hesitations, errors, friction):
 
-### Participant A — [role] (session run by: Garrett)
+### Participant C — [role] (session run by: Ben)
 - Likert ratings:
 - Notable quotes:
 - Observed behavior (hesitations, errors, friction):
 
-### Participant A — [role] (session run by: Ben)
-- Likert ratings:
-- Notable quotes:
-- Observed behavior (hesitations, errors, friction):
-
-### Participant A — [role] (session run by: Rylan)
+### Participant D — [role] (session run by: Rylan)
 - Likert ratings:
 - Notable quotes:
 - Observed behavior (hesitations, errors, friction):
