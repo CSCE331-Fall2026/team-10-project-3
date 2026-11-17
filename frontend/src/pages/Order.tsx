@@ -22,7 +22,7 @@ export default function Order() {
 
   return (
     <main className="bg-orange-100 min-h-screen flex flex-col">
-      <NavBar bundleType="Bowl" currentPrice={8.50}></NavBar>
+      <NavBar></NavBar>
       <h1 className="text-center text-4xl font-bold py-8">
         Choose Your Bundle Type!
       </h1>
