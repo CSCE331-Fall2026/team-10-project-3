@@ -21,7 +21,7 @@ should be your final product.*
 **Changes since Sprint 1:** Before completing Sprint 1, we intended to work on the manager view in Sprint 2. We're now opting to prioritize improvements to the user experience based on our user-testing results. Additionally, we're aiming to complete the cashier view, which will be similar to the customer view but more concise and centralized to support cashiers' efficiency.
 
 
-**Outcome:** A cashier user should be able to place orders for a customer with the same functionality that the JavaFX frontend provided.
+**Outcome:** A customer should be able to sign in with their Google account, build any bundle from menu loaded with database, and check out with itemized price breakdown. 
 ## Sprint 3
 **Goal:** Our goal for Sprint 3 is to have a fully functioning manager view application. This will contain:
 - This will contain all capabilities that were in place in the manager view from project 2
