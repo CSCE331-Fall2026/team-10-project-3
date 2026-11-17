@@ -12,17 +12,18 @@ should be your final product.*
 
 **Outcome:** A user can successfully place an order and have their "reward meter" (which denotes how close the user is to a reward) respond accordingly. After reaching the required threshold to receive a reward, the user should be able to spin the wheel and have their account respond accordingly.
 ## Sprint 2
-**Goal:** Our goal for Sprint 2 is to have a fully functioning manager view application and authentication system, originally planned for Sprint 1. This will contain:
-- Added kiosk/ordering functionality including authentication for both customers and managers
-- All capabilities that were in place in the manager view from project 2
-- Improved analysis tables that better communicate the inventory
+**Goal:** Our goal for Sprint 2 is to improve and complete functionality in the customer-facing web app, implement user authentication, and build the cashier view. This will contain:
+- Improved layout and design in the customer app
+- Improved functionality and controls for configuring bundles
+- Ability for customers to register accounts and log in with them
+- All capabilities that were in place in the cashier view from project 2
 
 
-**Outcome:** The user should be able to see everything and perform all functionality that was present in the JavaFX frontend.
+**Outcome:** A cashier user should be able to place orders for a customer with the same functionality that the JavaFX frontend provided.
 ## Sprint 3
-**Goal:** Our goal for Sprint 3 is to have a fully functioning customer view application. This will contain:
-- This will contain all capabilities that were in place in the cashier view from project 2
+**Goal:** Our goal for Sprint 3 is to have a fully functioning manager view application. This will contain:
+- This will contain all capabilities that were in place in the manager view from project 2
 - It will also have a refreshed GUI, more similar to the customer view from Sprint 1
 
 
-**Outcome:** A user should be able to place orders for a customer with the same functionality that the JavaFX frontend provided.
+**Outcome:** The manager user should be able to see everything and perform all functionality that was present in the JavaFX frontend.
