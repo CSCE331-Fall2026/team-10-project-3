@@ -18,12 +18,16 @@ should be your final product.*
 - Ability for customers to register accounts and log in with them
 - All capabilities that were in place in the cashier view from project 2
 
+**Changes since Sprint 1:** Before completing Sprint 1, we intended to work on the manager view in Sprint 2. We're now opting to prioritize improvements to the user experience based on our user-testing results. Additionally, we're aiming to complete the cashier view, which will be similar to the customer view but more concise and centralized to support cashiers' efficiency.
+
 
 **Outcome:** A cashier user should be able to place orders for a customer with the same functionality that the JavaFX frontend provided.
 ## Sprint 3
 **Goal:** Our goal for Sprint 3 is to have a fully functioning manager view application. This will contain:
 - This will contain all capabilities that were in place in the manager view from project 2
 - It will also have a refreshed GUI, more similar to the customer view from Sprint 1
+
+**Changes since Sprint 1:** Previously, we planned to complete the cashier view in this sprint. Considering how we are now moving the cashier view to Sprint 2, we plan on working on the manager app in Sprint 3 instead.
 
 
 **Outcome:** The manager user should be able to see everything and perform all functionality that was present in the JavaFX frontend.
