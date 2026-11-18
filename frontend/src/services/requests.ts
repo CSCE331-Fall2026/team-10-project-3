@@ -1,23 +1,43 @@
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
+import type { BundleType } from "./localCart";
+import {
+  getCart as getLocalCart,
+  createBundle as createLocalBundle,
+  getRecentBundleId,
+  addEntree as addLocalEntree,
+  removeEntree as removeLocalEntree,
+  addSide as addLocalSide,
+  removeSide as removeLocalSide,
+  addDrink as addLocalDrink,
+  removeDrink as removeLocalDrink,
+  getBundle as getLocalBundle,
+  removeBundle as removeLocalBundle
+} from "./localCart";
+
 /**
- * 
- * @param type string describing bundle type
- * @returns bundle id and type of bundle packaged as json
+ *
+ * @param type BundleType describing bundle type
+ * @returns bundle id of new bundle
  */
-export async function createBundle(type: string): Promise<number>{
-    const response = await fetch(`${API_BASE_URL}/orders/bundles`, {
-        method: "POST",
-        headers: {"Content-Type": "application/json"},
-        body: JSON.stringify({type})
-    });
+export async function createBundle(type: BundleType){
+  return createLocalBundle(type);
+}
 
-    if(!response.ok){
-        throw new Error("Failed to create bundle");
-    }
 
-    const bundleId = Number(await response.text());
+/**
+ * Removes specified bundle from localCart
+ * @param id id for the bundle
+ */
+export function removeBundle(id: number){
+    removeLocalBundle(id);
+}
 
-    return bundleId;
+/**
+ * Gets bundle at specified ID
+ * @param id id for the bundle
+ */
+export function getBundle(id: number){
+    return getLocalBundle(id);
 }
 
 /**
@@ -25,12 +45,7 @@ export async function createBundle(type: string): Promise<number>{
  * @return list of Bundle Ids
  */
 export async function getBundleIds() {
-    const response = await fetch(`${API_BASE_URL}/orders`);
-    if (!response.ok) {
-        throw new Error("Failed to get order");
-    }
-    const order = await response.json();
-    return order.bundleIds;
+  return getLocalCart().bundles.map(b => b.id);
 }
 
 /**
@@ -38,8 +53,7 @@ export async function getBundleIds() {
  * @returns id of the newest bundle
  */
 export async function getCurrentBundleId() {
-    const ids = await getBundleIds();
-    return ids[ids.length - 1];
+  return getRecentBundleId();
 }
 
 /**
@@ -47,15 +61,8 @@ export async function getCurrentBundleId() {
  * @param bundleId index of the bundle
  * @param name side name
  */
-export async function addSide (bundleId: number, name: string) {
-    const response = await fetch(`${API_BASE_URL}/orders/bundles/${bundleId}/sides`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({name})
-    });
-    if (!response.ok) {
-        throw new Error("Failed to add side");
-    }
+export async function addSide(bundleId: number, name: string) {
+  addLocalSide(bundleId, name);
 }
 
 /**
@@ -64,14 +71,7 @@ export async function addSide (bundleId: number, name: string) {
  * @param name entree name
  */
 export async function addEntree(bundleId: number, name: string) {
-    const response = await fetch(`${API_BASE_URL}/orders/bundles/${bundleId}/entrees`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({name})
-    });
-    if (!response.ok) {
-        throw new Error("Failed to add entree");
-    }
+  addLocalEntree(bundleId, name);
 }
 
 /**
@@ -80,14 +80,7 @@ export async function addEntree(bundleId: number, name: string) {
  * @param name entree name
  */
 export async function addDrink(bundleId: number, name: string) {
-    const response = await fetch(`${API_BASE_URL}/orders/bundles/${bundleId}/drinks`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({name})
-    });
-    if (!response.ok) {
-        throw new Error("Failed to add drinks");
-    }
+  addLocalDrink(bundleId, name);
 }
 
 /**
@@ -96,14 +89,7 @@ export async function addDrink(bundleId: number, name: string) {
  * @param name entree name
  */
 export async function removeDrink(bundleId: number, name: string) {
-    const response = await fetch(`${API_BASE_URL}/orders/bundles/${bundleId}/drinks`, {
-        method: "DELETE",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({name})
-    });
-    if (!response.ok) {
-        throw new Error("Failed to add a drinks");
-    }
+  removeLocalDrink(bundleId, name);
 }
 
 /**
@@ -112,14 +98,7 @@ export async function removeDrink(bundleId: number, name: string) {
  * @param name entree name
  */
 export async function removeSide(bundleId: number, name: string) {
-    const response = await fetch(`${API_BASE_URL}/orders/bundles/${bundleId}/sides`, {
-        method: "DELETE",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({name})
-    });
-    if (!response.ok) {
-        throw new Error("Failed to remove an side");
-    }
+  removeLocalSide(bundleId, name);
 }
 
 /**
@@ -128,30 +107,6 @@ export async function removeSide(bundleId: number, name: string) {
  * @param name entree name
  */
 export async function removeEntree(bundleId: number, name: string) {
-    const response = await fetch(`${API_BASE_URL}/orders/bundles/${bundleId}/entrees`, {
-        method: "DELETE",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({name})
-    });
-    if (!response.ok) {
-        throw new Error("Failed to remove an entree");
-    }
+  removeLocalEntree(bundleId, name);
 }
 
-
-/**
- * Toggles if a bundle has two half-sides
- * @param bundleId id of bundle
- */
-
-export async function toggleSplitSide(bundleId: number){
-    const response = await fetch(`${API_BASE_URL}/orders/bundles/${bundleId}/split-sides`,
-        {
-            method: "PUT"
-        }
-    );
-
-    if(!response.ok){
-        throw new Error("Failed to split sides");
-    }
-}
