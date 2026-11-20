@@ -352,6 +352,7 @@ def generate_customer_order( output_file, generated_discounts ):
     peak_days = random.sample( range( total_days ), 2 )
 
     order_id = 1
+    cust_id = -1
 
     generated_orders = []
 
@@ -388,6 +389,7 @@ def generate_customer_order( output_file, generated_discounts ):
             total_amount = tax_amount + discounted_subtotal
             sql_statement = sql_template.format(
                 id = order_id,
+                customer_id = cust_id,
                 ordered_at = str(order_at_time),
                 tax_amount = f"{tax_amount:.2f}",
                 total_amount = f"{total_amount:.2f}",
@@ -398,6 +400,7 @@ def generate_customer_order( output_file, generated_discounts ):
             output_file.write( "\n" )
             generated_orders.append( {
                  "order_id": order_id,
+                 "customer_id" : cust_id,
                  "bundle_type": bundle_type,
                  "selected_items": selected_items,
                  "bundle_price": subtotal,
