@@ -749,6 +749,9 @@ public class ServerModel {
                 inventoryStatement.executeBatch();
             }
 
+            //updates the user reward score based on their current purchase
+            updateRewardScore((int)getDiscountedSubtotal()*100);
+
             connection.commit();
         } catch (SQLException e) {
             connection.rollback();
@@ -800,6 +803,10 @@ public class ServerModel {
             statement.setInt(1,change);
             statement.setInt(2,customer.getId());
         }
+    }
+
+    public void purchaseReward() throws SQLException {
+        updateRewardScore(-2000);
     }
 
 }
