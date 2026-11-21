@@ -23,6 +23,7 @@ public class ServerModel {
     private ArrayList<Discount> discounts;
     private Discount selectedDiscount;
     private int maxIndex;
+    private Customer customer;
 
     /**
      * The only constructor method; used to set up all necessary attributes for the class to function.
@@ -37,6 +38,8 @@ public class ServerModel {
         discounts = new ArrayList<>();
         selectedDiscount = null;
         maxIndex = 0;
+        customer = new Customer();
+
 
         bundlePrices.put("Bowl", 8.50);
         bundlePrices.put("Plate", 10.50);
@@ -752,5 +755,28 @@ public class ServerModel {
         } finally {
             connection.close();
         }
+    }
+
+
+    public void setCustomer(String email) throws SQLException {
+        if(email != null) {
+            customer.setEmail(email);
+            loadCustomer();
+        }
+    }
+
+    private void loadCustomer() throws SQLException{
+        String query = "SELECT id, reward_score FROM customer WHERE email = ?";
+        try (Connection connection = DatabaseConnection.getConnection();
+             PreparedStatement statement = connection.prepareStatement(query)) {
+            statement.setObject(1, customer.getEmail());
+            ResultSet queryResult = statement.executeQuery();
+
+            if(queryResult.next()) {
+                customer.setId(queryResult.getInt("id"));
+                customer.setRewardScore(queryResult.getInt("reward_score"));
+            }
+        }
+
     }
 }
