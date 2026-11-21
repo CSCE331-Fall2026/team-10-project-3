@@ -776,7 +776,20 @@ public class ServerModel {
                 customer.setId(queryResult.getInt("id"));
                 customer.setRewardScore(queryResult.getInt("reward_score"));
             }
+            else {
+                addCustomer();
+            }
         }
 
     }
+
+    private void addCustomer() throws SQLException{
+        String insert = "INSERT INTO customer(email, reward_score) VALUES(?,?)";
+        try (Connection connection = DatabaseConnection.getConnection();
+             PreparedStatement statement = connection.prepareStatement(insert)) {
+            statement.setString(1,customer.getEmail());
+            statement.setInt(2,0);
+        }
+    }
+
 }
