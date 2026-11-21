@@ -23,6 +23,7 @@ public class ServerModel {
     private ArrayList<Discount> discounts;
     private Discount selectedDiscount;
     private int maxIndex;
+    private Customer customer;
 
     /**
      * The only constructor method; used to set up all necessary attributes for the class to function.
@@ -37,6 +38,8 @@ public class ServerModel {
         discounts = new ArrayList<>();
         selectedDiscount = null;
         maxIndex = 0;
+        customer = new Customer();
+
 
         bundlePrices.put("Bowl", 8.50);
         bundlePrices.put("Plate", 10.50);
@@ -620,15 +623,16 @@ public class ServerModel {
             HashMap<Integer, Double> inventoryUsage = new HashMap<>();
 
             // create customer order
-            String orderSql = "INSERT INTO customer_order (id, ordered_at, tax_amount, total_amount, status) " +
-                    "VALUES (?, ?, ?, ?, ?)";
+            String orderSql = "INSERT INTO customer_order (id, customer_id, ordered_at, tax_amount, total_amount, status) " +
+                    "VALUES (?,?, ?, ?, ?, ?)";
 
             try (PreparedStatement statement = connection.prepareStatement(orderSql)) {
                 statement.setInt(1, orderId);
-                statement.setObject(2, LocalDateTime.now(ZoneId.of("America/Chicago")));
-                statement.setDouble(3, getTaxAmount());
-                statement.setDouble(4, getTotal());
-                statement.setString(5, "COMPLETED");
+                statement.setInt(2,customer.getId());
+                statement.setObject(3, LocalDateTime.now(ZoneId.of("America/Chicago")));
+                statement.setDouble(4, getTaxAmount());
+                statement.setDouble(5, getTotal());
+                statement.setString(6, "COMPLETED");
                 statement.executeUpdate();
             }
 
@@ -745,6 +749,9 @@ public class ServerModel {
                 inventoryStatement.executeBatch();
             }
 
+            //updates the user reward score based on their current purchase
+            updateRewardScore((int)getDiscountedSubtotal()*100);
+
             connection.commit();
         } catch (SQLException e) {
             connection.rollback();
@@ -753,4 +760,58 @@ public class ServerModel {
             connection.close();
         }
     }
+
+
+    public void setCustomer(String email) throws SQLException {
+        if(email != null) {
+            customer.setEmail(email);
+            loadCustomer();
+        }
+    }
+
+    private void loadCustomer() throws SQLException{
+        String query = "SELECT id, reward_score FROM customer WHERE email = ?";
+        try (Connection connection = DatabaseConnection.getConnection();
+             PreparedStatement statement = connection.prepareStatement(query)) {
+            statement.setObject(1, customer.getEmail());
+            ResultSet queryResult = statement.executeQuery();
+
+            if(queryResult.next()) {
+                customer.setId(queryResult.getInt("id"));
+                customer.setRewardScore(queryResult.getInt("reward_score"));
+            }
+            else {
+                addCustomer();
+            }
+        }
+
+    }
+
+    private void addCustomer() throws SQLException{
+        String insert = "INSERT INTO customer(email, reward_score) VALUES(?,?)";
+        try (Connection connection = DatabaseConnection.getConnection();
+             PreparedStatement statement = connection.prepareStatement(insert)) {
+            statement.setString(1,customer.getEmail());
+            statement.setInt(2,0);
+        }
+    }
+
+    private void updateRewardScore(int change) throws SQLException {
+        String update = "UPDATE customer set reward_score = reward_score + ? WHERE id == ?";
+        try (Connection connection = DatabaseConnection.getConnection();
+             PreparedStatement statement = connection.prepareStatement(update)) {
+            statement.setInt(1,change);
+            statement.setInt(2,customer.getId());
+            customer.setRewardScore(customer.getRewardScore() + change);
+        }
+    }
+
+    public void redeemReward() throws SQLException {
+        updateRewardScore(-2000);
+    }
+
+    public Customer getCustomer() {
+        return customer;
+    }
+
 }
