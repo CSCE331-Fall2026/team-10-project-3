@@ -802,11 +802,16 @@ public class ServerModel {
              PreparedStatement statement = connection.prepareStatement(update)) {
             statement.setInt(1,change);
             statement.setInt(2,customer.getId());
+            customer.setRewardScore(customer.getRewardScore() + change);
         }
     }
 
-    public void purchaseReward() throws SQLException {
+    public void redeemReward() throws SQLException {
         updateRewardScore(-2000);
+    }
+
+    public Customer getCustomer() {
+        return customer;
     }
 
 }
