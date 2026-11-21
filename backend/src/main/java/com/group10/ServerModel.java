@@ -623,15 +623,16 @@ public class ServerModel {
             HashMap<Integer, Double> inventoryUsage = new HashMap<>();
 
             // create customer order
-            String orderSql = "INSERT INTO customer_order (id, ordered_at, tax_amount, total_amount, status) " +
-                    "VALUES (?, ?, ?, ?, ?)";
+            String orderSql = "INSERT INTO customer_order (id, customer_id, ordered_at, tax_amount, total_amount, status) " +
+                    "VALUES (?,?, ?, ?, ?, ?)";
 
             try (PreparedStatement statement = connection.prepareStatement(orderSql)) {
                 statement.setInt(1, orderId);
-                statement.setObject(2, LocalDateTime.now(ZoneId.of("America/Chicago")));
-                statement.setDouble(3, getTaxAmount());
-                statement.setDouble(4, getTotal());
-                statement.setString(5, "COMPLETED");
+                statement.setInt(2,customer.getId());
+                statement.setObject(3, LocalDateTime.now(ZoneId.of("America/Chicago")));
+                statement.setDouble(4, getTaxAmount());
+                statement.setDouble(5, getTotal());
+                statement.setString(6, "COMPLETED");
                 statement.executeUpdate();
             }
 
