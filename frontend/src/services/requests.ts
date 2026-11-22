@@ -110,3 +110,13 @@ export async function removeEntree(bundleId: number, name: string) {
   removeLocalEntree(bundleId, name);
 }
 
+/**
+ * Toggles th an entree from a bundle.
+ * @param bundleId index of the side
+ * @param name side name
+ */
+export async function toggleSplitSide(bundleId: number, name: string) {
+  removeLocalEntree(bundleId, name);
+}
+
+

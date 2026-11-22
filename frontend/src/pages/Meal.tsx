@@ -40,7 +40,7 @@ export default function Meal({ maxEntrees }: BundleType) {
                 await removeSide(bundleId, name);
 
                 if(sides.length === 2){
-                    await toggleSplitSide(bundleId);
+                    await toggleSplitSide(bundleId, name);
                 }
                 //delete name from sides
                 setSides(sides.filter(s=> s !== name));
@@ -55,7 +55,7 @@ export default function Meal({ maxEntrees }: BundleType) {
 
             //if one side is already selected, add second half side
             else if(sides.length === 1){
-                await toggleSplitSide(bundleId);
+                await toggleSplitSide(bundleId, name);
 
                 try{
                     await addSide(bundleId, name);
@@ -64,7 +64,7 @@ export default function Meal({ maxEntrees }: BundleType) {
                 }
                 catch(e){
                     //if there is an error, undo
-                    await toggleSplitSide(bundleId);
+                    await toggleSplitSide(bundleId, name);
                     throw e;
                 }
             }
