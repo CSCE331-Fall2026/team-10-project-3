@@ -1,0 +1,24 @@
+package com.group10.api
+
+import com.google.api.client.googleapis.auth.oauth2.GoogleIdToken
+import com.google.api.client.googleapis.auth.oauth2.GoogleIdTokenVerifier
+import com.google.api.client.googleapis.javanet.GoogleNetHttpTransport
+import com.google.api.client.json.gson.GsonFactory
+import org.springframework.beans.factory.annotation.Value
+import org.springframework.stereotype.Service
+
+class GoogleTokenVerifier (
+    @Value($$"${google.client-id}")
+    clientId: String
+) {
+    private val verifier = GoogleIdTokenVerifier.Builder(
+        GoogleNetHttpTransport.newTrustedTransport(),
+        GsonFactory.getDefaultInstance(),
+    )
+        .setAudience(listOf(clientId))
+        .build()
+
+    fun verify (credential: String): GoogleIdToken.Payload? {
+        return verifier.verify(credential)?.payload
+    }
+}
