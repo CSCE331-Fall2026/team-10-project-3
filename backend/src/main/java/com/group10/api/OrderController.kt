@@ -360,6 +360,7 @@ class OrderController {
         if (model.customer.rewardScore >= 2000) {
             model.setCustomer(userEmail)
             setDiscount(discount)
+            model.redeemReward()
         }
 
     }

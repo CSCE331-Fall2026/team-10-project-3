@@ -352,7 +352,7 @@ def generate_customer_order( output_file, generated_discounts ):
     peak_days = random.sample( range( total_days ), 2 )
 
     order_id = 1
-    cust_id = -1
+    cust_id = None
 
     generated_orders = []
 

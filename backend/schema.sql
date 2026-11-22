@@ -25,7 +25,7 @@ CREATE TABLE recipe_item (
 
 CREATE TABLE customer (
     id int GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-    email varchar NOT NULL,
+    email varchar,
     reward_score NUMERIC(100000,0) NOT NULL CHECK (reward_score >=0)
 );
 

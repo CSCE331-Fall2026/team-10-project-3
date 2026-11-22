@@ -800,7 +800,7 @@ public class ServerModel {
         String update = "UPDATE customer set reward_score = reward_score + ? WHERE id == ?";
         try (Connection connection = DatabaseConnection.getConnection();
              PreparedStatement statement = connection.prepareStatement(update)) {
-            statement.setInt(1,change);
+            statement.setInt(1,change + customer.getRewardScore());
             statement.setInt(2,customer.getId());
             customer.setRewardScore(customer.getRewardScore() + change);
         }
