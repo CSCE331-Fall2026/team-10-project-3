@@ -110,3 +110,36 @@ export async function removeEntree(bundleId: number, name: string) {
   removeLocalEntree(bundleId, name);
 }
 
+
+
+/**
+ * --------------------------------------------
+ */
+
+/**
+ * Represents a single menu item from backend
+ */
+
+export interface MenuItem{
+    id: number;
+    name: string;
+    status: string;
+    upcharge: number;
+    price: number | null;
+}
+
+
+/**
+ * Gets menu items of a type
+ */
+export async function getMenuItems(type: string): Promise<MenuItem[]>{
+    const response = await fetch(`/orders/load/${type}`);
+
+    console.log(response.status);
+
+    if(!response.ok){
+        throw new Error("Failed to load menu items");
+    }
+    
+    return await response.json();
+}

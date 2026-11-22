@@ -6,6 +6,8 @@ import biggerplate from "../assets/biggerplate.png";
 import plate from "../assets/plate.png";
 import { createBundle } from "../services/requests";
 
+import type {BundleType} from "../services/localCart";
+
 
 
 
@@ -14,7 +16,7 @@ export default function Order() {
    * handles selection of a bundle
    * @param type string describing the bundle type to create
    */
-  async function handleButtonSelection(type: string): Promise<number>{
+  async function handleButtonSelection(type: BundleType): Promise<number>{
     return await createBundle(type);
   }
 
