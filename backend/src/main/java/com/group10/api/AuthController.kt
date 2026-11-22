@@ -3,7 +3,6 @@ package com.group10.api
 import java.io.IOException
 import java.security.GeneralSecurityException
 
-import org.springframework.http.HttpStatus
 import org.springframework.http.ResponseEntity
 import org.springframework.web.bind.annotation.*
 
@@ -28,7 +27,8 @@ class AuthController (
                 mapOf("error" to "Credential is required")
             )
         }
-        
+
+        // Process: verify credential -> get payload -> map payload data into response
         return try {
             // get user credential payload from GoogleTokenVerifier
             val payload = googleTokenVerifier.verify(request.credential)

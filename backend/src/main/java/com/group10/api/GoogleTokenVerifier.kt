@@ -7,6 +7,7 @@ import com.google.api.client.json.gson.GsonFactory
 import org.springframework.beans.factory.annotation.Value
 import org.springframework.stereotype.Service
 
+@Service
 class GoogleTokenVerifier (
     @Value($$"${google.client-id}")
     clientId: String
