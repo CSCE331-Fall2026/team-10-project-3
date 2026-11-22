@@ -752,7 +752,7 @@ public class ServerModel {
             //updates the user reward score based on their current purchase
             updateRewardScore((int)getDiscountedSubtotal()*100);
 
-            connection.commit();
+            //connection.commit();
         } catch (SQLException e) {
             connection.rollback();
             throw e;
