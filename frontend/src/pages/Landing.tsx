@@ -1,9 +1,6 @@
 import logo from "../assets/panda-express-logo.png";
 import ButtonLink from "../components/ButtonLink";
 
-// Import Google OAuth Utilities
-import { GoogleLogin } from "@react-oauth/google";
-
 export default function Landing() {
   return (
     <main className="min-h-screen bg-red-700 text-center flex flex-col">
@@ -18,7 +15,6 @@ export default function Landing() {
       <h1 className="text-4xl font-bold text-white mb-8">Start an order below.</h1>
       <div className="flex flex-col items-center gap-4 mt-8">
       <ButtonLink text="Login" to="/login" className="bg-black text-white hover:bg-white hover:text-black text-4xl" />
-      <GoogleButton></GoogleButton>
       <ButtonLink
         text="Start Order"
         to="/order"
@@ -29,18 +25,5 @@ export default function Landing() {
       <ButtonLink text="Employee" to="/employee" className="bg-black text-white hover:bg-gray-700 text-4xl" />
     </div>
     </main>
-  );
-}
-
-function GoogleButton() {
-  return (
-    <GoogleLogin
-      onSuccess={credentialResponse => {
-        console.log(credentialResponse);
-      }}
-      onError={() => {
-        console.log('Login Failed');
-      }}
-    />
   );
 }
