@@ -20,3 +20,9 @@
 - Sprint 2 will now also include...
   - authentication functionality, originally planned for Sprint 1
   - incomplete user story points from Sprint 1, such as a menu filtration system, ingredient details, and best seller icons
+
+*post-sprint 2*
+- Sprint 2 will still cover rewards functionality, with a completed backend and authentication setup
+- Sprint 2 will not cover frontend rewards functionality, and it will be moved to Sprint 3
+- Sprint 2 will not cover manager view functionality, and it will be moved to Sprint 3
+- Multiple language functionality is also moved to Sprint 3
