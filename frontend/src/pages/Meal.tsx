@@ -4,7 +4,7 @@ import { useState, useEffect } from "react";
 import NavBar from "../components/NavBar";
 import Footer from "../components/Footer";
 import SimpleCard from "../components/SimpleCard";
-import { Link, useSearchParams } from "react-router-dom";
+import { useSearchParams } from "react-router-dom";
 import { getBundle } from "../services/localCart";
 import type { CartBundle } from "../services/localCart";
 import NumericStepper from "../components/NumericStepper";
