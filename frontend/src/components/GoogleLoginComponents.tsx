@@ -5,6 +5,11 @@ import {
 } from "@react-oauth/google";
 import { useNavigate } from "react-router-dom";
 
+interface AuthResponse {
+    email: string;
+    name?: string;
+}
+
 export default function LoginButton({toLanding = false}) {
     const navigate = useNavigate();
 
@@ -16,8 +21,8 @@ export default function LoginButton({toLanding = false}) {
         }
 
         try {
-            // 
-             const response = await fetch(
+            // send credentials to backend, receive Google's authentication response
+             const authResponse = await fetch(
                 `${import.meta.env.VITE_API_BASE_URL}/auth/google`,
                 {
                     method: "POST",
@@ -31,13 +36,27 @@ export default function LoginButton({toLanding = false}) {
                 }
             );
 
-            const data = await response.json();
+            const data = await (await authResponse.json()) as AuthResponse;
 
-            if (!response.ok) {
-                throw new Error(data.error ?? "Application login failed");
+            if (!authResponse.ok) {
+                throw new Error("Application login failed");
             }
 
-            console.log("Authenticated user:", data);
+            if (!data.email) {
+                throw new Error("Backend did not send a valid email")
+            }
+
+            const customerResponse = await fetch(
+                `${import.meta.env.VITE_API_BASE_URL}/orders/users/${encodeURIComponent(data.email)}`,
+                {
+                    method: "PUT",
+                    credentials: "include",
+                }
+            );
+
+            if (!customerResponse.ok) {
+                throw new Error("Unable to load customer");
+            }
 
             if (toLanding) {
                 navigate("/");
