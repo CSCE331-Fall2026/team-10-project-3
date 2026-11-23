@@ -21,8 +21,19 @@
   - authentication functionality, originally planned for Sprint 1
   - incomplete user story points from Sprint 1, such as a menu filtration system, ingredient details, and best seller icons
 
-*post-sprint 2*
-- Sprint 2 will still cover rewards functionality, with a completed backend and authentication setup
-- Sprint 2 will not cover frontend rewards functionality, and it will be moved to Sprint 3
-- Sprint 2 will not cover manager view functionality, and it will be moved to Sprint 3
-- Multiple language functionality is also moved to Sprint 3
+##  Changes Through Phase 2:
+
+*data_generator.py*
+- Added support for the new customer table.
+
+*schema.sql*
+- Added a new customer table to store customer data.
+- Added a customer foreign key to the customer_order table to link customers to their orders.
+
+*ServerModel.java*
+-  Added a Customer object as an attribute to mark the currently logged in customer.
+- Added methods pertaining to the logging in and creating a new account.
+- Added methods that update and keep track of the customer's score.
+
+*pom.xml*
+- Added Google OAuth dependencies, so the backend could connect to authentications.
