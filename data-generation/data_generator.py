@@ -526,6 +526,7 @@ def generate_teardown():
         output_file.write( "DROP TABLE IF EXISTS customer_order;\n" )
         output_file.write( "DROP TABLE IF EXISTS inventory;\n" )
         output_file.write( "DROP TABLE IF EXISTS menu_item;\n" )
+        output_file.write( "DROP TABLE IF EXISTS customer;\n" )
 
 
 def execute_sql( db_connection, filepath ):
