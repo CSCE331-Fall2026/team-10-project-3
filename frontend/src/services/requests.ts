@@ -133,7 +133,7 @@ export interface MenuItem{
  * Gets menu items of a type
  */
 export async function getMenuItems(type: string): Promise<MenuItem[]>{
-    const response = await fetch(`/orders/load/${type}`);
+    const response = await fetch(`https://team10-backend-gisp.onrender.com/orders/load/${type}`);
 
     console.log(response.status);
 
