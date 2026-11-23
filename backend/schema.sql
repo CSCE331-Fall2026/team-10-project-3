@@ -32,7 +32,7 @@ CREATE TABLE customer (
 
 CREATE TABLE customer_order (
     id int PRIMARY KEY, --maybe do id GENERATED ALWAYS AS IDENTITY PRIMARY KEY
-    customer_id int REFERENCES customer,
+    customer_id int REFERENCES customer(id),
     ordered_at TIMESTAMP NOT NULL,
     tax_amount NUMERIC(10,2) NOT NULL CHECK (tax_amount >= 0),
     total_amount NUMERIC(10,2) NOT NULL CHECK (total_amount >= 0),
