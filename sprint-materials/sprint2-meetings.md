@@ -126,7 +126,9 @@
     - The scope of tasks was larger than expected and took more time than anticipated
     - Team was generally busier, and meeting times were decided too late to accommodate everyone’s schedule
     - Thoughts on Sprint Velocity? How many story points completed vs. planned? 
-    - Generally finished most user stories, but had to push a few back to Sprint 3. 
+    - Generally finished most user stories, but had to push a few back to Sprint 3. 49/53 points were completed so far.
 3. Ideas & Adjustments for future sprints? 
     - Decide meeting times in advance, and have a clearer schedule.
-    - Planning for how features would be implemented being done earlier would make user stories easier to complete 
+    - Planning for how features would be implemented being done earlier would make user stories easier to complete
+    - The backend for rewards was completed, but front-end items & functionality were moved to sprint 3
+    - 
