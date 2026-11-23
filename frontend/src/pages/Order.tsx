@@ -6,6 +6,8 @@ import biggerplate from "../assets/biggerplate.png";
 import plate from "../assets/plate.png";
 import { createBundle } from "../services/requests";
 
+import type {BundleType} from "../services/localCart";
+
 
 
 
@@ -14,7 +16,7 @@ export default function Order() {
    * handles selection of a bundle
    * @param type string describing the bundle type to create
    */
-  async function handleButtonSelection(type: string): Promise<number>{
+  async function handleButtonSelection(type: BundleType): Promise<number>{
     return await createBundle(type);
   }
 
@@ -22,7 +24,7 @@ export default function Order() {
 
   return (
     <main className="bg-orange-100 min-h-screen flex flex-col">
-      <NavBar bundleType="Bowl" currentPrice={8.50}></NavBar>
+      <NavBar></NavBar>
       <h1 className="text-center text-4xl font-bold py-8">
         Choose Your Bundle Type!
       </h1>

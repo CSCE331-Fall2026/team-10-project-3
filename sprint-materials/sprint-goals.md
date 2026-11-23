@@ -20,8 +20,11 @@ should be your final product.*
 
 **Changes since Sprint 1:** Before completing Sprint 1, we intended to work on the manager view in Sprint 2. We're now opting to prioritize improvements to the user experience based on our user-testing results. Additionally, we're aiming to complete the cashier view, which will be similar to the customer view but more concise and centralized to support cashiers' efficiency.
 
+**Changes during Sprint 2:** Rewards functionality was difficult to implement without database and authentication functionality, and was therefore moved to Sprint 3 as originally planned. Backend and authentication functionality have been completed to support rewards, but frontend integration has been moved to Sprint 3. Multiple language implementation has been moved to Sprint 3 as well. 
 
-**Outcome:** A customer should be able to sign in with their Google account, build any bundle from menu loaded with database, and check out with itemized price breakdown. 
+
+**Outcome:** A customer should be able to sign in with their Google account, build any bundle from menu loaded with database, and check out with an itemized price breakdown.
+
 ## Sprint 3
 **Goal:** Our goal for Sprint 3 is to have a fully functioning manager view application. This will contain:
 - This will contain all capabilities that were in place in the manager view from project 2
@@ -29,5 +32,6 @@ should be your final product.*
 
 **Changes since Sprint 1:** Previously, we planned to complete the cashier view in this sprint. Considering how we are now moving the cashier view to Sprint 2, we plan on working on the manager app in Sprint 3 instead.
 
+**Changes since Sprint 2:** Previously, we planned to complete the authentication and DB functionality in Sprint 1. Considering how we have moved the functionality to Sprint 2, the frontend implementation has been moved to Sprint 3. Support for multiple languages has also been moved to Sprint 3 to better work with a completed MVP.
 
 **Outcome:** The manager user should be able to see everything and perform all functionality that was present in the JavaFX frontend.

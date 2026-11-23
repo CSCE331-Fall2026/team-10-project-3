@@ -12,8 +12,11 @@ import java.util.Locale.getDefault
 
 
 data class MenuItemSummaryDto(
-    val id: Int?,
-    val name: String?
+    val id: Int,
+    val name: String,
+    val status: String,
+    val upcharge: Double,
+    val price: Double?
 )
 
 data class Type(val type: String? = null)
@@ -251,6 +254,9 @@ class OrderController {
 
     //Menu Items
 
+    fun getPrice(price: Double): Double?
+    = if (price >= 0.0) price else null
+
     /**
      * Gets a list containing all menu items per type (where each item contains the item's id and name)
      */
@@ -259,7 +265,7 @@ class OrderController {
 
         val items: ArrayList<MenuItem> =  model.getMenuItems(itemType?.uppercase(getDefault()))
         val menuItems =  items.map{ item->
-            MenuItemSummaryDto(id = item.id, name = item.name) //Maybe add other menu item attributes
+            MenuItemSummaryDto(id = item.id, name = item.name, item.status, item.premiumUpcharge,  getPrice(item.price) ) //Maybe add other menu item attributes
         }
         return ResponseEntity.ok(menuItems)
     }
@@ -271,7 +277,7 @@ class OrderController {
     fun getMenuItem(@PathVariable("itemName") itemName: String): ResponseEntity<MenuItemSummaryDto?> {
 
         val item: MenuItem =  model.getMenuItem(itemName)
-        val itemDto = MenuItemSummaryDto(id = item.id, name = item.name) //Maybe add other menu item attributes
+        val itemDto = MenuItemSummaryDto(id = item.id, name = item.name, item.status, item.premiumUpcharge,  getPrice(item.price) ) //Maybe add other menu item attributes
 
         return ResponseEntity.ok(itemDto)
 
