@@ -793,6 +793,7 @@ public class ServerModel {
              PreparedStatement statement = connection.prepareStatement(insert)) {
             statement.setString(1,customer.getEmail());
             statement.setInt(2,0);
+            statement.execute();
         }
     }
 
