@@ -22,7 +22,7 @@ export default function Landing() {
       />
       </div>
     <div className="mt-auto mb-8">
-      <ButtonLink text="Employee" to="/employee" className="bg-black text-white hover:bg-gray-700 text-4xl" />
+      <ButtonLink text="Employee" to="/cashier" className="bg-black text-white hover:bg-gray-700 text-4xl" />
     </div>
     </main>
   );

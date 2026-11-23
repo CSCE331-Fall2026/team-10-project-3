@@ -14,6 +14,11 @@ import {
   removeBundle as removeLocalBundle
 } from "./localCart";
 
+export type MenuItem = {
+  id: number; name: string; status: string;
+  upcharge: number; price: number | null;
+};
+
 /**
  *
  * @param type BundleType describing bundle type
@@ -117,6 +122,12 @@ export async function removeEntree(bundleId: number, name: string) {
  */
 export async function toggleSplitSide(bundleId: number, name: string) {
   removeLocalEntree(bundleId, name);
+}
+
+export async function getMenuItems(itemType: string): Promise<MenuItem[]> {
+  const res = await fetch(`${API_BASE_URL}/orders/load/${itemType}`);
+  if (!res.ok) throw new Error(`Menu load failed: HTTP ${res.status}`);
+  return res.json();
 }
 
 
