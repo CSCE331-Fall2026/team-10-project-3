@@ -14,6 +14,11 @@ import {
   removeBundle as removeLocalBundle
 } from "./localCart";
 
+export type MenuItem = {
+  id: number; name: string; status: string;
+  upcharge: number; price: number | null;
+};
+
 /**
  *
  * @param type BundleType describing bundle type
