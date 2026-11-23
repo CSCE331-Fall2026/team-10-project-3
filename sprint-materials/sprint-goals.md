@@ -20,6 +20,8 @@ should be your final product.*
 
 **Changes since Sprint 1:** Before completing Sprint 1, we intended to work on the manager view in Sprint 2. We're now opting to prioritize improvements to the user experience based on our user-testing results. Additionally, we're aiming to complete the cashier view, which will be similar to the customer view but more concise and centralized to support cashiers' efficiency.
 
+**Changes during Sprint 2:** Rewards functionality was difficult to implement without database and authentication functionality, and was therefore moved to Sprint 3 as originally planned. Backend and authentication functionality have been completed to support rewards, but frontend integration has been moved to Sprint 3. Multiple language implementation has been moved to Sprint 3 as well. 
+
 
 **Outcome:** A customer should be able to sign in with their Google account, build any bundle from menu loaded with database, and check out with itemized price breakdown. 
 ## Sprint 3
