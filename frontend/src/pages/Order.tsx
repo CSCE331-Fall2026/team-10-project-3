@@ -7,6 +7,8 @@ import plate from "../assets/plate.png";
 import { createBundle } from "../services/requests";
 import type { BundleType } from "../services/localCart";
 
+import type {BundleType} from "../services/localCart";
+
 
 
 

@@ -7,6 +7,7 @@ import Order from './pages/Order';
 import Cashier from './pages/Cashier';
 import Meal from './pages/Meal';
 import Checkout from './pages/Checkout';
+import Login from './pages/Login';
 import './App.css'
 
 
@@ -15,6 +16,7 @@ function App() {
     <BrowserRouter>
       <Routes>
         <Route path="/" element={<Landing/>}/>
+        <Route path="/login" element={<Login/>}/>
         <Route path="/order" element={<Order/>}/>
         <Route path="/cashier" element={<Cashier/>}/>
         <Route path="/Checkout" element={<Checkout/>}/>

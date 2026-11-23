@@ -27,7 +27,7 @@ export default function NavBar({
   className = ""
 }: NavBarProps) {
   return (
-    <div className={`bg-red-700 h-1/10 flex flex-row min-h-1/10 py-2 ${className}`}>
+    <div className={`bg-red-700 h-1/10 flex flex-row min-h-1/10 py-2 sticky top-0 ${className}`}>
       <Link to="/">
         <img className="w-15 mr-5" src={logo} alt="Panda Express Logo" />
       </Link>

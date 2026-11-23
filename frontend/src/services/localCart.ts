@@ -41,7 +41,7 @@ const KEY = "cart";
 
 
 /**
- * Creates an empty cart
+ * Vs an empty cart
  * @returns empty cart
  */
 function createNewCart(): LocalCart{

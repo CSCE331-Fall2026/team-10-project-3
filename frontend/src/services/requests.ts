@@ -115,19 +115,36 @@ export async function removeEntree(bundleId: number, name: string) {
   removeLocalEntree(bundleId, name);
 }
 
+
+
 /**
- * Toggles th an entree from a bundle.
- * @param bundleId index of the side
- * @param name side name
+ * --------------------------------------------
  */
-export async function toggleSplitSide(bundleId: number, name: string) {
-  removeLocalEntree(bundleId, name);
+
+/**
+ * Represents a single menu item from backend
+ */
+
+export interface MenuItem{
+    id: number;
+    name: string;
+    status: string;
+    upcharge: number;
+    price: number | null;
 }
 
-export async function getMenuItems(itemType: string): Promise<MenuItem[]> {
-  const res = await fetch(`${API_BASE_URL}/orders/load/${itemType}`);
-  if (!res.ok) throw new Error(`Menu load failed: HTTP ${res.status}`);
-  return res.json();
+
+/**
+ * Gets menu items of a type
+ */
+export async function getMenuItems(type: string): Promise<MenuItem[]>{
+    const response = await fetch(`/orders/load/${type}`);
+
+    console.log(response.status);
+
+    if(!response.ok){
+        throw new Error("Failed to load menu items");
+    }
+    
+    return await response.json();
 }
-
-
