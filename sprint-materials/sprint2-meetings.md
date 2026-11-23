@@ -93,7 +93,6 @@
 - Ben Frollo
 - Rylan D'Souza [ Unavailable: Responses Provided via Text ]
 
-
 ### Blockers
 - Some team members are unavailable until Sunday evening.
 - DB needs to be updated to support OAuth
@@ -101,3 +100,33 @@
 ### Decisions
 - Team will prioritize communicating with team members for any work that requires integration with other tasks and to resolve blockers
 
+## Sprint 2 Retrospective Meeting
+
+**Date:** November 22nd, 2026  
+**Start Time:** 9:00 PM
+**End Time:** 9:20 PM  
+**Meeting Duration:** 20 min
+
+### Attendees (4/4) 
+- Aishwarya Paryani
+- Garrett Morris
+- Ben Frollo
+- Rylan D'Souza
+
+### Blockers
+- Auth and DB need final checks, and testing is a little unintuitive. 
+
+### Decisions
+1. What went well?
+    - Lot of sub-branches last sprint, which was confusing. Working on one branch kept everything contained and organized.
+    - Was able to make progress earlier in the week
+    - Dividing user stories into smaller pieces made it easier to work on and complete tasks
+    - Communication was smoother
+2. What didn't go well?
+    - The scope of tasks was larger than expected and took more time than anticipated
+    - Team was generally busier, and meeting times were decided too late to accommodate everyone’s schedule
+    - Thoughts on Sprint Velocity? How many story points completed vs. planned? 
+    - Generally finished most user stories, but had to push a few back to Sprint 3. 
+3. Ideas & Adjustments for future sprints? 
+    - Decide meeting times in advance, and have a clearer schedule.
+    - Planning for how features would be implemented being done earlier would make user stories easier to complete 
