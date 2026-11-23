@@ -797,7 +797,7 @@ public class ServerModel {
     }
 
     private void updateRewardScore(int change) throws SQLException {
-        String update = "UPDATE customer set reward_score = reward_score + ? WHERE id == ?";
+        String update = "UPDATE customer set reward_score = reward_score + ? WHERE id = ?";
         try (Connection connection = DatabaseConnection.getConnection();
              PreparedStatement statement = connection.prepareStatement(update)) {
             customer.setRewardScore(customer.getRewardScore() + change);
