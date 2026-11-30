@@ -34,8 +34,10 @@
   6. Adding items to my order was easy and intuitive. — 4: Agree
   7. The available customization options were easy to find and understand. — 3: Neutral
 - Notable quotes:
+
   1. 
 - Observed behavior (hesitations, errors, friction):
+
   1. 
 
 ### Participant B — Cashier (session run by: Garrett)
@@ -48,8 +50,10 @@
   6. Adding items to my order was easy and intuitive. — 
   7. The available customization options were easy to find and understand. — 
 - Notable quotes:
+
   1. 
 - Observed behavior (hesitations, errors, friction):
+
   1. 
 
 ### Participant C — Cashier (session run by: Ben)
@@ -62,8 +66,10 @@
   6. Adding items to my order was easy and intuitive. — 
   7. The available customization options were easy to find and understand. — 
 - Notable quotes:
+
   1. 
 - Observed behavior (hesitations, errors, friction):
+
   1. 
 
 ### Participant D — Cashier (session run by: Rylan)
@@ -76,8 +82,10 @@
   6. Adding items to my order was easy and intuitive. — 
   7. The available customization options were easy to find and understand. — 
 - Notable quotes:
+
   1. 
 - Observed behavior (hesitations, errors, friction):
+
   1. 
 
 ## Proposed Design Moves
