@@ -30,7 +30,7 @@ class ManageController {
 
     @GetMapping("/reports/sales")
     fun getSalesReport(salesReportDTO : SalesReportDTO): ResponseEntity<List<SaleRow?>?> {
-        val sales: ArrayList<SaleRow?>? = model.getMenuItemSales(salesReportDTO.startDate.toLocalDate(),salesReportDTO.endDate.toLocalDate(),salesReportDTO.startDate.hour,salesReportDTO.startDate.minute,salesReportDTO.endDate.hour,salesReportDTO.endDate.minute, salesReportDTO.itemId)
+        val sales: ArrayList<SaleRow?>? = model.getMenuItemSales(salesReportDTO.startDate.toLocalDate(),salesReportDTO.endDate.toLocalDate(),salesReportDTO.startDate.hour,salesReportDTO.startDate.minute,salesReportDTO.endDate.hour,salesReportDTO.endDate.minute)
         return ResponseEntity.ok((sales?.toList())) ?: ResponseEntity.badRequest().body(null)
     }
 }
