@@ -45,19 +45,22 @@
   2. There was some hesitation when navigating back and forth between pages.
 ### Participant B — Cashier (session run by: Garrett)
 - Likert ratings:
-  1. The website is overall easy to use. — 
-  2. The website is visually appealing. — 
-  3. The website's controls behaved as I expected them to. — 
-  4. I was able to log in or sign up for an account easily. — 
-  5. It was easy to find the items you were looking for. — 
-  6. Adding items to my order was easy and intuitive. — 
-  7. The available customization options were easy to find and understand. — 
-- Notable quotes:
+  1. The website is overall easy to use. — 4
+  2. The website is visually appealing. — 4
+  3. The website's controls behaved as I expected them to. — 5
+  4. I was able to log in or sign up for an account easily. — 3
+  5. It was easy to find the items you were looking for. — 5
+  6. Adding items to my order was easy and intuitive. — 5
+  7. The available customization options were easy to find and understand. — 5
+- Notable quotes: 
 
-  1. 
+  1. Mentioned being able to access all discounts on the checkout.
+  2. Confused on infinite drinks, but this is also intended behavior
 - Observed behavior (hesitations, errors, friction):
-
-  1. 
+  
+  1. The website did not give any visual feedback when logging in, which caused confusion.
+  2. Wasn't able to click directly on the menu item box, and had to click on the text in order to add an item to selection.
+  3. Confused on how long the login process was and why you could log in infinite times.
 
 ### Participant C — Cashier (session run by: Ben)
 - Likert ratings:
@@ -102,4 +105,3 @@
 | 2 | Update button functionality to work as intended and not lead to dead ends | Users find it confusing when certain buttons lead to a blank page or act in ways they do not expect | Added a user story to Sprint 3 allotted 2 points |
 | 3 | Fix button overlap on the start page | Users note that this makes the UI feel messy and makes the overall experience sloppy | Added a user story to Sprint 3, allotted 1 point |
 | 4 | Update the authentication process to give more visual feedback that the interaction was successful | Users could not tell if the authentication system worked or not, so they were confused | Added a user story to Sprint 3, allotted 3 points |
-
