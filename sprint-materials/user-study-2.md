@@ -83,21 +83,31 @@
   2. Participant was confused and slightly disoriented by the unresponsiveness of UI elements and the slow login step, as described in their notes
 
 ### Participant D — Cashier (session run by: Rylan)
+
 - Likert ratings:
-  1. The website is overall easy to use. — 
-  2. The website is visually appealing. — 
-  3. The website's controls behaved as I expected them to. — 
-  4. I was able to log in or sign up for an account easily. — 
-  5. It was easy to find the items you were looking for. — 
-  6. Adding items to my order was easy and intuitive. — 
-  7. The available customization options were easy to find and understand. — 
+  1. The website is overall easy to use. — 4
+  2. The website is visually appealing. — 2
+  3. The website's controls behaved as I expected them to. — 3
+  4. I was able to log in or sign up for an account easily. — 10
+  5. It was easy to find the items you were looking for. — 6
+  6. Adding items to my order was easy and intuitive. — 2
+  7. The available customization options were easy to find and understand. — 3
+
 - Notable quotes:
+  1. "There were quite a few issues, as you had to click the names of sides directly to order them, and some of my orders were deleted once I got to checkout."
+  2. "Most of the website being hard to navigate past the order was unexpected, as some inputs afterwards would produce an error."
+  3. "I struggled even to order."
+  4. "Ordering drinks was difficult to say the least."
 
-  1. 
 - Observed behavior (hesitations, errors, friction):
+  1. Some orders were deleted upon reaching checkout, preventing the participant from completing the ordering process.
+  2. Most website functionality became unusable after the ordering stage, and additional inputs produced errors.
+  3. As a customer, the participant struggled to access or order drinks.
+  4. Selecting sides required clicking directly on their names, which was unintuitive.
+  5. Buttons overlapped, making the interface difficult to interact with.
+  6. Once the website malfunctioned near the end of the ordering process, the participant could not revert or modify the order.
 
-  1. 
-
+  
 ## Proposed Design Moves
 | Priority | Proposed change | Evidence / justification | Sprint impact |
 |----------|-----------------|--------------------------|---------------|
