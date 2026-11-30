@@ -12,15 +12,21 @@ data class SalesReportDTO(
     val startDate: LocalDateTime,
     val endDate: LocalDateTime,
     val itemId: Int)
+data class XReportInputBody(
+    val date: LocalDateTime,
+    val itemId: Int)
+
 val model: ManagerModel = ManagerModel()
 
 @RestController
 @RequestMapping("/managers")
 class ManageController {
 
-    @GetMapping("/views/sales")
-    fun getSalesReport(salesReportDTO : SalesReportDTO): ResponseEntity<List<LocalDateTime?>?> {
-        val sales: ArrayList<LocalDateTime?>? = model.getMenuItemSalesOverTime(salesReportDTO.startDate.toLocalDate(),salesReportDTO.endDate.toLocalDate(),salesReportDTO.startDate.hour,salesReportDTO.startDate.minute,salesReportDTO.endDate.hour,salesReportDTO.endDate.minute, salesReportDTO.itemId)
+    @GetMapping("/reports/x")
+    fun getXReport(report : XReportInputBody): ResponseEntity<List<LocalDateTime?>?> {
+        val sales: ArrayList<LocalDateTime?>? = model.getMenuItemSalesOverTime(report.date.toLocalDate(),report.date.toLocalDate(),0,0,9,59, report.itemId)
         return ResponseEntity.ok((sales?.toList())) ?: ResponseEntity.badRequest().body(null)
     }
+
+
 }
