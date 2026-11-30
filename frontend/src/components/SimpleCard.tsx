@@ -22,13 +22,22 @@ export default function SimpleCard({
   subitem,
 }: CardProps) {
   return (
-    <div className={`w-full h-full rounded-lg max-w-sm p-6 border shadow-xl flex flex-row items-center justify-center gap-x-2 ${
-            selected ? "bg-red-700 text-white" : "bg-white"}`}>
-      <button type='button' onClick={onSelect} aria-pressed={selected} className="text-center">
-            <p>{title}</p>
-            <p className="font-bold">{upcharge}</p>
+    <div
+      className={`w-full h-full rounded-lg max-w-sm border shadow-xl flex flex-row items-center justify-center gap-x-2 ${
+        selected ? "bg-red-700 text-white" : "bg-white"
+      }`}
+    >
+      <button
+        type="button"
+        onClick={onSelect}
+        aria-pressed={selected}
+        className="flex-1 self-stretch p-6 text-center"
+      >
+        <p>{title}</p>
+        <p className="font-bold">{upcharge}</p>
       </button>
-      {selected && subitem}
+
+      {selected && subitem && <div className="pr-6">{subitem}</div>}
     </div>
   );
 }
