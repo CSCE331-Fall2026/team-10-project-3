@@ -35,11 +35,14 @@
   7. The available customization options were easy to find and understand. — 3: Neutral
 - Notable quotes:
 
-  1. 
+  1. Button overlap was confusing
+  2. It was strange that there was no limit for drinks
+  3. Options would not select unless the text was clicked on
+  4. The Google account didn't seem to process
 - Observed behavior (hesitations, errors, friction):
 
-  1. 
-
+  1. A lot of buttons led to dead ends or didn't work, which confused the user.
+  2. There was some hesitation when navigating back and forth between pages.
 ### Participant B — Cashier (session run by: Garrett)
 - Likert ratings:
   1. The website is overall easy to use. — 
