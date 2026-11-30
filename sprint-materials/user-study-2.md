@@ -58,19 +58,23 @@
 
 ### Participant C — Cashier (session run by: Ben)
 - Likert ratings:
-  1. The website is overall easy to use. — 
-  2. The website is visually appealing. — 
-  3. The website's controls behaved as I expected them to. — 
-  4. I was able to log in or sign up for an account easily. — 
-  5. It was easy to find the items you were looking for. — 
-  6. Adding items to my order was easy and intuitive. — 
-  7. The available customization options were easy to find and understand. — 
+  1. The website is overall easy to use. — 4
+  2. The website is visually appealing. — 3
+  3. The website's controls behaved as I expected them to. — 3
+  4. I was able to log in or sign up for an account easily. — 4
+  5. It was easy to find the items you were looking for. — 4
+  6. Adding items to my order was easy and intuitive. — 5
+  7. The available customization options were easy to find and understand. — 5
 - Notable quotes:
 
-  1. 
+  1. Dropdown controls in cashier view were not responsive in the first minute of loading the application
+  2. Missing specific drink brands from given choices
+  3. Login was slower than expected upon selecting a Google account
+
 - Observed behavior (hesitations, errors, friction):
 
-  1. 
+  1. Participant relied on the browser buttons to navigate, rather than using the UI buttons
+  2. Participant was confused and slightly disoriented by the unresponsiveness of UI elements and the slow login step, as described in their notes
 
 ### Participant D — Cashier (session run by: Rylan)
 - Likert ratings:
