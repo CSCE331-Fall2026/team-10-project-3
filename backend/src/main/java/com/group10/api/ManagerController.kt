@@ -38,10 +38,9 @@ class ManageController {
 
     @GetMapping("/reports/restock/{storage_type}")
     fun getRestockReport(@PathVariable("storage_type") storageType: String?): ResponseEntity<List<InventoryItem?>?> {
-        storageType?.let {
-            model.refreshInventory(InventoryQuery.LOWSTOCK.getSql() + (" AND storage_type = '${storageType.lowercase()}'"))
-            return ResponseEntity.ok(model.inventoryItems.toList())
-        }
-        return ResponseEntity.badRequest().body(null)
+
+        model.refreshInventory(InventoryQuery.LOWSTOCK.getSql() + ((" AND storage_type = '${storageType?.lowercase()}'") ?: ""))
+        return ResponseEntity.ok(model.inventoryItems.toList())
+
     }
 }
