@@ -1,7 +1,9 @@
 package com.group10.api
 
+import com.group10.InventoryItem
 import com.group10.ManagerModel
 import com.group10.SaleRow
+import com.group10.query.InventoryQuery
 import org.springframework.http.ResponseEntity
 import org.springframework.web.bind.annotation.*
 import java.time.LocalDateTime
@@ -32,5 +34,14 @@ class ManageController {
     fun getSalesReport(salesReportDTO : SalesReportDTO): ResponseEntity<List<SaleRow?>?> {
         val sales: ArrayList<SaleRow?>? = model.getMenuItemSales(salesReportDTO.startDate.toLocalDate(),salesReportDTO.endDate.toLocalDate(),salesReportDTO.startDate.hour,salesReportDTO.startDate.minute,salesReportDTO.endDate.hour,salesReportDTO.endDate.minute)
         return ResponseEntity.ok((sales?.toList())) ?: ResponseEntity.badRequest().body(null)
+    }
+
+    @GetMapping("/reports/restock/{storage_type}")
+    fun getRestockReport(@PathVariable("storage_type") storageType: String?): ResponseEntity<List<InventoryItem?>?> {
+        storageType?.let {
+            model.refreshInventory(InventoryQuery.LOWSTOCK.getSql() + (" AND storage_type = '${storageType.lowercase()}'"))
+            return ResponseEntity.ok(model.inventoryItems.toList())
+        }
+        return ResponseEntity.badRequest().body(null)
     }
 }
