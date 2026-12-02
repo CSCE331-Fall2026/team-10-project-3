@@ -5,7 +5,7 @@ export default function Landing() {
   return (
     <main className="min-h-screen bg-red-700 text-center flex flex-col gap-5">
       <img
-        className="w-[50vw] max-w-100 h-auto mx-auto pt-5"
+        className="w-[50vw] max-w-80 h-auto mx-auto pt-5"
         src={logo}
         alt="Panda Express's logo"
       />
