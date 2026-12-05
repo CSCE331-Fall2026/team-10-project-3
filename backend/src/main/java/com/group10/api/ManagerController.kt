@@ -116,7 +116,7 @@ class ManageController {
         }
 
         startDate?.let {
-            query += "WHERE customer_order.ordered_at >= ${startDate.toLocalDate().atStartOfDay()} AND customer_order.ordered_at < ${endDate?.toLocalDate()?.atStartOfDay()}""
+            query += "WHERE customer_order.ordered_at >= ${startDate.toLocalDate().atStartOfDay()} AND customer_order.ordered_at < ${endDate?.toLocalDate()?.atStartOfDay()}"
         }
         model.refreshInventory(query)
     }
