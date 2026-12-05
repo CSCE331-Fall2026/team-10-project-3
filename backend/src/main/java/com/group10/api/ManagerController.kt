@@ -4,11 +4,11 @@ import com.group10.InventoryItem
 import com.group10.ManagerModel
 import com.group10.SaleRow
 import com.group10.query.InventoryQuery
+import org.apache.coyote.Response
 import org.springframework.http.ResponseEntity
 import org.springframework.web.bind.annotation.*
 import java.time.LocalDateTime
 import java.util.ArrayList
-import java.util.Locale
 import java.util.Locale.getDefault
 
 //add minute selecting if requested
@@ -19,6 +19,9 @@ data class SalesReportDTO(
 data class XReportInputBody(
     val date: LocalDateTime,
     val itemId: Int)
+data class UsageDTO(
+    val startDate: LocalDateTime,
+    val endDate: LocalDateTime)
 
 val model: ManagerModel = ManagerModel()
 
@@ -42,7 +45,7 @@ class ManageController {
     @GetMapping("/reports/restock/{storage_type}")
     fun getRestockReport(@PathVariable("storage_type") storageType: String): ResponseEntity<List<InventoryItem?>?> {
         try{
-            restockHelper(storageType)
+            queryHelper(storageType, true)
             return ResponseEntity.ok(model.inventoryItems.toList())
         }
         catch(e: RuntimeException){
@@ -51,16 +54,65 @@ class ManageController {
     }
 
 
-
-    private fun restockHelper(storageType: String) {
-        when (storageType.lowercase(getDefault())) {
-            "all" -> model.refreshInventory(InventoryQuery.LOWSTOCK)
-            "pantry" -> model.refreshInventory(InventoryQuery.LOWSTOCK.sql  + " AND storage_type = 'Dry'")
-            "freezer" -> model.refreshInventory(InventoryQuery.FROZEN.sql+ " AND storage_type = 'Frozen'" )
-            "refrigerator" -> model.refreshInventory(InventoryQuery.REFRIGERATED.sql  + " AND storage_type = 'Refrigerated'")
-            else -> throw RuntimeException("Unknown storage type: $storageType")
+    @GetMapping("/reports/usage/{storage_type}")
+    fun getUsageInformation(@PathVariable("storage_type") storageType: String, @RequestParam startDate: LocalDateTime, @RequestParam endDate: LocalDateTime): ResponseEntity<List<InventoryItem?>?> {
+        try{
+            queryHelper(storageType,false, startDate, endDate)
+            return ResponseEntity.ok(model.inventoryItems.toList())
         }
+        catch(e: RuntimeException){
+            return ResponseEntity.badRequest().body(null)
+        }
+
     }
+
+    // /items?storage=freezer&
+    @GetMapping("/items")
+    fun queryItems(@RequestParam storageType: String, @RequestParam(defaultValue = "false") lowStock: Boolean, @RequestParam startDate: LocalDateTime?, @RequestParam endDate: LocalDateTime?): ResponseEntity<List<InventoryItem?>?>{
+        try {
+            queryHelper(storageType, lowStock, startDate, endDate)
+            return ResponseEntity.ok(model.inventoryItems.toList())
+        }
+        catch(e: Exception){
+            return ResponseEntity.badRequest().body(null)
+        }
+
+    }
+    private fun queryHelper(storageType: String, lowStock: Boolean, startDate: LocalDateTime? = null, endDate: LocalDateTime? = null) {
+        if( (startDate == null) xor (endDate == null) || endDate?.isBefore(startDate) ?: false) {
+            throw RuntimeException("Invalid date state")
+        }
+
+        var query = ""
+        //low stock query
+        if(lowStock) {
+            query = InventoryQuery.LOWSTOCK.sql
+            query += when (storageType.lowercase()) {
+                "all" -> InventoryQuery.ALL.sql
+                "pantry" -> InventoryQuery.DRY.sql
+                "freezer" -> InventoryQuery.FROZEN.sql
+                "refrigerator" -> InventoryQuery.REFRIGERATED.sql
+                else -> throw RuntimeException("Unknown storage type: $storageType")
+            }
+        }
+        else {
+            query = when (storageType.lowercase()) {
+                "all" -> InventoryQuery.ALL.sql
+                "pantry" -> InventoryQuery.DRY.sql
+                "freezer" -> InventoryQuery.FROZEN.sql
+                "refrigerator" -> InventoryQuery.REFRIGERATED.sql
+                else -> throw RuntimeException("Unknown storage type: $storageType")
+            }
+        }
+
+        startDate?.let {
+            query += "WHERE customer_order.ordered_at >= ${startDate.toLocalDate().atStartOfDay()} AND customer_order.ordered_at < ${endDate?.toLocalDate()?.atStartOfDay()}""
+        }
+        model.refreshInventory(query)
+
+
+    }
+
 
 
     //TODO: get mapping based on stock (low stock, pantry, freezer, fridge)
