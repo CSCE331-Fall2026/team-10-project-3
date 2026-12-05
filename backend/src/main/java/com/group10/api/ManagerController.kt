@@ -28,6 +28,12 @@ data class MenuItemDTO(
     val premiumUpcharge : Double? = null,
     val active: Boolean? = null,
 )
+data class InventoryItemDTO(
+    val currentQuantity: Double? = null,
+    val minimumRestock: Double? = null,
+    val storageType: String? = null,
+    val shelfLifetime: Int? = null
+)
 
 val model: ManagerModel = ManagerModel()
 
@@ -117,6 +123,24 @@ class ManageController {
         model.refreshInventory(query)
     }
 
+
+    @PatchMapping("menu/{inventory_item_name}")
+    fun updateInventoryItem(@PathVariable("inventory_item_name") itemName: String, @RequestBody inventoryItem: InventoryItemDTO) {
+        inventoryItem.storageType?.let {
+            model.updateInventoryItem(itemName, "storage_type", inventoryItem.storageType)
+        }
+        inventoryItem.shelfLifetime?.let {
+            model.updateInventoryItem(itemName, "shelf_life_days", inventoryItem.shelfLifetime.toString())
+        }
+        inventoryItem.minimumRestock?.let {
+            model.updateInventoryItem(itemName, "minimum_restock", inventoryItem.minimumRestock.toString())
+        }
+
+        inventoryItem.currentQuantity?.let {
+            model.updateInventoryItem(itemName, "current_quantity", inventoryItem.currentQuantity.toString())
+        }
+
+    }
 
     @PatchMapping("inventory/{menu_item_name}")
     fun updateMenuItem(@PathVariable("menu_item_name") itemName: String, @RequestBody menuItem: MenuItemDTO) {
