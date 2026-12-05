@@ -8,6 +8,8 @@ import org.springframework.http.ResponseEntity
 import org.springframework.web.bind.annotation.*
 import java.time.LocalDateTime
 import java.util.ArrayList
+import java.util.Locale
+import java.util.Locale.getDefault
 
 //add minute selecting if requested
 data class SalesReportDTO(
@@ -36,11 +38,38 @@ class ManageController {
         return ResponseEntity.ok((sales?.toList())) ?: ResponseEntity.badRequest().body(null)
     }
 
+    // storage type can be "all", "pantry", "freeze", "refrigerator"
     @GetMapping("/reports/restock/{storage_type}")
-    fun getRestockReport(@PathVariable("storage_type") storageType: String?): ResponseEntity<List<InventoryItem?>?> {
-
-        model.refreshInventory(InventoryQuery.LOWSTOCK.getSql() + ((" AND storage_type = '${storageType?.lowercase()}'") ?: ""))
-        return ResponseEntity.ok(model.inventoryItems.toList())
-
+    fun getRestockReport(@PathVariable("storage_type") storageType: String): ResponseEntity<List<InventoryItem?>?> {
+        try{
+            restockHelper(storageType)
+            return ResponseEntity.ok(model.inventoryItems.toList())
+        }
+        catch(e: RuntimeException){
+            return ResponseEntity.badRequest().body(null)
+        }
     }
+
+
+
+    private fun restockHelper(storageType: String) {
+        when (storageType.lowercase(getDefault())) {
+            "all" -> model.refreshInventory(InventoryQuery.LOWSTOCK)
+            "pantry" -> model.refreshInventory(InventoryQuery.LOWSTOCK.sql  + " AND storage_type = 'Dry'")
+            "freezer" -> model.refreshInventory(InventoryQuery.FROZEN.sql+ " AND storage_type = 'Frozen'" )
+            "refrigerator" -> model.refreshInventory(InventoryQuery.REFRIGERATED.sql  + " AND storage_type = 'Refrigerated'")
+            else -> throw RuntimeException("Unknown storage type: $storageType")
+        }
+    }
+
+
+    //TODO: get mapping based on stock (low stock, pantry, freezer, fridge)
+
+    //TODO: put/patch mappings based on: storage type, minimum restock, shelf life (days), current quantity
+
+    //TODO: put endpoint based on item status (ie active/inactive)
+
+    //TODO: put endpoint to change status of a menu item (category, price, premium upcharge)
+
+    //TODO: get endpoint with order history
 }
