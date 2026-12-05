@@ -33,6 +33,9 @@ export interface CartBundle{
 export interface LocalCart{
     nextBundleId: number;
     bundles: CartBundle[];
+
+    // Allows assignment of a single discount, value will be null if no discount is used
+    discountId: number | null;
 }
 
 //key for local storage
@@ -47,7 +50,8 @@ const KEY = "cart";
 function createNewCart(): LocalCart{
     return{
         nextBundleId: 1,
-        bundles: []
+        bundles: [],
+        discountId: null,
     };
 }
 
@@ -90,7 +94,7 @@ export function clearCart(){
 
 
 // how many entrees can a person select?
-const NUMBER_ENTREES: Record<BundleType, number> = {
+export const NUMBER_ENTREES: Record<BundleType, number> = {
     Bowl: 1,
     Plate: 2,
     "Bigger Plate": 3,
@@ -282,3 +286,24 @@ export function removeBundle(id: number){
     saveCart(cart);
 }
 
+/**
+ * Applies a discount to the cart, or removes current discount when null is passed in.
+ * Setting a discount does not add atop the previously applied discount, it replaces it.
+ * @param discountId id of the discount to apply to cart, or null for removal
+ */
+export function setDiscount(discountId: number | null) {
+    const cart = getCart();
+    cart.discountId = discountId;
+    saveCart(cart);
+}
+
+/**
+ * Checks if a bundle is complete based on the number of entrees and sides it contains
+ * @param bundle bundle being checked for completion
+ * @returns true if bundle's entrees equal the expected amount and it has at least one side.
+ */
+export function isBundleComplete(bundle: CartBundle): boolean {
+    return (
+        bundle.entrees.length == NUMBER_ENTREES[bundle.type] && bundle.sides.length >= 1
+    );
+}
