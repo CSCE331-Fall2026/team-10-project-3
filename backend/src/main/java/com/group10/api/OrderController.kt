@@ -16,7 +16,7 @@ data class MenuItemSummaryDto(
     val name: String,
     val status: String,
     val upcharge: Double,
-    val price: Double?
+    val price: Double? = null
 )
 
 data class Type(val type: String? = null)

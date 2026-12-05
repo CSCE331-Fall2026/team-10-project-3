@@ -22,6 +22,12 @@ data class XReportInputBody(
 data class UsageDTO(
     val startDate: LocalDateTime,
     val endDate: LocalDateTime)
+data class MenuItemDTO(
+    val category: String? = null,
+    val price: Double? = null,
+    val premiumUpcharge : Double? = null,
+    val active: Boolean? = null,
+)
 
 val model: ManagerModel = ManagerModel()
 
@@ -60,14 +66,14 @@ class ManageController {
             queryHelper(storageType,false, startDate, endDate)
             return ResponseEntity.ok(model.inventoryItems.toList())
         }
-        catch(e: RuntimeException){
+        catch(e: Exception){
             return ResponseEntity.badRequest().body(null)
         }
 
     }
 
     // /items?storage=freezer&
-    @GetMapping("/items")
+    @GetMapping("/inventory")
     fun queryItems(@RequestParam storageType: String, @RequestParam(defaultValue = "false") lowStock: Boolean, @RequestParam startDate: LocalDateTime?, @RequestParam endDate: LocalDateTime?): ResponseEntity<List<InventoryItem?>?>{
         try {
             queryHelper(storageType, lowStock, startDate, endDate)
@@ -92,7 +98,7 @@ class ManageController {
                 "pantry" -> InventoryQuery.DRY.sql
                 "freezer" -> InventoryQuery.FROZEN.sql
                 "refrigerator" -> InventoryQuery.REFRIGERATED.sql
-                else -> throw RuntimeException("Unknown storage type: $storageType")
+                else -> throw IllegalArgumentException("Unknown storage type: $storageType")
             }
         }
         else {
@@ -101,7 +107,7 @@ class ManageController {
                 "pantry" -> InventoryQuery.DRY.sql
                 "freezer" -> InventoryQuery.FROZEN.sql
                 "refrigerator" -> InventoryQuery.REFRIGERATED.sql
-                else -> throw RuntimeException("Unknown storage type: $storageType")
+                else -> throw IllegalArgumentException("Unknown storage type: $storageType")
             }
         }
 
@@ -109,19 +115,39 @@ class ManageController {
             query += "WHERE customer_order.ordered_at >= ${startDate.toLocalDate().atStartOfDay()} AND customer_order.ordered_at < ${endDate?.toLocalDate()?.atStartOfDay()}""
         }
         model.refreshInventory(query)
+    }
 
+
+    @PatchMapping("inventory/{menu_item_name}")
+    fun updateMenuItem(@PathVariable("menu_item_name") itemName: String, @RequestBody menuItem: MenuItemDTO) {
+        menuItem.category?.let {
+            model.updateMenuItem(itemName, "category", menuItem.category)
+        }
+        menuItem.premiumUpcharge?.let {
+            model.updateMenuItem(itemName, "premium_upcharge", menuItem.premiumUpcharge.toString())
+        }
+        menuItem.price?.let {
+            model.updateMenuItem(itemName, "price", menuItem.price.toString())
+        }
+        menuItem.active?.let {
+            model.updateMenuItem(itemName, "status", if(it) "ACTIVE" else "INACTIVE")
+        }
 
     }
 
 
 
-    //TODO: get mapping based on stock (low stock, pantry, freezer, fridge)
+    // DONE TODO: get mapping based on stock (low stock, pantry, freezer, fridge)
 
     //TODO: put/patch mappings based on: storage type, minimum restock, shelf life (days), current quantity
 
-    //TODO: put endpoint based on item status (ie active/inactive)
+    //DONE TODO: put endpoint based on item status (ie active/inactive)
 
-    //TODO: put endpoint to change status of a menu item (category, price, premium upcharge)
+    // DONE TODO: put endpoint to change status of a menu item (category, price, premium upcharge)
 
     //TODO: get endpoint with order history
+
+    //TODO: fix generation script
+
+    //TODO: add user type to schema
 }
