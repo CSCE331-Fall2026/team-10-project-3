@@ -1,5 +1,6 @@
 package com.group10.api
 
+import com.group10.CustomerOrder
 import com.group10.InventoryItem
 import com.group10.ManagerModel
 import com.group10.SaleRow
@@ -19,9 +20,6 @@ data class SalesReportDTO(
 data class XReportInputBody(
     val date: LocalDateTime,
     val itemId: Int)
-data class UsageDTO(
-    val startDate: LocalDateTime,
-    val endDate: LocalDateTime)
 data class MenuItemDTO(
     val category: String? = null,
     val price: Double? = null,
@@ -122,6 +120,15 @@ class ManageController {
         }
         model.refreshInventory(query)
     }
+    @GetMapping("orders/customer")
+    fun getCustomerOrders(): ResponseEntity<List<CustomerOrder?>?> {
+        model.refreshCustomerOrders()
+        val customerOrders = model.customerOrders
+        return customerOrders?.let{
+            ResponseEntity.ok(model.customerOrders.toList())
+        } ?: ResponseEntity.badRequest().body(null)
+
+    }
 
 
     @PatchMapping("menu/{inventory_item_name}")
@@ -163,13 +170,13 @@ class ManageController {
 
     // DONE TODO: get mapping based on stock (low stock, pantry, freezer, fridge)
 
-    //TODO: put/patch mappings based on: storage type, minimum restock, shelf life (days), current quantity
+    //DONE TODO: put/patch mappings based on: storage type, minimum restock, shelf life (days), current quantity
 
     //DONE TODO: put endpoint based on item status (ie active/inactive)
 
     // DONE TODO: put endpoint to change status of a menu item (category, price, premium upcharge)
 
-    //TODO: get endpoint with order history
+    // DONE TODO: get endpoint with order history
 
     //TODO: fix generation script
 
