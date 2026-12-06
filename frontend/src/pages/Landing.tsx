@@ -1,9 +1,11 @@
 import logo from "../assets/panda-express-logo.png";
 import ButtonLink from "../components/ButtonLink";
+import LanguageSelector from "../components/LanguageSelector";
+
 
 export default function Landing() {
   return (
-    <main className="min-h-screen bg-red-700 text-center flex flex-col">
+    <main className="min-h-screen bg-red-700 text-center flex flex-col relative">
       <img
         className="w-80 mx-auto pt-5"
         src={logo}
@@ -24,6 +26,7 @@ export default function Landing() {
     <div className="mt-auto mb-8">
       <ButtonLink text="Employee" to="/cashier" className="bg-black text-white hover:bg-gray-700 text-4xl" />
     </div>
+    <div className="absolute bottom-4 left-4"><LanguageSelector up /></div>
     </main>
   );
 }
