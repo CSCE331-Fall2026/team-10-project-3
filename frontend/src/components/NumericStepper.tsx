@@ -3,14 +3,45 @@ type StepperProps = {
     onIncrement: () => void;
     onDecrement: () => void;
     disableIncrement?: boolean;
-}
-export default function NumericStepper({counter, onIncrement, onDecrement, disableIncrement} : StepperProps){
-    return(
+};
+
+/**
+ * Shows the selected quantity and the controls for changing it.
+ *
+ * @param counter - The current quantity.
+ * @param onIncrement - The function to run when the plus button is clicked.
+ * @param onDecrement - The function to run when the minus button is clicked.
+ * @param disableIncrement - Whether to disable the plus button.
+ */
+export default function NumericStepper({counter, onIncrement, onDecrement, disableIncrement}: StepperProps) {
+    return (
         <div className="rounded-xl bg-white flex flex-row gap-2 py-2 w-fit text-black">
-            <button type='button' className="rounded-xl bg-gray-300 ml-2 px-2 cursor-pointer" onClick={onDecrement} disabled={counter === 0}>-</button>
+            <button
+                type="button"
+                className="rounded-xl bg-gray-300 ml-2 px-2 cursor-pointer"
+                onClick={onDecrement}
+                disabled={counter === 0}
+            >
+                -
+            </button>
             <p>{counter}</p>
-            {disableIncrement ? <button type='button' className="rounded-xl bg-gray-100 px-2 mr-2 cursor-pointer" onClick={onIncrement} disabled={disableIncrement}>+</button> :                 <button className="rounded-xl bg-gray-300 px-2 mr-2 cursor-pointer" onClick={onIncrement}>+</button>
-}
+            {disableIncrement ? (
+                <button
+                    type="button"
+                    className="rounded-xl bg-gray-100 px-2 mr-2 cursor-pointer"
+                    onClick={onIncrement}
+                    disabled={disableIncrement}
+                >
+                    +
+                </button>
+            ) : (
+                <button
+                    className="rounded-xl bg-gray-300 px-2 mr-2 cursor-pointer"
+                    onClick={onIncrement}
+                >
+                    +
+                </button>
+            )}
         </div>
-    )
+    );
 }

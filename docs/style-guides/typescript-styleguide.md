@@ -3,29 +3,25 @@
 
 ## TypeScript (React)
 
+This guide covers naming, formatting, documentation, and readability in TypeScript and JSX.
+
 ### Naming Conventions
 
 **Variables**
-- Use clear names that describe what the variable does
-- Use `camelCase` for all non-constant variables
-- Use `SCREAMING_SNAKE_CASE` for constant variables when appropriate
-- Length should be under 20 characters
-- Prefer `const` over `let` whenever possible
-- Use `let` only when a variable needs to be reassigned
+- Use descriptive names. Keep the words needed to make a value’s purpose clear, as in `defaultCheckoutDataSource`.
+- Use `camelCase` for ordinary variables, state, and object bindings, including most `const` declarations.
+- Use uppercase names for fixed values and configuration keys that are deliberately treated as constants, such as `MAX_ENTREES` and `API_BASE_URL`.
+- Use `const` when the binding stays the same and `let` when it is reassigned.
 
 **Functions**
-- Use clear names that describe what the function does
-- Use `camelCase` for all functions
-- Length should be under 30 characters
-- Each function should have a JSDoc comment displaying its functionality
-- Use descriptive action names (e.g., `selectSide()`, `toggleEntree()`, `selectDrink()`)
+- Use descriptive `camelCase` action names such as `loadAvailableDiscounts` and `selectSide`.
+- Use named function declarations or named `const` bindings for handlers and callbacks, following the surrounding code.
+- Each named function should have a JSDoc comment describing its purpose.
 
 **Components**
-- Use clear names that describe the purpose of the component
-- Use `PascalCase` for React component names
-- Length should be 5-20 characters whenever practical
-- Each component should have a JSDoc comment displaying its functionality
-- Component files should use the same name as their primary component (e.g., `Meal.tsx`)
+- Use descriptive `PascalCase` names for React components, such as `GoogleLoginComponents`.
+- Each component should have a JSDoc comment describing its purpose.
+- Use a filename that identifies the component or route, such as `Meal.tsx` or `Checkout.tsx` for `CheckoutPage`.
 
 **Types and Interfaces**
 - Use `PascalCase` for type aliases and interfaces
@@ -64,21 +60,14 @@
 - Use union types when a value can have multiple specific types
 - Prefer type inference when the type is obvious
 
-**React State**
-- Use `useState` to manage component state
+**React State Naming**
 - Use descriptive names for state variables and their setter functions
-- Follow the naming convention `const [value, setValue] = useState()`
-- Use immutable state updates instead of directly modifying existing state
-- Use functional state updates when the new state depends on the previous state
-- Keep state variables focused on one responsibility
-- Do not create unnecessary state variables
+- When a hook returns a state value and its setter, name them `[value, setValue]`
 
 **Functions and Event Handlers**
 - Keep functions short and focused on one responsibility
-- Use `async` and `await` when working with asynchronous requests
 - Use descriptive names for event handlers
 - Use arrow functions for short inline event handlers
-- Handle errors from asynchronous requests when appropriate
 - Avoid duplicating code when a reusable function would be more appropriate
 
 **JSX**
@@ -105,7 +94,7 @@
 - Use `TODO` comments to identify unfinished functionality
 
 **JSDoc**
-- JSDoc should be written for each component and function
+- Write JSDoc for every component and named function. Document inline callbacks when the surrounding code needs additional context.
 - JSDoc should describe the functionality of the component or function
 - Use `@param` to document parameters when necessary
 - Use `@returns` to describe returned values when appropriate
@@ -114,28 +103,19 @@ Example:
 
 ```typescript
 /**
- * Selects a side for the current meal.
+ * Formats the price of a bundle.
  *
- * @param name - The name of the selected side.
+ * @param price - The price of the bundle in dollars.
+ * @returns The formatted price.
  */
-async function selectSide(name: string): Promise<void> {
-    const bundleId = await getCurrentBundleId();
-
-    if (side !== "") {
-        await removeSide(bundleId, side);
-    }
-
-    await addSide(bundleId, name);
-    setSide(name);
+function formatBundlePrice(price: number): string {
+    return `$${price.toFixed(2)}`;
 }
 ```
 
 **React Components**
-- Each component should have one primary responsibility
-- Use functional components instead of class components
 - Define prop types using a type alias or interface
 - Destructure props when appropriate
-- Keep component logic separate from JSX when possible
 - Use reusable components to avoid repeating JSX
 - Use meaningful component and prop names
 
@@ -145,8 +125,4 @@ async function selectSide(name: string): Promise<void> {
 - Prefer readable code over overly compact code
 - Use strict equality (`===` and `!==`) instead of loose equality (`==` and `!=`)
 - Use template literals when combining strings and variables
-- Handle asynchronous operations appropriately
 - Avoid unnecessary mutable variables
-- Keep API requests in service files rather than directly inside JSX
-- Separate UI components, API requests, and application logic when appropriate
-- Ensure state updates accurately reflect successful API requests

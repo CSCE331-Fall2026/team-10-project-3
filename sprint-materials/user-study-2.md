@@ -1,114 +1,117 @@
 # User Study 1
 ## Study Goals
-- Test the overall experience and functionality of the Project 3 customer-facing ordering process. This includes menu navigation, order customization, and user interface improvements.   
+- Test the overall experience and functionality of the Project 3 authentication and cashier-facing ordering process. This includes navigation, order customization, and user interface improvements.   
 ## Questions Asked
 ### Likert-scale
 1. The website is overall easy to use. — Strongly disagree, Disagree, Neutral, Agree, Strongly agree
 2. The website is visually appealing. — Strongly disagree, Disagree, Neutral, Agree, Strongly agree
 3. The website's controls behaved as I expected them to. — Strongly disagree, Disagree, Neutral, Agree, Strongly agree
-4. It was easy to find the items you were looking for. — Strongly disagree, Disagree, Neutral, Agree, Strongly agree
-5. Adding items to my order was easy and intuitive. — Strongly disagree, Disagree, Neutral, Agree, Strongly agree
-6. The available customization options were easy to find and understand. — Strongly disagree, Disagree, Neutral, Agree, Strongly agree
+4. I was able to log in or sign up for an account easily. — Strongly disagree, Disagree, Neutral, Agree, Strongly agree
+5. It was easy to find the items you were looking for. — Strongly disagree, Disagree, Neutral, Agree, Strongly agree
+6. Adding items to my order was easy and intuitive. — Strongly disagree, Disagree, Neutral, Agree, Strongly agree
+7. The available customization options were easy to find and understand. — Strongly disagree, Disagree, Neutral, Agree, Strongly agree
 ### Open-ended / interview
 1. What was your overall impression of the ordering experience?
 2. Did any interactions with the website produce unexpected results? If so, describe what happened.
-3. Were there any menu items, controls, or options that were difficult to locate?
-4. Did you experience any difficulties navigating between or within pages? If so, where?
-5. How was your experience adding additional items or customizing your order?
-6. Were there any customization options or order details you expected to see but couldn't find?
-7. Were there any steps in the ordering or checkout process that felt unintuitive or unnecessary?
-8. If you could change or improve one thing about the website, what would it be?
-9. Did you encounter any errors during your experience? If so, describe what happened and what you were doing when it occurred. 
+3. Were there any parts of the log in or sign up process that were unintuitive or confusing?
+4. Were there any menu items, controls, or options that were difficult to locate?
+5. Did you experience any difficulties navigating between or within pages? If so, where?
+6. How was your experience adding additional items or customizing your order?
+7. Were there any customization options or order details you expected to see but couldn't find?
+8. Were there any steps in the ordering or checkout process that felt unintuitive or unnecessary?
+9. If you could change or improve one thing about the website, what would it be?
+10. Did you encounter any errors during your experience? If so, describe what happened and what you were doing when it occurred. 
 
 ## Participant Results & Observations
 <!-- one block per participant / team member -->
-### Participant A — Customer (session run by: Aishwarya)
-- Likert ratings:
-  1. The website is overall easy to use. — 5: Strongly agree
-  2. The website is visually appealing. — 3: Neutral
-  3. The website's controls behaved as I expected them to. — 5: Strongly agree
-  4. It was easy to find the items you were looking for. — 4: Agree
-  5. Adding items to my order was easy and intuitive. — 4: Agree
-  6. The available customization options were easy to find and understand. — 4: Agree
-- Notable quotes:
-  1. Unable to order multiple of one entree (ex: triple orange chicken)
-  2. Missing Super Greens (currently inactive menu item)
-  3. Previous orders still show up in cart after an order is made
-  4. Buttons on the main page overlapped and behavior was unintuitive
-  5. Bundles page shows bowl selected by default before a bundle is selected
-  6. Adding multiple identical bundles is tedious
-- Observed behavior (hesitations, errors, friction):
-  1. Website appeared unresponsive due to lag when navigating between ordering pages 
-  2. No indication of bundle selection while hovering caused confusion
-  3. Certain buttons did not work as intended
-  4. Checkout page would occasionally show "Internal Server Error: 500" when clicking "To Checkout"
-
-### Participant B — Customer (session run by: Garrett)
+### Participant A — Cashier (session run by: Aishwarya)
 - Likert ratings:
   1. The website is overall easy to use. — 3: Neutral
-  2. The website is visually appealing. — 2: Disagree
-  3. The website's controls behaved as I expected them to. — 3: Neutral
-  4. It was easy to find the items you were looking for. — 5: Strongly Agree
-  5. Adding items to my order was easy and intuitive. — 4: Agree
-  6. The available customization options were easy to find and understand. — 3: Neutral
-- Notable quotes:
-  1. Suggested adding a cart icon in the top right displaying number of items in order
-  2. Browser back button and home page navigation kept previous order items without indicating they were in cart. Did not find out until checkout
-  3. Entree selection page displayed a long list which made it tedious to locate entrees
-  4. Back arrow hard to find
-  5. Suggested keeping footer at the bottom of the page consistently
-  6. Items were added to cart even when they were not complete
-- Observed behavior (hesitations, errors, friction):
-  1. Difficulty locating back arrow
-  2. Long entree list slowed down his ordering
-  3. Navigating backwards unexpectedly preserved items in cart
-  4. Incomplete orders remained in cart which caused confusion
-  5. No technical errors were found
-
-### Participant C — Customer (session run by: Ben)
-- Likert ratings:
-  1. The website is overall easy to use. — 5: Strongly agree
   2. The website is visually appealing. — 4: Agree
-  3. The website's controls behaved as I expected them to. — 3: Neutral
-  4. It was easy to find the items you were looking for. — 5: Strongly Agree
-  5. Adding items to my order was easy and intuitive. — 2: Disagree
-  6. The available customization options were easy to find and understand. — 3: Neutral
+  3. The website's controls behaved as I expected them to. — 2: Disagree
+  4. I was able to log in or sign up for an account easily. — 1: Strongly disagree
+  5. It was easy to find the items you were looking for. — 2: Disagree
+  6. Adding items to my order was easy and intuitive. — 4: Agree
+  7. The available customization options were easy to find and understand. — 3: Neutral
 - Notable quotes:
-  1. Expected ability to choose one entree multiple times in their order
-  2. Noted that Panda Express serves Coke and Dr. Pepper, which our site does not include
-  3. Particularly appreciated that all item choices were made available in one location, not hidden in sub-menus
-  4. Wished that menu item options had images to show what they look like
-  5. Found it strange that using the browser's arrow keys didn't result in different behavior than using the website's navigation
-- Observed behavior (hesitations, errors, friction):
-  1. Participant opted to using the browser's back and forward buttons before trying the website's buttons for returning to previous pages
-  2. When attempting to use the website's buttons for going to previous pages, participant got a black screen with the text "not found"
-  3. Selecting items for the order had a delay before highlighting and communicating their selection on the participant's screen
 
-### Participant D — Customer (session run by: Rylan)
+  1. Button overlap was confusing
+  2. It was strange that there was no limit for drinks
+  3. Options would not select unless the text was clicked on
+  4. The Google account didn't seem to process
+- Observed behavior (hesitations, errors, friction):
+
+  1. A lot of buttons led to dead ends or didn't work, which confused the user.
+  2. There was some hesitation when navigating back and forth between pages.
+### Participant B — Cashier (session run by: Garrett)
 - Likert ratings:
-  1. The website is overall easy to use. — 3: Neutral
-  2. The website is visually appealing. — 3.5: Slightly Agree
-  3. The website's controls behaved as I expected them to. — 5: Strongly Agree
-  4. It was easy to find the items you were looking for. — 5: Strongly Agree
-  5. Adding items to my order was easy and intuitive. — 5: Strongly Agree
-  6. The available customization options were easy to find and understand. — 5: Strongly Agree
-- Notable quotes:
-  1. Felt the process for splitting a side was unintuitive
-  2. Noted that the website should be updated to account for its lack of animations
-  3. Suggested that all charges should be listed separately in checkout, rather than combining some of them as it does now
-- Observed behavior (hesitations, errors, friction):
-  1. The participant did not encounter any errors while using the website
-  2. Had trouble using the website's controls for splitting sides on their order
-  3. Experienced no friction in locating controls to navigate the process of making their order
+  1. The website is overall easy to use. — 4
+  2. The website is visually appealing. — 4
+  3. The website's controls behaved as I expected them to. — 5
+  4. I was able to log in or sign up for an account easily. — 3
+  5. It was easy to find the items you were looking for. — 5
+  6. Adding items to my order was easy and intuitive. — 5
+  7. The available customization options were easy to find and understand. — 5
+- Notable quotes: 
 
+  1. Mentioned being able to access all discounts on the checkout.
+  2. Confused on infinite drinks, but this is also intended behavior
+- Observed behavior (hesitations, errors, friction):
+  
+  1. The website did not give any visual feedback when logging in, which caused confusion.
+  2. Wasn't able to click directly on the menu item box, and had to click on the text in order to add an item to selection.
+  3. Confused on how long the login process was and why you could log in infinite times.
+
+### Participant C — Cashier (session run by: Ben)
+- Likert ratings:
+  1. The website is overall easy to use. — 4
+  2. The website is visually appealing. — 3
+  3. The website's controls behaved as I expected them to. — 3
+  4. I was able to log in or sign up for an account easily. — 4
+  5. It was easy to find the items you were looking for. — 4
+  6. Adding items to my order was easy and intuitive. — 5
+  7. The available customization options were easy to find and understand. — 5
+- Notable quotes:
+
+  1. Dropdown controls in cashier view were not responsive in the first minute of loading the application
+  2. Missing specific drink brands from given choices
+  3. Login was slower than expected upon selecting a Google account
+
+- Observed behavior (hesitations, errors, friction):
+
+  1. Participant relied on the browser buttons to navigate, rather than using the UI buttons
+  2. Participant was confused and slightly disoriented by the unresponsiveness of UI elements and the slow login step, as described in their notes
+
+### Participant D — Cashier (session run by: Rylan)
+
+- Likert ratings:
+  1. The website is overall easy to use. — 4
+  2. The website is visually appealing. — 2
+  3. The website's controls behaved as I expected them to. — 3
+  4. I was able to log in or sign up for an account easily. — 10
+  5. It was easy to find the items you were looking for. — 6
+  6. Adding items to my order was easy and intuitive. — 2
+  7. The available customization options were easy to find and understand. — 3
+
+- Notable quotes:
+  1. "There were quite a few issues, as you had to click the names of sides directly to order them, and some of my orders were deleted once I got to checkout."
+  2. "Most of the website being hard to navigate past the order was unexpected, as some inputs afterwards would produce an error."
+  3. "I struggled even to order."
+  4. "Ordering drinks was difficult to say the least."
+
+- Observed behavior (hesitations, errors, friction):
+  1. Some orders were deleted upon reaching checkout, preventing the participant from completing the ordering process.
+  2. Most website functionality became unusable after the ordering stage, and additional inputs produced errors.
+  3. As a customer, the participant struggled to access or order drinks.
+  4. Selecting sides required clicking directly on their names, which was unintuitive.
+  5. Buttons overlapped, making the interface difficult to interact with.
+  6. Once the website malfunctioned near the end of the ordering process, the participant could not revert or modify the order.
+
+  
 ## Proposed Design Moves
 | Priority | Proposed change | Evidence / justification | Sprint impact |
 |----------|-----------------|--------------------------|---------------|
-| 1 | Include the option to order multiple of the same entree | This is a common order for many people and is often expected to be available | We will add a user story to cover this functionality |
-| 2 | Fix button functionality to work as intended, including moving back to a previous page | This is a common point of confusion for users | We will add a user story to cover this functionality |
-| 3 | Update entree selection UI to be more condensed and to locate items with less scrolling | Users frequently cite the page as unappealing and slightly difficult to navigate | We will add a user story to update the design |
-| 4 | Previous orders will no longer show up in checkout after an order is made | This is a clear bug that confuses users | We will add a user story to fix this bug |
-| 5 | Remove the default bundle and price shown during the bundle selection page | The value does not update with user interaction, and confuses the user into thinking they’ve selected something they didn’t | We will add a user story to revise this functionality |
-| 6 | Revise system for split sides UI to be more intuitive | Users cite the functionality to be slightly confusing to use | We will add a user story to update the design |
-| 7 | Add a more detailed price breakdown for users in the checkout screen | Users describe this to be a nice Quality-of-Life improvement they’d like to see | We will add a user story to work on this addition |
-| 8 | Include images for sides, entrees, and drinks | Users describe this to be a nice Quality-of-Life improvement they’d like to see | We will add a user story to work on this addition |
+| 1 | Update the customer-view menu selection button to select when the button is clicked, not just when the text is clicked | Many users reported this to be confusing and frustrating to work with | Fixed over Thanksgiving break before starting Sprint 3, so no sprint impact |
+| 2 | Update button functionality to work as intended and not lead to dead ends | Users find it confusing when certain buttons lead to a blank page or act in ways they do not expect | Added a user story to Sprint 3 allotted 2 points |
+| 3 | Fix button overlap on the start page | Users note that this makes the UI feel messy and makes the overall experience sloppy | Added a user story to Sprint 3, allotted 1 point |
+| 4 | Update the authentication process to give more visual feedback that the interaction was successful | Users could not tell if the authentication system worked or not, so they were confused | Added a user story to Sprint 3, allotted 3 points |
