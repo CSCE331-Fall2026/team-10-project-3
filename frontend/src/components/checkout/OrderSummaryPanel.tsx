@@ -60,15 +60,6 @@ export function OrderSummaryPanel({
     order.complete &&
     !disabled;
 
-  /*
-   * The backend does not return tax and discount totals
-   * separately. The difference is still accurate, so the
-   * MVP displays it as a combined adjustment.
-   */
-  const adjustmentCents =
-    order.totalCents -
-    order.subtotalCents;
-
   return (
     <aside className="border-t border-stone-200 bg-white p-5 sm:p-8 lg:overflow-y-auto lg:border-l lg:border-t-0 lg:p-10">
       <div className="mx-auto max-w-lg">
@@ -150,12 +141,24 @@ export function OrderSummaryPanel({
 
           <div className="flex items-center justify-between gap-4 text-stone-700">
             <span>
-              Taxes &amp; discounts
+              Discounts
             </span>
 
             <span>
               {formatAdjustment(
-                adjustmentCents,
+                order.discountCents ? order.discountCents * -1 : 0,
+              )}
+            </span>
+          </div>
+
+          <div className="flex items-center justify-between gap-4 text-stone-700">
+            <span>
+              Taxes
+            </span>
+
+            <span>
+              {formatAdjustment(
+                order.taxCents ?? 0,
               )}
             </span>
           </div>

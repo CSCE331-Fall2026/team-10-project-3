@@ -22,7 +22,7 @@ import {
 
 import { getMenuItems, type MenuItem } from "../../services/requests";
 
-const API_BASE_URL = "https://team10-backend-gisp.onrender.com"
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
 
 /**
  *  Monetary Constants and Functions
@@ -146,7 +146,7 @@ function describeDiscount(dto: BackendDiscountDto): string {
 }
 
 /** Returns value being discounted from subtotal in cents */
-function discountCents(
+function discountAmountCents(
     dto: BackendDiscountDto,
     subtotalCents: number,
 ): number {
@@ -221,9 +221,11 @@ async function buildOrder(): Promise<CheckoutOrder> {
                 (dto) => dto.id == cart.discountId,
             );
 
-    const discounted = subtotalCents - (appliedDiscountDto ? discountCents(appliedDiscountDto, subtotalCents) : 0);
+    const discountCents = appliedDiscountDto ? discountAmountCents(appliedDiscountDto, subtotalCents) : 0;
+    const discounted = subtotalCents - discountCents;
 
-    const totalCents = discounted + Math.round(discounted * TAX_RATE);
+    const taxCents = Math.round(discounted * TAX_RATE);
+    const totalCents = discounted + taxCents;
 
     const discounts: SelectableDiscount[] = discountDtos.map((dto) => ({
         id: dto.id,
@@ -238,6 +240,8 @@ async function buildOrder(): Promise<CheckoutOrder> {
         bundles,
         discounts,
         subtotalCents,
+        discountCents,
+        taxCents,
         totalCents
     };
 }
