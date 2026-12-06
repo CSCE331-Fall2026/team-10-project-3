@@ -10,6 +10,8 @@ interface AuthResponse {
     name?: string;
 }
 
+const USERKEY = "user";
+
 export default function LoginButton({toLanding = false}) {
     const navigate = useNavigate();
 
@@ -57,6 +59,8 @@ export default function LoginButton({toLanding = false}) {
             if (!customerResponse.ok) {
                 throw new Error("Unable to load customer");
             }
+
+            localStorage.setItem(USERKEY, JSON.stringify(data));
 
             if (toLanding) {
                 navigate("/");
