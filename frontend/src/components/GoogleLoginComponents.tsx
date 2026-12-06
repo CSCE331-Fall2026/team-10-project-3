@@ -1,6 +1,8 @@
 import {GoogleLogin, type CredentialResponse} from "@react-oauth/google";
 import {useNavigate} from "react-router-dom";
 
+const USERKEY = "user"
+
 interface AuthResponse {
     email: string;
     name?: string;
@@ -18,7 +20,6 @@ type GoogleLoginProps = {
 export default function GoogleLoginComponents({
     toLanding = false,
 }: GoogleLoginProps) {
-    const USERKEY = "user";
     const navigate = useNavigate();
 
     /**
@@ -93,4 +94,36 @@ export default function GoogleLoginComponents({
             size="large"
         />
     );
+}
+
+/**
+ * Get name to call customer from local storage.
+ * @returns first name if includeLastName is false, full name otherwise, their trimmed email if their name is missing, or null if the user doesn't have their data in local storage
+ */
+export function getCustomerName(includeLastName: boolean): string | null {
+  const stored = localStorage.getItem(USERKEY);
+  if ( stored === null) {
+    return null;
+  }
+
+  try {
+    const user = JSON.parse(stored) as {
+      name?: string;
+      email?: string;
+    };
+
+    const name = user.name?.trim();
+
+    // returns first name + last name (if its inclusion is set true)
+    if (name) {
+      return includeLastName ? name : name.split(" ")[0];
+    }
+
+    // name is null -> refer to user by their email
+    const email = user.email?.trim();
+
+    return email ? email.split("@")[0] : null;
+  } catch {
+    return null;
+  }
 }
