@@ -24,6 +24,7 @@ public class ServerModel {
     private Discount selectedDiscount;
     private int maxIndex;
     private Customer customer;
+    private boolean redeem = false;
 
     /**
      * The only constructor method; used to set up all necessary attributes for the class to function.
@@ -460,6 +461,7 @@ public class ServerModel {
     public void deleteOrder() {
         meals.clear();
         selectedDiscount = null;
+        redeem = false;
     }
 
     /**
@@ -750,7 +752,7 @@ public class ServerModel {
             }
 
             //updates the user reward score based on their current purchase
-            updateRewardScore((int)getDiscountedSubtotal()*100);
+            updateRewardScore((int)getDiscountedSubtotal()*100 - ( (redeem) ? 2000 : 0 ));
 
             //connection.commit();
         } catch (SQLException e) {
@@ -764,6 +766,7 @@ public class ServerModel {
 
     public void setCustomerEmail(String email) throws SQLException {
         if(email != null) {
+            customer = new Customer();
             customer.setEmail(email);
             loadCustomer();
         }
@@ -796,6 +799,7 @@ public class ServerModel {
             statement.setInt(2,0);
             statement.setString(3,customer.getRole());
             statement.execute();
+            loadCustomer();
         }
     }
 
@@ -804,14 +808,14 @@ public class ServerModel {
         try (Connection connection = DatabaseConnection.getConnection();
              PreparedStatement statement = connection.prepareStatement(update)) {
             customer.setRewardScore(customer.getRewardScore() + change);
-            statement.setInt(1,customer.getRewardScore());
+            statement.setInt(1,change);
             statement.setInt(2,customer.getId());
             statement.execute();
         }
     }
 
     public void redeemReward() throws SQLException {
-        updateRewardScore(-2000);
+        redeem = true;
     }
 
     public Customer getCustomer() {
@@ -824,6 +828,7 @@ public class ServerModel {
              PreparedStatement statement = connection.prepareStatement(query)) {
             statement.setObject(1, email);
             ResultSet queryResult = statement.executeQuery();
+            queryResult.next();
 
 
             return queryResult.getInt("reward_score");
