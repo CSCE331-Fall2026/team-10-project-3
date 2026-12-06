@@ -6,6 +6,7 @@ import biggerPlate from "../assets/biggerplate.png";
 import plate from "../assets/plate.png";
 import {createBundle} from "../services/requests";
 import type {BundleType} from "../services/localCart";
+import SpinNotice from "../components/SpinNotice";
 
 /**
  * Shows the available bundles for the customer order.
@@ -23,6 +24,7 @@ export default function Order() {
     return (
         <main className="bg-orange-100 min-h-screen flex flex-col">
             <NavBar />
+            <SpinNotice />
             <h1 className="text-center text-4xl font-bold py-8">
                 Choose Your Bundle Type!
             </h1>
@@ -40,7 +42,7 @@ export default function Order() {
                     to="/order/plate"
                     title="Plate"
                     price="10.50"
-                    description="1 Base & 1 Entree"
+                    description="1 Base & 2 Entree"
                     img={plate}
                     alt="Panda Plate"
                     onSelect={() => handleButtonSelection("Plate")}
@@ -49,7 +51,7 @@ export default function Order() {
                     to="/order/bigger-plate"
                     title="Bigger Plate"
                     price="12.50"
-                    description="3 Bases & 1 Entree"
+                    description="1 Bases & 3 Entree"
                     img={biggerPlate}
                     alt="Panda Bigger Plate"
                     onSelect={() => handleButtonSelection("Bigger Plate")}

@@ -803,7 +803,7 @@ public class ServerModel {
         try (Connection connection = DatabaseConnection.getConnection();
              PreparedStatement statement = connection.prepareStatement(update)) {
             customer.setRewardScore(customer.getRewardScore() + change);
-            statement.setInt(1,customer.getRewardScore());
+            statement.setInt(1, change);
             statement.setInt(2,customer.getId());
             statement.execute(); 
         }
@@ -825,7 +825,7 @@ public class ServerModel {
             ResultSet queryResult = statement.executeQuery();
 
 
-            return queryResult.getInt("reward_score");
+            return queryResult.next() ? queryResult.getInt("reward_score") : 0;
 
         }
 

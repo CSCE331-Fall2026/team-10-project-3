@@ -2,24 +2,42 @@ import { useState } from "react";
 
 type RewardWheelProps = {
   onClose: () => void;
+  onFinish: () => void;
+  onSpinComplete: (discountId: number) => void;
 };
 
-export default function RewardsWheel({ onClose }: RewardWheelProps) {
+export default function RewardsWheel({ onClose, onFinish, onSpinComplete }: RewardWheelProps) {
   const [rotation, setRotation] = useState(0);
   const [reward, setReward] = useState("");
 
-  function getReward(){
-    const angle = (360-rotation%360)%360;
+  const [spinning, setSpinning] = useState(false);
 
+  function getReward(){
+    if(!spinning) return;
+
+    const angle = (360-rotation%360)%360;
+    let discountId: number;
     if(angle < 120){
         setReward("$2 OFF");
+        discountId = 1;
     }
     else if(angle < 240){
         setReward("5% OFF");
+        discountId = 2;
     }
     else{
         setReward("10% OFF");
+        discountId = 3;
     }
+    setSpinning(false);
+    onFinish();
+    onSpinComplete(discountId);
+  }
+
+  function spin(){
+    setSpinning(true);
+    setReward("");
+    setRotation(rotation + 1800 + Math.random()*360);
   }
 
   return (
@@ -52,14 +70,16 @@ export default function RewardsWheel({ onClose }: RewardWheelProps) {
         {reward && (<p className="text-xl font-bold mb-4">You won {reward}!</p>)}
 
         <button
-          onClick={() => setRotation(rotation + 1800 + Math.random()*360)}
-          className="bg-red-700 text-white rounded-xl px-6 py-3 font-bold mr-2"
+          onClick={spin}
+          disabled={spinning || reward !== ""}
+          className="bg-red-700 text-white rounded-xl px-6 py-3 font-bold mr-2 disabled:opacity-50"
         >
           Spin
         </button>
         <button
           onClick={onClose}
-          className="bg-black text-white rounded-xl px-6 py-3 font-bold"
+          className="bg-black text-white rounded-xl px-6 py-3 font-bold disabled:opacity-50"
+          disabled={spinning}
         >
           Close
         </button>

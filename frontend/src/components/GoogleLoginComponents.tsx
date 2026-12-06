@@ -40,8 +40,8 @@ export default function GoogleLoginComponents({
           credentials: "include",
           body: JSON.stringify({
             credential: credentialResponse.credential,
-          }),
-        },
+          })
+        }
       );
 
       const data = (await await authResponse.json()) as AuthResponse;

@@ -269,19 +269,6 @@ export default function CheckoutPage({
               pendingAction ===
               "place-order"
             }
-            onDiscountChange={(
-              discountId: number,
-              selected: boolean,
-            ) => {
-              void updateOrder(
-                `discount-${discountId}`,
-                () =>
-                  dataSource.selectDiscount(
-                    discountId,
-                    selected,
-                  ),
-              );
-            }}
             onPlaceOrder={() => {
               void handlePlaceOrder();
             }}

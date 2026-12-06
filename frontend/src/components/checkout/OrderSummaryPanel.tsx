@@ -9,11 +9,6 @@ interface OrderSummaryPanelProps {
   disabled: boolean;
   placingOrder: boolean;
 
-  onDiscountChange: (
-    discountId: number,
-    selected: boolean,
-  ) => void;
-
   onPlaceOrder: () => void;
 }
 
@@ -52,7 +47,6 @@ export function OrderSummaryPanel({
   error,
   disabled,
   placingOrder,
-  onDiscountChange,
   onPlaceOrder,
 }: OrderSummaryPanelProps) {
   const canPlaceOrder =
@@ -69,6 +63,8 @@ export function OrderSummaryPanel({
     order.totalCents -
     order.subtotalCents;
 
+  const appliedDiscount = order.discounts.find((discount) => discount.selected);
+
   return (
     <aside className="border-t border-stone-200 bg-white p-5 sm:p-8 lg:overflow-y-auto lg:border-l lg:border-t-0 lg:p-10">
       <div className="mx-auto max-w-lg">
@@ -76,62 +72,14 @@ export function OrderSummaryPanel({
           Order summary
         </h2>
 
-        {order.discounts.length > 0 && (
-          <section className="mt-8">
+        {appliedDiscount && (
+          <section className="mt-8 rounded-xl border border-red-500 bg-red-50 p-4">
             <h3 className="font-bold text-stone-950">
-              Discounts
+              Discount applied
             </h3>
-
-            <p className="mt-1 text-sm text-stone-500">
-              One discount can be applied at
-              a time.
+            <p className="mt-1 text-sm text-stone-700">
+              {appliedDiscount.description}
             </p>
-
-            <div className="mt-4 space-y-3">
-              {order.discounts.map(
-                (discount) => (
-                  <label
-                    key={discount.id}
-                    className={`flex cursor-pointer items-start gap-3 rounded-xl border p-4 transition ${
-                      discount.selected
-                        ? "border-red-500 bg-red-50"
-                        : "border-stone-200 hover:border-stone-300"
-                    } ${
-                      disabled
-                        ? "cursor-not-allowed opacity-60"
-                        : ""
-                    }`}
-                  >
-                    <input
-                      type="checkbox"
-                      checked={
-                        discount.selected
-                      }
-                      disabled={disabled}
-                      onChange={(event) => {
-                        onDiscountChange(
-                          discount.id,
-                          event.target.checked,
-                        );
-                      }}
-                      className="mt-1 h-4 w-4 accent-red-600"
-                    />
-
-                    <span className="min-w-0">
-                      <span className="block font-bold text-stone-900">
-                        {discount.name}
-                      </span>
-
-                      <span className="mt-0.5 block text-sm text-stone-600">
-                        {
-                          discount.description
-                        }
-                      </span>
-                    </span>
-                  </label>
-                ),
-              )}
-            </div>
           </section>
         )}
 

@@ -362,10 +362,10 @@ class OrderController {
 
     @PatchMapping("users/{userEmail}/rewards")
     fun redeemReward(@PathVariable("userEmail") userEmail: String, @RequestBody discount: Discount) {
+        model.setCustomerEmail(userEmail);
         if (model.customer.rewardScore >= 2000) {
-            model.setCustomerEmail(userEmail)
-            setDiscount(discount)
-            model.redeemReward()
+            setDiscount(discount);
+            model.redeemReward();
         }
     }
 
