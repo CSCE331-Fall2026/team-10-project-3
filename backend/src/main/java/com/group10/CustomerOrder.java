@@ -30,6 +30,7 @@ public class CustomerOrder {
         this.totalAmount = totalAmount;
         this.status = status;
     }
+    public CustomerOrder(){}
 
     /**
      * Getter for Id

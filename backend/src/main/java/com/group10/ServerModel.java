@@ -762,7 +762,7 @@ public class ServerModel {
     }
 
 
-    public void setCustomer(String email) throws SQLException {
+    public void setCustomerEmail(String email) throws SQLException {
         if(email != null) {
             customer.setEmail(email);
             loadCustomer();
@@ -788,11 +788,12 @@ public class ServerModel {
     }
 
     private void addCustomer() throws SQLException{
-        String insert = "INSERT INTO customer(email, reward_score) VALUES(?,?)";
+        String insert = "INSERT INTO customer(email, reward_score, role) VALUES(?,?, ?)";
         try (Connection connection = DatabaseConnection.getConnection();
              PreparedStatement statement = connection.prepareStatement(insert)) {
             statement.setString(1,customer.getEmail());
             statement.setInt(2,0);
+            statement.setString(3,customer.getRole());
             statement.execute();
         }
     }
@@ -814,6 +815,20 @@ public class ServerModel {
 
     public Customer getCustomer() {
         return customer;
+    }
+
+    public int getCustomerRewardScore(String email) throws SQLException {
+        String query = "SELECT reward_score FROM customer WHERE email = ?";
+        try (Connection connection = DatabaseConnection.getConnection();
+             PreparedStatement statement = connection.prepareStatement(query)) {
+            statement.setObject(1, email);
+            ResultSet queryResult = statement.executeQuery();
+
+
+            return queryResult.getInt("reward_score");
+
+        }
+
     }
 
 }
