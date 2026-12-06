@@ -37,9 +37,13 @@ export default function Login() {
 
                 <br />
 
-                <ButtonLink text="Go Back" to="/" className="bg-black text-white hover:bg-white hover:text-black text-4xl" />
+                <ButtonLink
+                    text="Go Back"
+                    to="/"
+                    className="bg-black text-white hover:bg-white hover:text-black text-4xl"
+                />
                 <div className="absolute bottom-4 left-4">
-                <LanguageSelector up />
+                    <LanguageSelector up />
                 </div>
             </div>
         </main>

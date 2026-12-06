@@ -5,10 +5,15 @@ import ButtonLink from "./ButtonLink";
 
 /**
  * Shows the actions for leaving the order or going to checkout.
+ *
+ * @param backTo - The route opened by the Go Back button.
  */
-export default function Footer({backTo = "/"}:{backTo?: string}) {
+export default function Footer({backTo = "/"}: {backTo?: string}) {
     const navigate = useNavigate();
 
+    /**
+     * Clears the customer’s cart and returns to the home page.
+     */
     function cancelOrder() {
         clearCart();
         navigate("/");

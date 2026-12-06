@@ -1,4 +1,5 @@
-import { Link } from "react-router-dom";
+import {Link} from "react-router-dom";
+
 import logo from "../assets/panda-express-logo.png";
 import Button from "./ButtonLink";
 import LanguageSelector from "./LanguageSelector";
@@ -55,11 +56,19 @@ export default function NavBar({
                 bundleType={bundleType}
             />
 
-      <div className="ml-auto mr-5 flex flex-row gap-2 py-2 items-center">
-        <LanguageSelector />
-        <Button text="Rewards" to="/rewards" className="bg-white text-red-700 hover:bg-gray-200"></Button>
-        <Button text="Login" to="/login" className="bg-black text-white hover:bg-gray-700"></Button>
-      </div>
-    </div>
-  );
+            <div className="ml-auto mr-5 flex flex-row gap-2 py-2 items-center">
+                <LanguageSelector />
+                <Button
+                    text="Rewards"
+                    to="/rewards"
+                    className="bg-white text-red-700 hover:bg-gray-200"
+                ></Button>
+                <Button
+                    text="Login"
+                    to="/login"
+                    className="bg-black text-white hover:bg-gray-700"
+                ></Button>
+            </div>
+        </div>
+    );
 }

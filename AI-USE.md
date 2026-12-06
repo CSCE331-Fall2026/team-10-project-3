@@ -11,6 +11,7 @@
 **Prompts:**
 - "Take my python style guide and make a corresponding one for ts/html, kotlin, and css. Make sure they outputs are in uncompiled markdown"
 - In components, pages, and services, find tsx files that do not follow the typescript style guide and reformat them. If there are functions missing comments, add the proper JSDoc comments. 
+- Go through all of the frontend typescript files and ensure they follow the typescript style guide. Do not change any of the functionality of the code or any of the contents of the code, besides comments, whitespace, and other style guide issues. The code itself should byte for byte be the same.
 ## AI Usage for Cashier View
 **Prompts:**
 - "I am working on creating a cashier view for my Panda Express POS system. My goal is to create a page that contains all ordering functionality, condensed into convenient drop-down menus, which a cashier may use to streamline the ordering process. This page should populate the drop-down menus with accurate information from our database, and send information to the check out page. The page should support multiple chosen sides, and mutiple orders of a single entree. I have attached files that explain our backend api, React-based customer view, and functions created to support major functionality. Create a basic frontend setup with core functionaity to built upon during the devlopment process."

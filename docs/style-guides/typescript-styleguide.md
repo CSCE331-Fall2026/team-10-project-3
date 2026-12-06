@@ -8,26 +8,20 @@ This guide covers naming, formatting, documentation, and readability in TypeScri
 ### Naming Conventions
 
 **Variables**
-- Use clear names that describe what the variable does
-- Use `camelCase` for all non-constant variables
-- Use `SCREAMING_SNAKE_CASE` for constant variables when appropriate
-- Length should be under 20 characters
-- Prefer `const` over `let` whenever possible
-- Use `let` only when a variable needs to be reassigned
+- Use descriptive names. Keep the words needed to make a value’s purpose clear, as in `defaultCheckoutDataSource`.
+- Use `camelCase` for ordinary variables, state, and object bindings, including most `const` declarations.
+- Use uppercase names for fixed values and configuration keys that are deliberately treated as constants, such as `MAX_ENTREES` and `API_BASE_URL`.
+- Use `const` when the binding stays the same and `let` when it is reassigned.
 
 **Functions**
-- Use clear names that describe what the function does
-- Use `camelCase` for all functions
-- Length should be under 30 characters
-- Each function should have a JSDoc comment displaying its functionality
-- Use descriptive action names (e.g., `selectSide()`, `toggleEntree()`, `selectDrink()`)
+- Use descriptive `camelCase` action names such as `loadAvailableDiscounts` and `selectSide`.
+- Use named function declarations or named `const` bindings for handlers and callbacks, following the surrounding code.
+- Each named function should have a JSDoc comment describing its purpose.
 
 **Components**
-- Use clear names that describe the purpose of the component
-- Use `PascalCase` for React component names
-- Length should be 5-20 characters whenever practical
-- Each component should have a JSDoc comment displaying its functionality
-- Component files should use the same name as their primary component (e.g., `Meal.tsx`)
+- Use descriptive `PascalCase` names for React components, such as `GoogleLoginComponents`.
+- Each component should have a JSDoc comment describing its purpose.
+- Use a filename that identifies the component or route, such as `Meal.tsx` or `Checkout.tsx` for `CheckoutPage`.
 
 **Types and Interfaces**
 - Use `PascalCase` for type aliases and interfaces
@@ -100,7 +94,7 @@ This guide covers naming, formatting, documentation, and readability in TypeScri
 - Use `TODO` comments to identify unfinished functionality
 
 **JSDoc**
-- JSDoc should be written for each component and function
+- Write JSDoc for every component and named function. Document inline callbacks when the surrounding code needs additional context.
 - JSDoc should describe the functionality of the component or function
 - Use `@param` to document parameters when necessary
 - Use `@returns` to describe returned values when appropriate
