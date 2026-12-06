@@ -752,9 +752,17 @@ public class ServerModel {
             }
 
             //updates the user reward score based on their current purchase
-            updateRewardScore((int)getDiscountedSubtotal()*100 - ( (redeem) ? 2000 : 0 ));
+            String scoreSql = "UPDATE customer set reward_score = reward_score + ? WHERE id = ?";
+            int change = (int)getDiscountedSubtotal()*100 - ( (redeem) ? 2000 : 0 );
+            try (PreparedStatement scoreStatement = connection.prepareStatement(scoreSql)) {
+                customer.setRewardScore(customer.getRewardScore() + change);
+                scoreStatement.setInt(1,change);
+                scoreStatement.setInt(2,customer.getId());
+                scoreStatement.execute();
+            }
 
-            //connection.commit();
+
+            connection.commit();
         } catch (SQLException e) {
             connection.rollback();
             throw e;
@@ -828,10 +836,7 @@ public class ServerModel {
              PreparedStatement statement = connection.prepareStatement(query)) {
             statement.setObject(1, email);
             ResultSet queryResult = statement.executeQuery();
-            queryResult.next();
-
-
-            return queryResult.getInt("reward_score");
+            return queryResult.next() ? queryResult.getInt("reward_score") : 0;
 
         }
 

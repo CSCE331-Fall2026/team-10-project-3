@@ -339,14 +339,15 @@ class OrderController {
      * Pushes the order to the database
      */
     @PostMapping("")
-    fun finalizeOrder() {
+    fun finalizeOrder(): ResponseEntity<Void> {
         try {
             model.finalizeOrder()
 
             deleteOrder()
+            return ResponseEntity.ok().build()
 
         } catch (e: SQLException) {
-            e.printStackTrace()
+            return ResponseEntity.status(500).build()
         }
     }
 
@@ -361,7 +362,6 @@ class OrderController {
 
     @PutMapping("users/{userEmail}")
     fun login(@PathVariable("userEmail") userEmail: String) {
-        model.customer
         model.setCustomerEmail(userEmail);
     }
 

@@ -207,21 +207,4 @@ class ManageController {
 
     @GetMapping("users")
     fun getCustomers(): ResponseEntity<List<Customer?>?> = ResponseEntity.ok(model.loadCustomers())
-
-
-
-
-    // DONE TODO: get mapping based on stock (low stock, pantry, freezer, fridge)
-
-    //DONE TODO: put/patch mappings based on: storage type, minimum restock, shelf life (days), current quantity
-
-    //DONE TODO: put endpoint based on item status (ie active/inactive)
-
-    // DONE TODO: put endpoint to change status of a menu item (category, price, premium upcharge)
-
-    // DONE TODO: get endpoint with order history
-
-    // CANCELLED TODO: fix generation script
-
-    // DONE TODO: add user type to schema
 }
