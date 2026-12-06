@@ -273,6 +273,53 @@ function generateDisplayNumber(): number {
 }
 
 /**
+ * Backend Order Placement Utilities
+ */
+
+function requireItem(name: string, index: Map<string, MenuItem>): MenuItem {
+    const item = index.get(name);
+
+    if (!item) {
+        throw new Error(`"${name}" is not on our menu. Please remove it and try again.`)
+    }
+
+    return item;
+}
+
+async function replayBundle(cartBundle: CartBundle, catalog: MenuCatalog): Promise<void> {
+    const serverBundleId = await createOrderBundle(cartBundle.type);
+
+    for (const name of cartBundle.entrees) {
+        await addOrderItem(
+            serverBundleId,
+            "entrees",
+            requireItem(name, catalog.entreesAndSides)
+        );
+    }
+
+    for (const name of cartBundle.sides) {
+        await addOrderItem(
+            serverBundleId,
+            "sides",
+            requireItem(name, catalog.entreesAndSides)
+        );
+    }
+
+    for (const name of cartBundle.drinks) {
+        await addOrderItem(
+            serverBundleId,
+            "drinks",
+            requireItem(name, catalog.drinks)
+        );
+    }
+
+    // mismatched sides counts and split side state triggers the toggle function for correction
+    if ((await getOrderSplitSide(serverBundleId)) !== (cartBundle.sides.length === 2)) {
+        await toggleOrderSplitSide(serverBundleId);
+    }
+}
+
+/**
  * DataSource Setup
  */
 
@@ -292,7 +339,45 @@ export const localCheckoutDataSource: CheckoutDataSource = {
     },
 
     async placeOrder(): Promise<PlacedOrder> {
-        clearCart(); // placeholder until an all-at-once post endpoint can be used
+        const cart = getCart();
+
+        if (cart.bundles.length === 0) {
+            throw new Error("Your order is empty.")
+        }
+
+        const [catalog, discountDtos] = await Promise.all([
+            loadCatalog(),
+            loadDiscounts(),
+        ]);
+
+        // clear lingering data from past order sessions
+        await deleteOrder();
+        
+        // add all bundles
+        for (const cartBundle of cart.bundles) {
+            await replayBundle(cartBundle, catalog);
+        }
+
+        // set discount if selected
+        if (cart.discountId !== null) {
+            const dto = discountDtos.find((d) => d.id === cart.discountId);
+            
+            if (dto) {
+                await setOrderDiscount(dto);
+            }
+        }
+
+        // load the summary of the current order from the backend, then use it to compare with the local cart
+        const summary = await getOrderInfo();
+
+        if (!summary.complete || summary.size !== cart.bundles.length) {
+            throw new Error("The order could not be verified before placing. Please retry.");
+        }
+
+        await finalizeOrder();
+
+        clearCart(); // clears the local cart
+
         return { displayNumber: generateDisplayNumber() };
     },
 };

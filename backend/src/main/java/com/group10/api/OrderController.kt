@@ -343,11 +343,11 @@ class OrderController {
     fun finalizeOrder() {
         try {
             model.finalizeOrder()
-
             deleteOrder()
-
+            ResponseEntity.ok("Order placed")
         } catch (e: SQLException) {
             e.printStackTrace()
+            ResponseEntity.unprocessableEntity().body(e.message ?: "Could not place the order")
         }
     }
 
