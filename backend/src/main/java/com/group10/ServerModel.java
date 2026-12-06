@@ -770,7 +770,7 @@ public class ServerModel {
     }
 
     private void loadCustomer() throws SQLException{
-        String query = "SELECT id, reward_score FROM customer WHERE email = ?";
+        String query = "SELECT id, role, reward_score FROM customer WHERE email = ?";
         try (Connection connection = DatabaseConnection.getConnection();
              PreparedStatement statement = connection.prepareStatement(query)) {
             statement.setObject(1, customer.getEmail());
@@ -778,6 +778,7 @@ public class ServerModel {
 
             if(queryResult.next()) {
                 customer.setId(queryResult.getInt("id"));
+                customer.setRole(queryResult.getString("role"));
                 customer.setRewardScore(queryResult.getInt("reward_score"));
             }
             else {

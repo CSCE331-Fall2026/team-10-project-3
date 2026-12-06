@@ -207,7 +207,7 @@ class ManageController {
 
     // DONE TODO: get endpoint with order history
 
-    //TODO: fix generation script
+    // CANCELLED TODO: fix generation script
 
-    //TODO: add user type to schema
+    // DONE TODO: add user type to schema
 }
