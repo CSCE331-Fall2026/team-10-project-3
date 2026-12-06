@@ -1,16 +1,13 @@
-import {
-    GoogleLogin,
-    type CredentialResponse,
-} from "@react-oauth/google";
-import {useNavigate} from "react-router-dom";
+import { GoogleLogin, type CredentialResponse } from "@react-oauth/google";
+import { useNavigate } from "react-router-dom";
 
 interface AuthResponse {
-    email: string;
-    name?: string;
+  email: string;
+  name?: string;
 }
 
 type GoogleLoginProps = {
-    toLanding?: boolean;
+  toLanding?: boolean;
 };
 
 /**
@@ -18,70 +15,77 @@ type GoogleLoginProps = {
  *
  * @param toLanding - Whether to go to the landing page after signing in.
  */
-export default function GoogleLoginComponents({toLanding = false}: GoogleLoginProps) {
-    const navigate = useNavigate();
+export default function GoogleLoginComponents({
+  toLanding = false,
+}: GoogleLoginProps) {
+  const USERKEY = "user";
+  const navigate = useNavigate();
 
-    const handleGoogleSuccess = async (credentialResponse: CredentialResponse) => {
-        if (!credentialResponse.credential) {
-            console.error("Google didn't provide a credential");
-            return;
-        }
+  const handleGoogleSuccess = async (
+    credentialResponse: CredentialResponse,
+  ) => {
+    if (!credentialResponse.credential) {
+      console.error("Google didn't provide a credential");
+      return;
+    }
 
-        try {
-            const authResponse = await fetch(
-                `${import.meta.env.VITE_API_BASE_URL}/auth/google`,
-                {
-                    method: "POST",
-                    headers: {
-                        "Content-Type": "application/json"
-                    },
-                    credentials: "include",
-                    body: JSON.stringify({
-                        credential: credentialResponse.credential,
-                    })
-                }
-            );
+    try {
+      const authResponse = await fetch(
+        `${import.meta.env.VITE_API_BASE_URL}/auth/google`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          credentials: "include",
+          body: JSON.stringify({
+            credential: credentialResponse.credential,
+          }),
+        },
+      );
 
-            const data = await (await authResponse.json()) as AuthResponse;
+      const data = (await await authResponse.json()) as AuthResponse;
 
-            if (!authResponse.ok) {
-                throw new Error("Application login failed");
-            }
+      if (!authResponse.ok) {
+        throw new Error("Application login failed");
+      }
 
-            if (!data.email) {
-                throw new Error("Backend did not send a valid email");
-            }
+      if (!data.email) {
+        throw new Error("Backend did not send a valid email");
+      }
 
-            const customerResponse = await fetch(
-                `${import.meta.env.VITE_API_BASE_URL}/orders/users/${encodeURIComponent(data.email)}`,
-                {
-                    method: "PUT",
-                    credentials: "include",
-                }
-            );
+      const customerResponse = await fetch(
+        `${import.meta.env.VITE_API_BASE_URL}/orders/users/${encodeURIComponent(data.email)}`,
+        {
+          method: "PUT",
+          credentials: "include",
+        },
+      );
 
-            if (!customerResponse.ok) {
-                throw new Error("Unable to load customer");
-            }
+      if (!customerResponse.ok) {
+        throw new Error("Unable to load customer");
+      }
 
-            if (toLanding) {
-                navigate("/");
-            }
-        } catch (error) {
-            console.error("Authentication error:", error);
-        }
-    };
+      localStorage.setItem(USERKEY, JSON.stringify(data));
 
-    return (
-        <GoogleLogin
-            onSuccess={handleGoogleSuccess}
-            onError={() => {
-                console.log("Google Login Failed");
-            }}
-            shape="circle"
-            text="signin_with"
-            width="200"
-            size="large"
-        />
-    );
+      if (toLanding) {
+        navigate("/");
+      }
+    } catch (error) {
+      console.error("Authentication error:", error);
+    }
+  };
+
+  return (
+    <GoogleLogin
+      onSuccess={handleGoogleSuccess}
+      onError={() => {
+        console.log("Google Login Failed");
+      }}
+      shape="circle"
+      text="signin_with"
+      width="200"
+      size="large"
+    />
+  );
 }
