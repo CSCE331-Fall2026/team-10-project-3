@@ -353,7 +353,7 @@ class OrderController {
 
     @GetMapping("users/{userEmail}")
     fun getCustomerScore(@PathVariable("userEmail") userEmail: String): ResponseEntity<Int> {
-        return ResponseEntity.ok(model.customer.rewardScore);
+        return ResponseEntity.ok(model.getCustomerRewardScore(userEmail))
     }
 
     @PutMapping("users/{userEmail}")

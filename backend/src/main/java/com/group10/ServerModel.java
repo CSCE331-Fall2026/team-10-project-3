@@ -816,4 +816,18 @@ public class ServerModel {
         return customer;
     }
 
+    public int getCustomerRewardScore(String email) throws SQLException {
+        String query = "SELECT reward_score FROM customer WHERE email = ?";
+        try (Connection connection = DatabaseConnection.getConnection();
+             PreparedStatement statement = connection.prepareStatement(query)) {
+            statement.setObject(1, email);
+            ResultSet queryResult = statement.executeQuery();
+
+
+            return queryResult.getInt("reward_score");
+
+        }
+
+    }
+
 }
