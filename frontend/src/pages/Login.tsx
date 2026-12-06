@@ -1,13 +1,14 @@
 import GoogleLoginComponents from "../components/GoogleLoginComponents";
 import ButtonLink from "../components/ButtonLink";
 import logo from "../assets/panda-express-logo.png";
+import LanguageSelector from "../components/LanguageSelector.tsx";
 
 /**
  * Shows the Google sign-in page.
  */
 export default function Login() {
     return (
-        <main className="min-h-screen bg-red-700 text-center items-center flex flex-col">
+        <main className="min-h-screen bg-red-700 text-center items-center flex flex-col relative">
             <div className="items-center flex flex-col max-w-150 w-4/5 p-5">
                 <img
                     className="w-80 mx-auto"
@@ -36,11 +37,10 @@ export default function Login() {
 
                 <br />
 
-                <ButtonLink
-                    text="Go Back"
-                    to="/"
-                    className="bg-black text-white hover:bg-white hover:text-black text-4xl"
-                />
+                <ButtonLink text="Go Back" to="/" className="bg-black text-white hover:bg-white hover:text-black text-4xl" />
+                <div className="absolute bottom-4 left-4">
+                <LanguageSelector up />
+                </div>
             </div>
         </main>
     );
