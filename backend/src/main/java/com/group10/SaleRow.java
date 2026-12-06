@@ -19,6 +19,8 @@ public class SaleRow {
         this.quantity = quanity;
     }
 
+    public SaleRow(){}
+
     /**
      * Getter for the name.
      * @return the name for the specific row.
