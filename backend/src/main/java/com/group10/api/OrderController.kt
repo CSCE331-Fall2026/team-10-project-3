@@ -1,7 +1,6 @@
 package com.group10.api
 
 
-import com.group10.Customer
 import com.group10.Discount
 import com.group10.MenuItem
 import com.group10.ServerModel
@@ -358,17 +357,16 @@ class OrderController {
 
     @PutMapping("users/{userEmail}")
     fun login(@PathVariable("userEmail") userEmail: String) {
-        model.setCustomer(userEmail);
+        model.setCustomerEmail(userEmail);
     }
 
-    @PostMapping("users/{userEmail}/rewards")
+    @PatchMapping("users/{userEmail}/rewards")
     fun redeemReward(@PathVariable("userEmail") userEmail: String, @RequestBody discount: Discount) {
         if (model.customer.rewardScore >= 2000) {
-            model.setCustomer(userEmail)
+            model.setCustomerEmail(userEmail)
             setDiscount(discount)
             model.redeemReward()
         }
-
     }
 
 }

@@ -1,16 +1,15 @@
 package com.group10.api
 
+import com.group10.Customer
 import com.group10.CustomerOrder
 import com.group10.InventoryItem
 import com.group10.ManagerModel
 import com.group10.SaleRow
 import com.group10.query.InventoryQuery
-import org.apache.coyote.Response
 import org.springframework.http.ResponseEntity
 import org.springframework.web.bind.annotation.*
 import java.time.LocalDateTime
 import java.util.ArrayList
-import java.util.Locale.getDefault
 
 //add minute selecting if requested
 data class SalesReportDTO(
@@ -31,6 +30,19 @@ data class InventoryItemDTO(
     val minimumRestock: Double? = null,
     val storageType: String? = null,
     val shelfLifetime: Int? = null
+)
+
+data class CustomerInputDTO(
+    val email: String? = null,
+    val role: String? = null,
+    val rewardScore: Int? = null
+)
+
+data class CustomerOutputDTO(
+    val id: Int,
+    val email: String,
+    val role: String,
+    val rewardScore: Int,
 )
 
 val model: ManagerModel = ManagerModel()
@@ -165,6 +177,23 @@ class ManageController {
         }
 
     }
+
+    @PatchMapping("users/{userEmail}")
+    fun updateCustomerInformation(@PathVariable("userEmail") userEmail: String, @RequestBody customer: CustomerInputDTO) {
+        customer.email?.let {
+            model.updateCustomer(userEmail, "email",customer.email)
+        }
+        customer.role?.let {
+            model.updateCustomer(userEmail, "role",customer.role)
+        }
+        customer.rewardScore?.let {
+            model.updateCustomer(userEmail, "reward_score", customer.rewardScore.toString())
+        }
+    }
+
+    @GetMapping("users")
+    fun getCustomers(): ResponseEntity<List<Customer?>?> = ResponseEntity.ok(model.loadCustomers())
+
 
 
 
