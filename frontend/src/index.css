@@ -1,1 +1,10 @@
-@import "tailwindcss"
+@import "tailwindcss";
+
+
+body > .skiptranslate> iframe{
+    display: none !important;
+}
+
+body{
+    top: 0 !important;
+}

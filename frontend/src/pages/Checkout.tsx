@@ -1,35 +1,23 @@
-import {
-  useCallback,
-  useEffect,
-  useState,
-} from "react";
+import { useCallback, useEffect, useState } from "react";
 
 import logo from "../assets/panda-express-logo.png";
 
-import type {
-  CheckoutDataSource,
-} from "../components/checkout/checkoutDataSource";
+import LanguageSelector from "../components/LanguageSelector";
 
-import {
-  kotlinCheckoutDataSource,
-} from "../components/checkout/checkoutDataSource";
+import type { CheckoutDataSource } from "../components/checkout/checkoutDataSource";
+
+import { kotlinCheckoutDataSource } from "../components/checkout/checkoutDataSource";
 
 import type {
   CheckoutOrder,
   PlacedOrder,
 } from "../components/checkout/checkoutTypes";
 
-import {
-  OrderItemsPanel,
-} from "../components/checkout/OrderItemsPanel";
+import { OrderItemsPanel } from "../components/checkout/OrderItemsPanel";
 
-import {
-  OrderSummaryPanel,
-} from "../components/checkout/OrderSummaryPanel";
+import { OrderSummaryPanel } from "../components/checkout/OrderSummaryPanel";
 
-import {
-  OrderConfirmation,
-} from "../components/checkout/OrderConfirmation";
+import { OrderConfirmation } from "../components/checkout/OrderConfirmation";
 
 interface CheckoutPageProps {
   dataSource?: CheckoutDataSource;
@@ -39,18 +27,13 @@ interface CheckoutPageProps {
 }
 
 const defaultCheckoutDataSource = kotlinCheckoutDataSource;
-  // import.meta.env.VITE_USE_REAL_CHECKOUT ===
-  // "true"
-  //   ? kotlinCheckoutDataSource
-  //   : mockCheckoutDataSource;
+// import.meta.env.VITE_USE_REAL_CHECKOUT ===
+// "true"
+//   ? kotlinCheckoutDataSource
+//   : mockCheckoutDataSource;
 
-function getErrorMessage(
-  error: unknown,
-  fallback: string,
-): string {
-  return error instanceof Error
-    ? error.message
-    : fallback;
+function getErrorMessage(error: unknown, fallback: string): string {
+  return error instanceof Error ? error.message : fallback;
 }
 
 export default function CheckoutPage({
@@ -71,44 +54,32 @@ export default function CheckoutPage({
     window.location.assign("/order");
   },
 }: CheckoutPageProps) {
-  const [order, setOrder] =
-    useState<CheckoutOrder | null>(null);
+  const [order, setOrder] = useState<CheckoutOrder | null>(null);
 
-  const [placedOrder, setPlacedOrder] =
-    useState<PlacedOrder | null>(null);
+  const [placedOrder, setPlacedOrder] = useState<PlacedOrder | null>(null);
 
-  const [loading, setLoading] =
-    useState<boolean>(true);
+  const [loading, setLoading] = useState<boolean>(true);
 
-  const [pendingAction, setPendingAction] =
-    useState<string | null>(null);
+  const [pendingAction, setPendingAction] = useState<string | null>(null);
 
-  const [error, setError] =
-    useState<string | null>(null);
+  const [error, setError] = useState<string | null>(null);
 
-  const loadOrder =
-    useCallback(async (): Promise<void> => {
-      setLoading(true);
-      setError(null);
+  const loadOrder = useCallback(async (): Promise<void> => {
+    setLoading(true);
+    setError(null);
 
-      try {
-        const currentOrder =
-          await dataSource.getOrder();
+    try {
+      const currentOrder = await dataSource.getOrder();
 
-        setOrder(currentOrder);
-      } catch (requestError: unknown) {
-        setOrder(null);
+      setOrder(currentOrder);
+    } catch (requestError: unknown) {
+      setOrder(null);
 
-        setError(
-          getErrorMessage(
-            requestError,
-            "Unable to load the order.",
-          ),
-        );
-      } finally {
-        setLoading(false);
-      }
-    }, [dataSource]);
+      setError(getErrorMessage(requestError, "Unable to load the order."));
+    } finally {
+      setLoading(false);
+    }
+  }, [dataSource]);
 
   useEffect(() => {
     void loadOrder();
@@ -126,24 +97,17 @@ export default function CheckoutPage({
     setError(null);
 
     try {
-      const updatedOrder =
-        await action();
+      const updatedOrder = await action();
 
       setOrder(updatedOrder);
     } catch (requestError: unknown) {
-      setError(
-        getErrorMessage(
-          requestError,
-          "Unable to update the order.",
-        ),
-      );
+      setError(getErrorMessage(requestError, "Unable to update the order."));
     } finally {
       setPendingAction(null);
     }
   }
 
-  async function handlePlaceOrder():
-  Promise<void> {
+  async function handlePlaceOrder(): Promise<void> {
     if (
       !order ||
       order.bundles.length === 0 ||
@@ -157,17 +121,11 @@ export default function CheckoutPage({
     setError(null);
 
     try {
-      const result =
-        await dataSource.placeOrder();
+      const result = await dataSource.placeOrder();
 
       setPlacedOrder(result);
     } catch (requestError: unknown) {
-      setError(
-        getErrorMessage(
-          requestError,
-          "Unable to place the order.",
-        ),
-      );
+      setError(getErrorMessage(requestError, "Unable to place the order."));
     } finally {
       setPendingAction(null);
     }
@@ -199,10 +157,8 @@ export default function CheckoutPage({
         </button>
 
         <nav className="flex items-center gap-6">
-          <button
-            type="button"
-            className="font-semibold hover:text-red-400"
-          >
+          <LanguageSelector isCheckout />
+          <button type="button" className="font-semibold hover:text-red-400">
             Account
           </button>
         </nav>
@@ -210,19 +166,13 @@ export default function CheckoutPage({
 
       {loading ? (
         <div className="grid min-h-0 flex-1 place-items-center">
-          <p className="text-stone-600">
-            Loading order…
-          </p>
+          <p className="text-stone-600">Loading order…</p>
         </div>
       ) : !order ? (
         <div className="grid min-h-0 flex-1 place-items-center overflow-y-auto p-6 text-center">
           <div>
-            <p
-              role="alert"
-              className="text-red-700"
-            >
-              {error ??
-                "Unable to load the order."}
+            <p role="alert" className="text-red-700">
+              {error ?? "Unable to load the order."}
             </p>
 
             <button
@@ -240,21 +190,11 @@ export default function CheckoutPage({
         <div className="min-h-0 flex-1 overflow-y-auto lg:grid lg:grid-cols-[minmax(0,1.2fr)_minmax(360px,0.8fr)] lg:overflow-hidden">
           <OrderItemsPanel
             order={order}
-            disabled={
-              pendingAction !== null
-            }
-            onAddMoreItems={
-              onAddMoreItems
-            }
-            onRemoveBundle={(
-              bundleId: number,
-            ) => {
-              void updateOrder(
-                `remove-bundle-${bundleId}`,
-                () =>
-                  dataSource.removeBundle(
-                    bundleId,
-                  ),
+            disabled={pendingAction !== null}
+            onAddMoreItems={onAddMoreItems}
+            onRemoveBundle={(bundleId: number) => {
+              void updateOrder(`remove-bundle-${bundleId}`, () =>
+                dataSource.removeBundle(bundleId),
               );
             }}
           />
@@ -262,24 +202,11 @@ export default function CheckoutPage({
           <OrderSummaryPanel
             order={order}
             error={error}
-            disabled={
-              pendingAction !== null
-            }
-            placingOrder={
-              pendingAction ===
-              "place-order"
-            }
-            onDiscountChange={(
-              discountId: number,
-              selected: boolean,
-            ) => {
-              void updateOrder(
-                `discount-${discountId}`,
-                () =>
-                  dataSource.selectDiscount(
-                    discountId,
-                    selected,
-                  ),
+            disabled={pendingAction !== null}
+            placingOrder={pendingAction === "place-order"}
+            onDiscountChange={(discountId: number, selected: boolean) => {
+              void updateOrder(`discount-${discountId}`, () =>
+                dataSource.selectDiscount(discountId, selected),
               );
             }}
             onPlaceOrder={() => {
