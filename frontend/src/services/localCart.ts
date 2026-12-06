@@ -94,7 +94,7 @@ export function clearCart(){
 
 
 // how many entrees can a person select?
-export const NUMBER_ENTREES: Record<BundleType, number> = {
+const NUMBER_ENTREES: Record<BundleType, number> = {
     Bowl: 1,
     Plate: 2,
     "Bigger Plate": 3,

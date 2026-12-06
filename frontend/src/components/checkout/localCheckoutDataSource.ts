@@ -1,0 +1,283 @@
+import type { CheckoutDataSource } from "./checkoutDataSource";
+
+import type {
+    CheckoutOrder,
+    OrderBundle,
+    PlacedOrder,
+    SelectableDiscount,
+} from "./checkoutTypes";
+
+import type { BackendDiscountDto } from "./checkoutDtos";
+
+import type { BundleType, CartBundle } from "../../services/localCart";
+
+import {
+    clearCart,
+    getCart,
+    removeBundle as removeLocalBundle,
+    setDiscount,
+    isBundleComplete,
+    createBundle,
+} from "../../services/localCart";
+
+import { getMenuItems, type MenuItem } from "../../services/requests";
+
+const API_BASE_URL = "https://team10-backend-gisp.onrender.com"
+
+/**
+ *  Monetary Constants and Functions
+ */
+
+/** Base price of bundle variants in dollars */
+const BASE_DOLLARS: Record<BundleType, number> = {
+    Bowl: 8.5,
+    Plate: 10.5,
+    "Bigger Plate": 12.5,
+};
+
+/** Constant value for sales tax, reflects server-side hardcoded handling of tax */
+const TAX_RATE = 0.0825;
+
+/** Safely converts finite dollar numbers to cents */
+function toCents(dollars: number): number {
+    return Number.isFinite(dollars) ? Math.round(dollars * 100) : 0;
+}
+
+/**
+ * Menu Catalog
+ */
+
+interface MenuCatalog {
+    entreesAndSides: Map<string, MenuItem>;
+    drinks: Map<string, MenuItem>;
+}
+
+function indexByName(items: MenuItem[]): Map<string, MenuItem> {
+    return new Map(items.map((item) => [item.name, item]));
+}
+
+let catalogPromise: Promise<MenuCatalog> | null = null;
+
+function loadCatalog(): Promise<MenuCatalog> {
+    if (!catalogPromise) {
+        catalogPromise = Promise.all([
+            getMenuItems("ENTREE"),
+            getMenuItems("SIDE"),
+            getMenuItems("DRINK"),
+        ])
+        .then(([entrees, sides, drinks]) => ({
+            entreesAndSides: indexByName([...entrees, ...sides]),
+            drinks: indexByName(drinks),
+        }))
+        .catch((error: unknown) => {
+            catalogPromise = null;
+            throw error;
+        });
+    }
+
+    return catalogPromise;
+}
+
+/**
+ * Bundle Pricing
+ */
+
+function priceBundle(
+    cartBundle: CartBundle,
+    catalog: MenuCatalog,
+): OrderBundle {
+    let priceCents = toCents(BASE_DOLLARS[cartBundle.type] ?? 0);
+    let allResolved = BASE_DOLLARS[cartBundle.type] !== undefined;
+
+    // add upcharges of entrees and sides
+    for (const name of [...cartBundle.entrees, ...cartBundle.sides]) {
+        const item = catalog.entreesAndSides.get(name);
+
+        if (!item) {
+            allResolved = false;
+            continue;
+        }
+
+        // entrees and sides only contribute to price through upcharges
+        priceCents += toCents(item.upcharge);
+    }
+
+    // add costs of drinks
+    for (const name of cartBundle.drinks) {
+        const item = catalog.drinks.get(name);
+
+        if (!item) {
+            allResolved = false;
+            continue;
+        }
+
+        // drinks contribute to price through upcharge and pice (which may be null)
+        priceCents += toCents(item.upcharge) + toCents(item.price ?? 0);
+    }
+
+    return {
+        id: cartBundle.id,
+        bundleType: cartBundle.type,
+        priceCents: Math.max(0, priceCents),
+        complete: allResolved && isBundleComplete(cartBundle),
+
+        entrees: [...cartBundle.entrees],
+        sides: [...cartBundle.sides],
+        drinks: [...cartBundle.drinks]
+    };
+}
+
+/**
+ * Discounts
+ */
+
+
+/** Generates a simple description for discounts based on their value and type */
+function describeDiscount(dto: BackendDiscountDto): string {
+    const value = Number(dto.value);
+
+    if (!Number.isFinite(value)) {
+        return "Discount";
+    }
+
+    return dto.type === "PERCENT"
+    ? `${value}% off your order`
+    : `$${value.toFixed(2)} off your order`;
+}
+
+/** Returns value being discounted from subtotal in cents */
+function discountCents(
+    dto: BackendDiscountDto,
+    subtotalCents: number,
+): number {
+    const value = Number(dto.value);
+
+    if (!Number.isFinite(value) || value <= 0) {
+        return 0;
+    }
+
+    // For both types, the amount being discounted will never exceed the value of the subtotal
+
+    if (dto.type === "PERCENT") {
+        return Math.min(
+            subtotalCents,
+            Math.round(subtotalCents * (value / 100)),
+        );
+    }
+
+    if (dto.type === "FIXED") {
+        return Math.min(subtotalCents, toCents(value))
+    }
+
+    return 0;
+}
+
+async function loadDiscounts(): Promise<BackendDiscountDto[]> {
+    try {
+        const response = await fetch(
+            `${API_BASE_URL}/orders/discounts/load`,
+            { headers: { Accepts: "applications/json" } },
+        );
+
+        if (!response.ok) {
+            return [];
+        }
+
+        const parsed: unknown = await response.json();
+
+        return Array.isArray(parsed)
+        ? (parsed as BackendDiscountDto[])
+        : [];
+    } catch {
+        return [];
+    }
+}
+
+/**
+ * Order Assembly
+ */
+
+/** Build the entire checkout order from loading data, totaling prices, and returning a new CheckoutOrder */
+async function buildOrder(): Promise<CheckoutOrder> {
+    const cart = getCart();
+
+    const [catalog, discountDtos] = await Promise.all([
+        loadCatalog(),
+        loadDiscounts(),
+    ])
+
+    const bundles = cart.bundles.map((cartBundle) =>
+        priceBundle(cartBundle, catalog),
+    );
+
+    const subtotalCents = bundles.reduce(
+        (sum, bundle) => sum + bundle.priceCents, 0,
+    );
+
+    const appliedDiscountDto =
+        cart.discountId === null
+            ? undefined
+            : discountDtos.find(
+                (dto) => dto.id == cart.discountId,
+            );
+
+    const discounted = subtotalCents - (appliedDiscountDto ? discountCents(appliedDiscountDto, subtotalCents) : 0);
+
+    const totalCents = discounted + Math.round(discounted * TAX_RATE);
+
+    const discounts: SelectableDiscount[] = discountDtos.map((dto) => ({
+        id: dto.id,
+        name: dto.name,
+        description: describeDiscount(dto),
+        selected: dto.id === cart.discountId,
+    }));
+
+    return {
+        complete: bundles.length > 0 && bundles.every((bundle) => bundle.complete),
+        size: bundles.length,
+        bundles,
+        discounts,
+        subtotalCents,
+        totalCents
+    };
+}
+
+/** Generate a display number to be shown on the order confirmation page */
+function generateDisplayNumber(): number {
+    if (
+        typeof crypto !== "undefined" &&
+        typeof crypto.getRandomValues === "function"
+    ) {
+        const values = new Uint32Array(1);
+        crypto.getRandomValues(values);
+
+        return values[0] % 1000;
+    }
+
+    return Date.now() % 1000;
+}
+
+/**
+ * DataSource Setup
+ */
+
+export const localCheckoutDataSource: CheckoutDataSource = {
+    getOrder(): Promise<CheckoutOrder> {
+        return buildOrder();
+    },
+
+    async removeBundle(bundleId: number): Promise<CheckoutOrder> {
+        removeLocalBundle(bundleId);
+        return buildOrder();
+    },
+
+    async selectDiscount(discountId: number, selected: boolean,): Promise<CheckoutOrder> {
+        setDiscount(selected ? discountId : null);
+        return buildOrder();
+    },
+
+    async placeOrder(): Promise<PlacedOrder> {
+        clearCart(); // placeholder until an all-at-once post endpoint can be used
+        return { displayNumber: generateDisplayNumber() };
+    },
+};
