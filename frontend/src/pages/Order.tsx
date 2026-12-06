@@ -2,61 +2,60 @@ import LargeCard from "../components/LargeCard";
 import bowl from "../assets/bowl.png";
 import NavBar from "../components/NavBar";
 import Footer from "../components/Footer";
-import biggerplate from "../assets/biggerplate.png";
+import biggerPlate from "../assets/biggerplate.png";
 import plate from "../assets/plate.png";
-import { createBundle } from "../services/requests";
-import type { BundleType } from "../services/localCart";
+import {createBundle} from "../services/requests";
+import type {BundleType} from "../services/localCart";
 
-
-
+/**
+ * Shows the available bundles for the customer order.
+ */
 export default function Order() {
-  /**
-   * handles selection of a bundle
-   * @param type string describing the bundle type to create
-   */
-  async function handleButtonSelection(type: BundleType): Promise<number>{
-    return await createBundle(type);
-  }
+    /**
+     * handles selection of a bundle
+     *
+     * @param type - String describing the bundle type to create.
+     */
+    async function handleButtonSelection(type: BundleType): Promise<number> {
+        return await createBundle(type);
+    }
 
-
-
-  return (
-    <main className="bg-orange-100 min-h-screen flex flex-col">
-      <NavBar></NavBar>
-      <h1 className="text-center text-4xl font-bold py-8">
-        Choose Your Bundle Type!
-      </h1>
-      <div className="grid grid-cols-3 gap-4 ml-auto mr-auto">
-        {/**Need to go back and pass data to route*/}
-        <LargeCard
-          to="/order/bowl"
-          title="Bowl"
-          price="8.50"
-          description="1 Base & 1 Entree"
-          img={bowl}
-          alt="Panda Bowl"
-          onSelect ={() => handleButtonSelection("Bowl")}
-        ></LargeCard>
-        <LargeCard
-          to="/order/plate"
-          title="Plate"
-          price="10.50"
-          description="1 Base & 1 Entree"
-          img={plate}
-          alt="Panda Plate"
-          onSelect ={() => handleButtonSelection("Plate")}
-        ></LargeCard>
-        <LargeCard
-            to="/order/bigger-plate"
-            title="Bigger Plate"
-            price="12.50"
-            description="3 Bases & 1 Entree"
-            img={biggerplate}
-            alt="Panda Bigger Plate"
-            onSelect ={() => handleButtonSelection("Bigger Plate")}
-          ></LargeCard>
-      </div>
-      <Footer></Footer>
-    </main>
-  );
+    return (
+        <main className="bg-orange-100 min-h-screen flex flex-col">
+            <NavBar />
+            <h1 className="text-center text-4xl font-bold py-8">
+                Choose Your Bundle Type!
+            </h1>
+            <div className="grid grid-cols-3 gap-4 ml-auto mr-auto">
+                <LargeCard
+                    to="/order/bowl"
+                    title="Bowl"
+                    price="8.50"
+                    description="1 Base & 1 Entree"
+                    img={bowl}
+                    alt="Panda Bowl"
+                    onSelect={() => handleButtonSelection("Bowl")}
+                />
+                <LargeCard
+                    to="/order/plate"
+                    title="Plate"
+                    price="10.50"
+                    description="1 Base & 1 Entree"
+                    img={plate}
+                    alt="Panda Plate"
+                    onSelect={() => handleButtonSelection("Plate")}
+                />
+                <LargeCard
+                    to="/order/bigger-plate"
+                    title="Bigger Plate"
+                    price="12.50"
+                    description="3 Bases & 1 Entree"
+                    img={biggerPlate}
+                    alt="Panda Bigger Plate"
+                    onSelect={() => handleButtonSelection("Bigger Plate")}
+                />
+            </div>
+            <Footer />
+        </main>
+    );
 }

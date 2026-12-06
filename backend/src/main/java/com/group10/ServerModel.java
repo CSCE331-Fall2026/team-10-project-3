@@ -804,7 +804,7 @@ public class ServerModel {
             customer.setRewardScore(customer.getRewardScore() + change);
             statement.setInt(1,customer.getRewardScore());
             statement.setInt(2,customer.getId());
-            statement.execute();
+            statement.execute(); 
         }
     }
 

@@ -1,31 +1,33 @@
-//import React from 'react'
-//import ReactDOM from 'react-dom/client'
-import {BrowserRouter, Routes, Route} from 'react-router-dom';
-//import {BrowserRouter, Routes, Route, Link, Outlet} from 'react-router-dom';
-import Landing from './pages/Landing';
-import Order from './pages/Order';
-import Cashier from './pages/Cashier';
-import Meal from './pages/Meal';
-import Checkout from './pages/Checkout';
-import Login from './pages/Login';
-import './App.css'
+import { BrowserRouter, Routes, Route } from "react-router-dom";
 
+import Landing from "./pages/Landing";
+import Order from "./pages/Order";
+import Cashier from "./pages/Cashier";
+import Meal from "./pages/Meal";
+import Checkout from "./pages/Checkout";
+import Login from "./pages/Login";
+import Rewards from "./pages/Rewards";
+import "./App.css";
 
+/**
+ * Defines the routes for the ordering app.
+ */
 function App() {
   return (
     <BrowserRouter>
       <Routes>
-        <Route path="/" element={<Landing/>}/>
-        <Route path="/login" element={<Login/>}/>
-        <Route path="/order" element={<Order/>}/>
-        <Route path="/cashier" element={<Cashier/>}/>
-        <Route path="/Checkout" element={<Checkout/>}/>
-        <Route path="/order/bowl"         element={<Meal maxEntrees={1} />} />
-        <Route path="/order/plate"        element={<Meal maxEntrees={2} />} />
+        <Route path="/" element={<Landing />} />
+        <Route path="/login" element={<Login />} />
+        <Route path="/order" element={<Order />} />
+        <Route path="/cashier" element={<Cashier />} />
+        <Route path="/Checkout" element={<Checkout />} />
+        <Route path="/order/bowl" element={<Meal maxEntrees={1} />} />
+        <Route path="/order/plate" element={<Meal maxEntrees={2} />} />
         <Route path="/order/bigger-plate" element={<Meal maxEntrees={3} />} />
+        <Route path="/rewards" element={<Rewards />} />
       </Routes>
     </BrowserRouter>
-  )
+  );
 }
 
-export default App
+export default App;
