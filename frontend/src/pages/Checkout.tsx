@@ -11,8 +11,8 @@ import type {
 } from "../components/checkout/checkoutDataSource";
 
 import {
-  kotlinCheckoutDataSource,
-} from "../components/checkout/checkoutDataSource";
+  localCheckoutDataSource,
+} from "../components/checkout/localCheckoutDataSource";
 
 import type {
   CheckoutOrder,
@@ -38,11 +38,7 @@ interface CheckoutPageProps {
   onAddMoreItems?: () => void;
 }
 
-const defaultCheckoutDataSource = kotlinCheckoutDataSource;
-  // import.meta.env.VITE_USE_REAL_CHECKOUT ===
-  // "true"
-  //   ? kotlinCheckoutDataSource
-  //   : mockCheckoutDataSource;
+const defaultCheckoutDataSource = localCheckoutDataSource;
 
 function getErrorMessage(
   error: unknown,
