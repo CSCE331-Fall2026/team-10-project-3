@@ -1,22 +1,9 @@
-/**
- * Essentially, localCart.ts is for handling bundles
- * and order selections. Local only though.
- */
-
-/**
- * -----------------------------------------------------
- * MANAGING CART
- */
-
-//bundle types
 export type BundleType = "Bowl" | "Plate" | "Bigger Plate";
-
-
 
 /**
  * Represents one bundle in the customer's cart
  */
-export interface CartBundle{
+export interface CartBundle {
     id: number;
     type: BundleType;
     sides: string[];
@@ -25,12 +12,11 @@ export interface CartBundle{
     splitSides: boolean;
 }
 
-
 /**
  * Represents the entire person's order
  */
 
-export interface LocalCart{
+export interface LocalCart {
     nextBundleId: number;
     bundles: CartBundle[];
 
@@ -38,62 +24,53 @@ export interface LocalCart{
     discountId: number | null;
 }
 
-//key for local storage
 const KEY = "cart";
 
-
-
 /**
- * Vs an empty cart
- * @returns empty cart
+ * Creates an empty cart.
+ *
+ * @returns Empty cart.
  */
-function createNewCart(): LocalCart{
-    return{
+function createNewCart(): LocalCart {
+    return {
         nextBundleId: 1,
         bundles: [],
         discountId: null,
     };
 }
 
+
 /**
- * Gets the cart from local storage, or returns empty one if it has not been created yet
- * @returns current cart for customer
+ * Gets the cart from local storage, or returns empty one if it has not been created yet.
+ *
+ * @returns Current cart for customer.
  */
-export function getCart(): LocalCart{
+export function getCart(): LocalCart {
     const cart = localStorage.getItem(KEY);
-    //If the cart exists already in local storage, parse it to be LocalCart
-    if(cart){
+    if (cart) {
         return JSON.parse(cart) as LocalCart;
     }
-    //Otherwise, create a new, empty cart and return it
     return createNewCart();
 }
 
+
 /**
- * Saves cart to local storage
- * @param cart cart to save
+ * Saves cart to local storage.
+ *
+ * @param cart - Cart to save.
  */
-function saveCart(cart: LocalCart){
+function saveCart(cart: LocalCart) {
     localStorage.setItem(KEY, JSON.stringify(cart));
 }
 
 
 /**
- * Clears the cart fully
+ * Clears the cart fully.
  */
-export function clearCart(){
+export function clearCart() {
     localStorage.removeItem(KEY);
 }
 
-
-/**
- *
- * -------------------------------------------------------------------------
- * MANAGING BUNDLES IN CART
- */
-
-
-// how many entrees can a person select?
 const NUMBER_ENTREES: Record<BundleType, number> = {
     Bowl: 1,
     Plate: 2,
@@ -101,10 +78,12 @@ const NUMBER_ENTREES: Record<BundleType, number> = {
 };
 
 /**
- * Creates a new bundle and adds it to cart
- * @returns the id for the bundle
+ * Creates a new bundle and adds it to cart.
+ *
+ * @param type - The type of bundle to create.
+ * @returns The id for the bundle.
  */
-export function createBundle(type: BundleType){
+export function createBundle(type: BundleType) {
     const cart = getCart();
 
     const id = cart.nextBundleId;
@@ -123,31 +102,33 @@ export function createBundle(type: BundleType){
     return id;
 }
 
+
 /**
- * @returns most recently created bundle
+ * Gets the most recently created bundle ID.
+ *
+ * @returns The bundle ID if one exists.
  */
-export function getRecentBundleId(): number | undefined{
+export function getRecentBundleId(): number | undefined {
     return getCart().bundles.at(-1)?.id;
 }
 
 
 /**
- * Adds one entree to provided bundle
- * @param id represents current bundle id
- * @param entree name of the entree to add to bundle
+ * Adds one entree to provided bundle.
+ *
+ * @param id - Represents current bundle id.
+ * @param entree - Name of the entree to add to bundle.
  */
-export function addEntree(id: number, entree: string){
+export function addEntree(id: number, entree: string) {
     const cart = getCart();
 
     const bundle = cart.bundles.find(b => b.id === id);
 
-    //if there is no bundle, cannot update entree
-    if(!bundle){
+    if (!bundle) {
         return;
     }
 
-    //if you can still add
-    if(bundle.entrees.length < NUMBER_ENTREES[bundle.type]){
+    if (bundle.entrees.length < NUMBER_ENTREES[bundle.type]) {
         bundle.entrees.push(entree);
     }
 
@@ -156,20 +137,23 @@ export function addEntree(id: number, entree: string){
 
 
 /**
- * Removes one entree from provided bundle
+ * Removes one entree from provided bundle.
+ *
+ * @param id - The ID of the bundle.
+ * @param entree - The name of the entree to remove.
  */
-export function removeEntree(id: number, entree: string){
+export function removeEntree(id: number, entree: string) {
     const cart = getCart();
 
     const bundle = cart.bundles.find(b => b.id === id);
 
-    if(!bundle) {
+    if (!bundle) {
         return;
     }
 
     const idx = bundle.entrees.indexOf(entree);
 
-    if(idx !== -1){
+    if (idx !== -1) {
         bundle.entrees.splice(idx, 1);
     }
     saveCart(cart);
@@ -177,20 +161,21 @@ export function removeEntree(id: number, entree: string){
 
 
 /**
- * Adds a side to the bundle
- * @param id id of the bundle to add to
- * @param side string of side to add
+ * Adds a side to the bundle.
+ *
+ * @param id - Id of the bundle to add to.
+ * @param side - String of side to add.
  */
-export function addSide(id: number, side: string){
+export function addSide(id: number, side: string) {
     const cart = getCart();
 
     const bundle = cart.bundles.find(b => b.id === id);
-    
-    if(!bundle){
+
+    if (!bundle) {
         return;
     }
 
-    if(bundle.sides.length < 2 && !bundle.sides.includes(side)){
+    if (bundle.sides.length < 2 && !bundle.sides.includes(side)) {
         bundle.sides.push(side);
     }
 
@@ -199,16 +184,18 @@ export function addSide(id: number, side: string){
     saveCart(cart);
 }
 
+
 /**
- * Removes a side from the bundle
- * @param id id of the bundle to add to
- * @param side string of side to remove
+ * Removes a side from the bundle.
+ *
+ * @param id - The ID of the bundle to remove the side from.
+ * @param side - String of side to remove.
  */
-export function removeSide(id: number, side: string){
+export function removeSide(id: number, side: string) {
     const cart = getCart();
 
     const bundle = cart.bundles.find(b => b.id === id);
-    if(!bundle){
+    if (!bundle) {
         return;
     }
 
@@ -222,16 +209,17 @@ export function removeSide(id: number, side: string){
 
 
 /**
- * Adds a drink to the provided bundle
- * @param id id referring to the bundle
- * @param drink string of the name of the drink to add
+ * Adds a drink to the provided bundle.
+ *
+ * @param id - Id referring to the bundle.
+ * @param drink - String of the name of the drink to add.
  */
-export function addDrink(id: number, drink: string){
+export function addDrink(id: number, drink: string) {
     const cart = getCart();
 
     const bundle = cart.bundles.find(b => b.id === id);
 
-    if(!bundle){
+    if (!bundle) {
         return;
     }
 
@@ -240,48 +228,53 @@ export function addDrink(id: number, drink: string){
     saveCart(cart);
 }
 
+
 /**
- * Removes a drink from the provided bundle
- * @param id id referring to the bundle
- * @param drink string of the name of the drink to remove
+ * Removes a drink from the provided bundle.
+ *
+ * @param id - Id referring to the bundle.
+ * @param drink - String of the name of the drink to remove.
  */
-export function removeDrink(id: number, drink: string){
+export function removeDrink(id: number, drink: string) {
     const cart = getCart();
 
     const bundle = cart.bundles.find(b => b.id === id);
 
-    if(!bundle){
+    if (!bundle) {
         return;
     }
 
     const idx = bundle.drinks.indexOf(drink);
-    if(idx !== -1){
+    if (idx !== -1) {
         bundle.drinks.splice(idx, 1);
     }
 
     saveCart(cart);
 }
 
+
 /**
- * Gets an existing bundle by ID
- * @param id id of the bundle to retrieve
- * @returns the bundle, or undefined if not found
+ * Gets an existing bundle by ID.
+ *
+ * @param id - Id of the bundle to retrieve.
+ * @returns The bundle, or undefined if not found.
  */
-export function getBundle(id: number): CartBundle | undefined{
+export function getBundle(id: number): CartBundle | undefined {
     const cart = getCart();
 
     return cart.bundles.find(b => b.id === id);
 }
 
+
 /**
- * Removes an existing bundle by ID
- * @param id id of the bundle to remove
+ * Removes an existing bundle by ID.
+ *
+ * @param id - Id of the bundle to remove.
  */
-export function removeBundle(id: number){
+export function removeBundle(id: number) {
     const cart = getCart();
 
     cart.bundles = cart.bundles.filter(b => b.id !== id);
-
 
     saveCart(cart);
 }

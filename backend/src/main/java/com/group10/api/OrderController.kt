@@ -1,7 +1,6 @@
 package com.group10.api
 
 
-import com.group10.Customer
 import com.group10.Discount
 import com.group10.MenuItem
 import com.group10.ServerModel
@@ -16,7 +15,7 @@ data class MenuItemSummaryDto(
     val name: String,
     val status: String,
     val upcharge: Double,
-    val price: Double?
+    val price: Double? = null
 )
 
 data class Type(val type: String? = null)
@@ -353,22 +352,21 @@ class OrderController {
 
     @GetMapping("users/{userEmail}")
     fun getCustomerScore(@PathVariable("userEmail") userEmail: String): ResponseEntity<Int> {
-        return ResponseEntity.ok(model.customer.rewardScore);
+        return ResponseEntity.ok(model.getCustomerRewardScore(userEmail))
     }
 
     @PutMapping("users/{userEmail}")
     fun login(@PathVariable("userEmail") userEmail: String) {
-        model.setCustomer(userEmail);
+        model.setCustomerEmail(userEmail);
     }
 
-    @PostMapping("users/{userEmail}/rewards")
+    @PatchMapping("users/{userEmail}/rewards")
     fun redeemReward(@PathVariable("userEmail") userEmail: String, @RequestBody discount: Discount) {
+        model.setCustomerEmail(userEmail);
         if (model.customer.rewardScore >= 2000) {
-            model.setCustomer(userEmail)
-            setDiscount(discount)
-            model.redeemReward()
+            setDiscount(discount);
+            model.redeemReward();
         }
-
     }
 
 }

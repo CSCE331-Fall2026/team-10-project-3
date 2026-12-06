@@ -436,4 +436,40 @@ public class ManagerModel {
             statement.executeUpdate();
         }
     }
+
+    public void updateCustomer(String email, String attribute, String updatedAttribute) throws SQLException{
+        String sql = "UPDATE customer SET " + attribute + " = ? WHERE email = ?";
+
+        try (Connection connection = DatabaseConnection.getConnection();
+             PreparedStatement statement = connection.prepareStatement(sql)) {
+
+            if (attribute.equals("email") || attribute.equals("role")) {
+                statement.setString(1, updatedAttribute);
+            } else {
+                statement.setInt(1, Integer.parseInt(updatedAttribute));
+            }
+
+            statement.setString(2, email);
+            statement.executeUpdate();
+        }
+    }
+
+    public List<Customer> loadCustomers() throws SQLException {
+        String query = "SELECT id, email, role, reward_score FROM customer ";
+            ArrayList<Customer> customers = new ArrayList<>();
+
+            try (Connection connection = DatabaseConnection.getConnection();
+                 PreparedStatement statement = connection.prepareStatement(query)) {
+
+                ResultSet queryResult = statement.executeQuery();
+
+
+                while (queryResult.next()) {
+                    customers.add(new Customer(queryResult.getInt("id"), queryResult.getString("email"), queryResult.getString("role"), queryResult.getInt("reward_score")));
+                }
+            }
+
+            return customers.stream().toList();
+        }
+
 }
