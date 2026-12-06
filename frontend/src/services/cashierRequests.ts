@@ -91,3 +91,52 @@ export async function addOrderItem(
 ): Promise<void> {
   await send("POST", `/orders/bundles/${bundleId}/${kind}`, item);
 }
+
+/** Summary of an order, matched to OrderController.kt on the backend. */
+export type OrderInfo = {
+  complete: boolean;
+  price: number;
+  size: number;
+  nextId: number;
+  bundleIds: number[];
+}
+
+/**
+ * Reads backend order's status, price, size, and bundle ids.
+ * @returns the current order's summary
+ */
+export async function getOrderInfo(): Promise<OrderInfo> {
+  const res = await send("GET", "/orders");
+  return res.json();
+}
+
+/** Clears (deletes) the order currently held in the backend. */
+export async function deleteOrder(): Promise<void> {
+  await send("DELETE", "/orders");
+}
+
+/**
+ * Applies a discount the order in backend.
+ * Full discount is sent, as expected by backend.
+ * @param discount the discount to apply.
+ */
+export async function setOrderDiscount(discount: unknown): Promise<void> {
+  await send("PUT", "/orders/discounts", discount);
+}
+
+/**
+ * Reads whether a bundle has been made with split sides
+ * @param bundleId id of the bundle to check
+ * @returns true if the sides are split
+ */
+export async function getOrderSplitSide(bundleId: number): Promise<boolean> {
+  const res = await send("GET", `/orders/bundles/${bundleId}/split-sides`);
+  return res.json();
+}
+
+/**
+ * Writes backend order to the database and clears it.
+ */
+export async function finalizeOrder(): Promise<void> {
+  await send("POST", "/orders");
+}
