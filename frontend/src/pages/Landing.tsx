@@ -38,7 +38,7 @@ export default function Landing() {
 
             <h1 className="text-4xl font-bold text-white mb-8">Start an order below.</h1>
             <div className="flex flex-col items-center gap-4 mb-4">
-              <LogInOutButton/>
+              <LogInOutButton className="bg-black text-white hover:bg-white hover:text-black text-4xl mt-1"/>
               <ButtonLink
                 text="Start Order"
                 to="/order"

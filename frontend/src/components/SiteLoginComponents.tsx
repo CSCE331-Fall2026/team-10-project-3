@@ -6,19 +6,21 @@ import { clearCart } from "../services/localCart";
 
 const USERKEY = "user"
 
-export function LogInOutButton() {
+export function LogInOutButton({className = ""}) {
     const navigate = useNavigate();
 
     const [loggedIn, setLoggedIn] = useState<boolean>(loggedInLocally);
 
+    const styling = `px-6 py-3 rounded-xl font-bold ${className} min-w-30 text-center`
+
     if (!loggedIn) {
-        return (<ButtonLink text="Login" to="/login" className="bg-black text-white hover:bg-white hover:text-black text-4xl mt-1"/>);
+        return (<ButtonLink text="Login" to="/login" className={styling}/>);
     }
 
     return (
         <button
             type="button"
-            className="bg-black text-white hover:bg-white hover:text-black text-4xl mt-1 px-6 py-3 rounded-xl font-bold min-w-30 text-center"
+            className={styling}
             onClick={() => {
                 localStorage.removeItem(USERKEY);
                 clearCart();

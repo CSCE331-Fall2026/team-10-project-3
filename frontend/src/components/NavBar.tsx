@@ -2,6 +2,7 @@ import {Link} from "react-router-dom";
 
 import logo from "../assets/panda-express-logo.png";
 import Button from "./ButtonLink";
+import { LogInOutButton } from "./SiteLoginComponents";
 import LanguageSelector from "./LanguageSelector";
 
 type NavBarProps = {
@@ -63,11 +64,7 @@ export default function NavBar({
                     to="/rewards"
                     className="bg-white text-red-700 hover:bg-gray-200"
                 ></Button>
-                <Button
-                    text="Login"
-                    to="/login"
-                    className="bg-black text-white hover:bg-gray-700"
-                ></Button>
+                <LogInOutButton className="bg-black text-white hover:bg-gray-800"/>
             </div>
         </div>
     );
