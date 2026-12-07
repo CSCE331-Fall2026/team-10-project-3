@@ -2,11 +2,11 @@ import type { ReactNode } from "react";
 
 import type { StorageFilter } from "../../services/managerRequests";
 
-export const CARD = "flex flex-col gap-4 rounded-lg border border-gray-300 bg-white p-6 shadow-xl";
+export const CARD = "flex flex-col gap-4 rounded-lg border border-gray-300 bg-white p-6 shadow-xl max-sm:p-4";
 export const FOCUS = "focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-blue-700";
 export const RED_BUTTON = `inline-flex min-h-11 items-center justify-center rounded-xl bg-red-700 px-6 py-3 font-bold text-white hover:bg-red-800 disabled:cursor-not-allowed disabled:bg-gray-400 ${FOCUS}`;
 export const OUTLINE_BUTTON = `inline-flex min-h-11 items-center justify-center rounded-xl border-2 border-red-700 bg-white px-5 py-2.5 font-bold text-red-700 hover:bg-red-50 ${FOCUS}`;
-export const INPUT = `min-h-11 w-full rounded-lg border border-gray-500 bg-white px-3 py-2 text-base text-gray-900 ${FOCUS}`;
+export const INPUT = `min-h-11 w-full rounded-lg border border-gray-500 bg-white px-3 py-2 text-base text-gray-900 ${FOCUS} max-sm:min-w-0`;
 export const LABEL = "mb-1.5 block font-bold";
 export const TABLE_BOX = "overflow-x-auto rounded-lg border border-gray-300 bg-white";
 export const TABLE_HEAD = "bg-gray-800 text-white";

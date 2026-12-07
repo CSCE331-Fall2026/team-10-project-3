@@ -44,10 +44,10 @@ export default function NavBar({
     className = ""
 }: NavBarProps) {
     return (
-        <div className={`bg-red-700 h-1/10 flex flex-row min-h-1/10 py-2 sticky top-0 ${className}`}>
+        <div className={`bg-red-700 h-1/10 flex flex-row min-h-1/10 py-2 sticky top-0 max-sm:z-20 max-sm:h-auto max-sm:flex-wrap max-sm:items-center max-sm:gap-x-2 max-sm:px-3 ${className}`}>
             <Link to="/">
                 <img
-                    className="w-15 mr-5"
+                    className="w-15 mr-5 max-sm:mr-0 max-sm:w-11"
                     src={logo}
                     alt="Panda Express Logo"
                 />
@@ -57,14 +57,14 @@ export default function NavBar({
                 bundleType={bundleType}
             />
 
-            <div className="ml-auto mr-5 flex flex-row gap-2 py-2 items-center">
+            <div className={`ml-auto mr-5 flex flex-row gap-2 py-2 items-center max-sm:mr-0 max-sm:gap-1.5 max-sm:py-0 ${bundleType ? "max-sm:mt-1 max-sm:w-full max-sm:justify-end" : ""}`}>
                 <LanguageSelector />
                 <Button
                     text="Rewards"
                     to="/rewards"
-                    className="bg-white text-red-700 hover:bg-gray-200"
+                    className="bg-white text-red-700 hover:bg-gray-200 max-sm:min-w-0 max-sm:px-3 max-sm:text-sm"
                 ></Button>
-                <LogInOutButton className="bg-black text-white hover:bg-gray-800"/>
+                <LogInOutButton className="bg-black text-white hover:bg-gray-800 max-sm:min-w-0 max-sm:px-3 max-sm:text-sm"/>
             </div>
         </div>
     );

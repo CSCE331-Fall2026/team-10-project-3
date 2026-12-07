@@ -38,7 +38,7 @@ export default function LargeCard({
     return (
         <Link
             to={to}
-            className="block w-fit"
+            className="block w-fit max-md:w-full"
             onClick={async (event) => {
                 if (onSelect) {
                     event.preventDefault();
@@ -52,7 +52,7 @@ export default function LargeCard({
             }}
         >
             <div
-                className={`rounded-lg text-left bg-white block max-w-sm p-6 border shadow-xl ${className}`}
+                className={`rounded-lg text-left bg-white block max-w-sm p-6 border shadow-xl max-md:h-full max-md:max-w-none max-sm:p-4 ${className}`}
             >
                 <img
                     className="border-3 border-gray-500 border-default rounded-lg shadow-lg w-full aspect-4/3 object-cover"

@@ -25,10 +25,10 @@ export default function Order() {
         <main className="bg-orange-100 min-h-screen flex flex-col">
             <NavBar />
             <SpinNotice />
-            <h1 className="text-center text-4xl font-bold py-8">
+            <h1 className="text-center text-4xl font-bold py-8 max-sm:px-4 max-sm:py-6 max-sm:text-3xl">
                 Choose Your Bundle Type!
             </h1>
-            <div className="grid grid-cols-3 gap-4 ml-auto mr-auto">
+            <div className="grid grid-cols-3 gap-4 ml-auto mr-auto max-md:mb-6 max-md:w-full max-md:grid-cols-2 max-md:px-4 max-sm:max-w-md max-sm:grid-cols-1">
                 <LargeCard
                     to="/order/bowl"
                     title="Bowl"

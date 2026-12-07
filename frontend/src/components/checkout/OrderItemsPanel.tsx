@@ -84,8 +84,8 @@ function BundleCard({
     onRemove,
 }: BundleCardProps) {
     return (
-        <article className="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm">
-            <div className="flex items-start justify-between gap-4">
+        <article className="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm max-sm:p-4 max-sm:wrap-anywhere">
+            <div className="flex items-start justify-between gap-4 max-sm:gap-2">
                 <div>
                     <div className="flex flex-wrap items-center gap-2">
                         <h3 className="text-lg font-bold text-stone-950">
@@ -110,7 +110,7 @@ function BundleCard({
                     type="button"
                     disabled={disabled}
                     onClick={onRemove}
-                    className="rounded-full border border-red-200 px-4 py-2 text-sm font-bold text-red-700 transition hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-50"
+                    className="rounded-full border border-red-200 px-4 py-2 text-sm font-bold text-red-700 transition hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-50 max-sm:min-h-11 max-sm:shrink-0"
                 >
                     Remove
                 </button>

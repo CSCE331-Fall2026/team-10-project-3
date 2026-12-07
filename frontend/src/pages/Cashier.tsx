@@ -281,7 +281,7 @@ export default function Cashier() {
                     </p>
                 )}
 
-                <div className="rounded-2xl bg-white p-6 shadow-md space-y-8">
+                <div className="rounded-2xl bg-white p-6 shadow-md space-y-8 max-sm:p-4">
                     <h2 className="text-2xl font-bold">New Bundle</h2>
 
                     <div className="sm:w-1/2">
@@ -309,7 +309,7 @@ export default function Cashier() {
                         </select>
                     </div>
 
-                    <fieldset>
+                    <fieldset className="max-sm:min-w-0">
                         <legend className={legendClass}>Side</legend>
                         <label className="mb-4 flex items-center gap-2 text-gray-800">
                             <input
@@ -338,7 +338,7 @@ export default function Cashier() {
                     </fieldset>
 
                     {/* Entrees (the same entree may be chosen in more than one slot) */}
-                    <fieldset>
+                    <fieldset className="max-sm:min-w-0">
                         <legend className={legendClass}>
                             {bundle.maxEntrees === 1 ? "Entree" : `Entrees (${bundle.maxEntrees})`}
                         </legend>

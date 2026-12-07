@@ -163,7 +163,7 @@ export default function CheckoutPage({
 
     return (
         <main className="flex h-screen h-dvh flex-col overflow-hidden bg-stone-100">
-            <header className="flex h-[72px] shrink-0 items-center justify-between bg-stone-950 px-6 text-white lg:px-10">
+            <header className="flex h-[72px] shrink-0 items-center justify-between bg-stone-950 px-6 text-white lg:px-10 max-sm:relative max-sm:z-10 max-sm:px-3">
                 <button
                     type="button"
                     onClick={onBackToStart}
@@ -177,7 +177,7 @@ export default function CheckoutPage({
                     />
                 </button>
 
-                <nav className="flex items-center gap-6">
+                <nav className="flex items-center gap-6 max-sm:gap-2">
                     <LanguageSelector isCheckout />
                     <LogInOutButton className="hover:text-red-400"/>
                 </nav>
