@@ -2,7 +2,7 @@
 
 ## Backend Pricing and Order Invariants
 
-- Backend monetary values are represented as Java/Kotlin `double` dollar amounts. <!-- TODO: verify whether database `NUMERIC` scale is consistently enforced. -->
+- Backend monetary values are represented as Java/Kotlin `double` dollar amounts.
 - The tax rate is **`0.0825`** (8.25%).
 - Base bundle prices are:
   - **Bowl:** `$8.50`
@@ -10,7 +10,7 @@
   - **Bigger Plate:** `$12.50`
 - Premium entrée upcharges are added on top of the base bundle price.
 - Drinks are priced separately and add their menu-item `price`.
-- `ServerModel.calculatePrice` adds entrée premium upcharges and drink prices, but does not add side upcharges. <!-- TODO: verify whether side premium upcharges are intentionally excluded by backend pricing. -->
+- `ServerModel.calculatePrice` adds entrée premium upcharges and drink prices, but does not add side upcharges.
 - A complete Bowl requires one entrée and one side; a complete Plate requires two entrées and one side; a complete Bigger Plate requires three entrées and one side. A split-side bundle instead requires exactly two sides.
 - Reward points are earned as the discounted subtotal multiplied by 100 and truncated to an integer; redemption subtracts 2,000 points when `redeem` is set.
 
@@ -112,7 +112,7 @@ Provides legacy manager data loading, filtering, reporting, and update operation
 | `void refreshMenuItems(MenuItemQuery query)` | Menu-item query enum | `void` | Delegates to the string-query overload. |
 | `Map<LocalDate, HashMap<String, Double>> getInventoryUsageOverRange(LocalDate startDate, LocalDate endDate) throws SQLException` | Inclusive start and end dates | Daily ingredient-usage map | Aggregates recipe quantities × item portions by calendar date and inventory item. |
 | `ArrayList<LocalDateTime> getMenuItemSalesOverTime(LocalDate startDate, LocalDate endDate, int startHour, int startMinute, int endHour, int endMinute, int itemID) throws SQLException` | Date/time range and optional menu item ID | Sale timestamps | Uses `itemID == -1` as an any-item filter. |
-| `ArrayList<SaleRow> getMenuItemSales(LocalDate startDate, LocalDate endDate, int startHour, int startMinute, int endHour, int endMinute) throws SQLException` | Date/time range | Sales rows | Aggregates count and sum of bundle unit prices per menu item. A bundle containing multiple items can contribute its full unit price to multiple rows. <!-- TODO: verify whether this legacy report endpoint remains in use. --> |
+| `ArrayList<SaleRow> getMenuItemSales(LocalDate startDate, LocalDate endDate, int startHour, int startMinute, int endHour, int endMinute) throws SQLException` | Date/time range | Sales rows | Aggregates count and sum of bundle unit prices per menu item. A bundle containing multiple items can contribute its full unit price to multiple rows. |
 | `void updateInventoryItem(String name, String attribute, String value) throws SQLException` | Item name, database-column name, new value | `void` | Dynamically concatenates `attribute` into SQL; current callers use known field names. |
 | `void updateMenuItem(String name, String attribute, String value) throws SQLException` | Menu-item name, database-column name, new value | `void` | Dynamically concatenates `attribute` into SQL; current callers use known field names. |
 | `void updateCustomer(String email, String attribute, String updatedAttribute) throws SQLException` | Existing email, attribute name, new value | `void` | Updates email, role, or integer-like field based on attribute name. |
@@ -151,13 +151,13 @@ Represents one bundle in the in-progress server order. It tracks bundle type, en
 |---|---|---|---|
 | `class Meal` | N/A | Meal/bundle object | Valid types are `Bowl`, `Plate`, and `Bigger Plate`. |
 | `Meal(String type)` | Bundle type | New `Meal` | Validates type and initializes item lists. |
-| `void setType(String type)` | Bundle type | `void` | Sets maximum entrees: Bowl `1`, Plate `2`, Bigger Plate `3`; throws `IllegalArgumentException` for another value. Does not remove existing selections when reducing capacity. <!-- TODO: verify intended behavior. --> |
+| `void setType(String type)` | Bundle type | `void` | Sets maximum entrees: Bowl `1`, Plate `2`, Bigger Plate `3`; throws `IllegalArgumentException` for another value. Does not remove existing selections when reducing capacity. |
 | `boolean completeOrder()` | None | Whether bundle is complete | Requires exact entrée count and exactly one side, or exactly two sides when split-side mode is enabled. |
 | `boolean fullEntrees()` | None | Whether entrée count has reached capacity | Returns true for count greater than or equal to maximum. |
 | `boolean fullSides()` | None | Whether side requirement is full | Requires at least two sides when split; otherwise any nonempty side list. |
 | `void toggleSplitSide()` | None | `void` | Flips split-side state. When disabling split sides, removes only the last side if more than one is selected. |
 | `String getType()` | None | Bundle type | Getter. |
-| `void addEntree(String entree)` | Entrée name | `void` | Adds without enforcing capacity. Controllers must enforce limits externally; current controller endpoints do not. <!-- TODO: verify intended server-side validation. --> |
+| `void addEntree(String entree)` | Entrée name | `void` | Adds without enforcing capacity. Controllers must enforce limits externally; current controller endpoints do not. |
 | `void removeEntree(String entree)` | Entrée name | `void` | Removes one matching entrée. |
 | `void addSide(String side)` | Side name | `void` | Adds without enforcing count or uniqueness. |
 | `void removeSide(String side)` | Side name | `void` | Removes one matching side. |
@@ -215,7 +215,7 @@ Maintains the in-progress order for `OrderController`, calculates pricing and di
 
 | Signature | Parameters | Returns | Notes |
 |---|---|---|---|
-| `class ServerModel` | N/A | Server-side order model | Holds mutable order state, catalog data, discounts, selected customer, and redemption state. Because `OrderController` owns one model instance, its scope is controller-instance-wide. <!-- TODO: verify intended per-user/session isolation. --> |
+| `class ServerModel` | N/A | Server-side order model | Holds mutable order state, catalog data, discounts, selected customer, and redemption state. Because `OrderController` owns one model instance, its scope is controller-instance-wide. |
 | `ServerModel()` | None | New `ServerModel` | Initializes bundle prices, then attempts to load active menu items and discounts from the database. |
 | `void addMeal(String mealType)` | Valid bundle type | `void` | Adds a meal at current `maxIndex`, then increments `maxIndex`. |
 | `void removeMeal(int index)` | Bundle ID/index | `void` | Removes matching meal; does not decrement `maxIndex`. |
@@ -246,7 +246,7 @@ Maintains the in-progress order for `OrderController`, calculates pricing and di
 | `void loadDiscounts() throws SQLException` | None | `void` | Internal helper. Loads discount catalog from database. |
 | `void loadMenuItems() throws SQLException` | None | `void` | Internal helper. Loads only `ACTIVE` menu items. |
 | `String getBundleType(Meal meal)` | Meal | Database-safe bundle type | Internal helper. Maps to `BOWL`, `PLATE`, or `BIGGER_PLATE`; otherwise throws. |
-| `int getNextOrderId(Connection connection) throws SQLException` | Open JDBC connection | Next order ID | Internal helper. Uses `MAX(id) + 1`; concurrent inserts can collide. <!-- TODO: verify database sequences are unavailable or intentionally unused. --> |
+| `int getNextOrderId(Connection connection) throws SQLException` | Open JDBC connection | Next order ID | Internal helper. Uses `MAX(id) + 1`; concurrent inserts can collide. |
 | `int getNextBundleId(Connection connection) throws SQLException` | Open JDBC connection | Next bundle ID | Internal helper. Uses `MAX(id) + 1`. |
 | `int getNextItemOrderId(Connection connection) throws SQLException` | Open JDBC connection | Next item-order ID | Internal helper. Uses `MAX(id) + 1`. |
 | `int getNextOrderDiscountId(Connection connection) throws SQLException` | Open JDBC connection | Next order-discount ID | Internal helper. Uses `MAX(id) + 1`. |
@@ -254,7 +254,7 @@ Maintains the in-progress order for `OrderController`, calculates pricing and di
 | `void addRecipeUsage(Connection connection, HashMap<Integer, Double> inventoryUsage, int menuItemId, double portion) throws SQLException` | JDBC connection, usage map, menu item ID, portion | `void` | Internal helper. Accumulates recipe ingredient consumption. |
 | `void loadCustomer() throws SQLException` | None | `void` | Internal helper. Loads current customer by email or creates it if absent. |
 | `void addCustomer() throws SQLException` | None | `void` | Internal helper. Inserts default customer account then reloads it. |
-| `void updateRewardScore(int change) throws SQLException` | Reward-point delta | `void` | Internal helper. Updates current customer score; not called by the shown implementation of `finalizeOrder`. <!-- TODO: verify whether this unused helper should replace duplicated reward update logic. --> |
+| `void updateRewardScore(int change) throws SQLException` | Reward-point delta | `void` | Internal helper. Updates current customer score; not called by the shown implementation of `finalizeOrder`. |
 
 ## `backend/src/main/java/com/group10/api/AuthController.kt`
 
@@ -264,7 +264,7 @@ Exposes Google login verification under `/auth`. It verifies the supplied Google
 |---|---|---|---|
 | `data class GoogleLoginRequest(credential: String)` | Google ID-token credential | Login request object | Kotlin DTO. |
 | `class AuthController(googleTokenVerifier: GoogleTokenVerifier)` | Google token verifier service | Authentication controller | Spring `@RestController` under `/auth`. |
-| `ResponseEntity<Any> googleLogin(GoogleLoginRequest request)` | JSON body containing Google credential | Verified profile or HTTP error response | `POST /auth/google`. Returns `googleSubject`, `email`, and `name` after token verification and email-verification check. Returns 400 for blank credentials, 401 for invalid/unverified credentials, and 401 when Google cannot be reached. <!-- TODO: verify whether unavailable Google should return a 5xx status instead. --> |
+| `ResponseEntity<Any> googleLogin(GoogleLoginRequest request)` | JSON body containing Google credential | Verified profile or HTTP error response | `POST /auth/google`. Returns `googleSubject`, `email`, and `name` after token verification and email-verification check. Returns 400 for blank credentials, 401 for invalid/unverified credentials, and 401 when Google cannot be reached. |
 
 ## `backend/src/main/java/com/group10/api/GoogleTokenVerifier.kt`
 
@@ -284,7 +284,7 @@ Exposes legacy manager endpoints for inventory, menu, customers, usage, restock,
 | `data class MenuItemDTO(category, price, premiumUpcharge, active)` | Optional menu edit fields | Menu edit DTO | Exported Kotlin DTO. |
 | `data class InventoryItemDTO(currentQuantity, minimumRestock, storageType, shelfLifetime)` | Optional inventory edit fields | Inventory edit DTO | Exported Kotlin DTO. |
 | `data class CustomerInputDTO(email, role, rewardScore)` | Optional customer fields | Customer edit DTO | Exported Kotlin DTO. |
-| `val model: ManagerModel` | N/A | Shared legacy manager model | Top-level global instance. Requests may share mutable model state. <!-- TODO: verify concurrency requirements. --> |
+| `val model: ManagerModel` | N/A | Shared legacy manager model | Top-level global instance. Requests may share mutable model state. |
 | `class ManageController` | N/A | Legacy manager controller | Spring `@RestController` under `/managers`. |
 | `ResponseEntity<List<LocalDateTime?>?> getXReport(int itemId)` | Menu-item ID | Sale timestamps | `GET /managers/reports/x/{itemId}`. Returns sales today from 09:00 to 21:00. |
 | `ResponseEntity<List<SaleRow?>?> getSalesReport(LocalDateTime startDate, LocalDateTime endDate)` | Date-time range | Legacy sales rows | `GET /managers/reports/sales`. |
@@ -339,9 +339,9 @@ Exposes the ordering API under `/orders`. It manages the in-progress order, bund
 | `ResponseEntity<String> getMealType(int bundleId)` | Bundle ID | Bundle type | `GET /orders/bundles/{bundleId}/type`. |
 | `ResponseEntity<Boolean> isMealComplete(int bundleId)` | Bundle ID | Bundle completion state | `GET /orders/bundles/{bundleId}/complete`. |
 | `ResponseEntity<Boolean> isSplitSide(int bundleId)` | Bundle ID | Split-side state | `GET /orders/bundles/{bundleId}/split-sides`. |
-| `void changeMealType(int bundleId, Type request)` | Bundle ID; new type | `void` | `PUT /orders/bundles/{bundleId}/type`. `request.type` may be null despite `Meal.setType` requiring a non-null valid value. <!-- TODO: verify request validation. --> |
+| `void changeMealType(int bundleId, Type request)` | Bundle ID; new type | `void` | `PUT /orders/bundles/{bundleId}/type`. `request.type` may be null despite `Meal.setType` requiring a non-null valid value. |
 | `void toggleSplitSide(int bundleId)` | Bundle ID | `void` | `PUT /orders/bundles/{bundleId}/split-sides`. |
-| `void removeMeal(int bundleId)` | Bundle ID | `void` | `DELETE /orders/bundles/{bundleId}`. Clears discount only when `maxIndex == 1`, which is not necessarily the final active bundle after prior removals. <!-- TODO: verify intended discount-clearing behavior. --> |
+| `void removeMeal(int bundleId)` | Bundle ID | `void` | `DELETE /orders/bundles/{bundleId}`. Clears discount only when `maxIndex == 1`, which is not necessarily the final active bundle after prior removals. |
 | `ResponseEntity<List<String>> getMealEntrees(int bundleId)` | Bundle ID | Entrée names | `GET /orders/bundles/{bundleId}/entrees`. |
 | `ResponseEntity<List<String>> getMealSides(int bundleId)` | Bundle ID | Side names | `GET /orders/bundles/{bundleId}/sides`. |
 | `ResponseEntity<List<String>> getMealDrinks(int bundleId)` | Bundle ID | Drink names | `GET /orders/bundles/{bundleId}/drinks`. |
@@ -355,9 +355,9 @@ Exposes the ordering API under `/orders`. It manages the in-progress order, bund
 | `void deleteMealDrink(int bundleId, MenuItemSummaryDto request)` | Bundle ID; item DTO | `void` | `DELETE /orders/bundles/{bundleId}/drinks`. |
 | `Double? getPrice(double price)` | Item price | Nonnegative price or `null` | Public helper. Converts negative prices to `null` for API responses. |
 | `ResponseEntity<List<MenuItemSummaryDto>> getMenuItems(String? itemType)` | Menu category path segment | Active menu items | `GET /orders/load/{itemType}`. Uppercases category using default locale. |
-| `ResponseEntity<MenuItemSummaryDto?> getMenuItem(String itemName)` | Menu item name | Item DTO | `GET /orders/items/{itemName}`. Assumes item exists; missing item can cause a server error. <!-- TODO: verify desired missing-item response. --> |
-| `void removeItem(Int? bundleId, String? selectedItem)` | Bundle ID and item-name path segments | `void` | Legacy `DELETE /orders/bundles/{bundleId}/{selectedItem}` endpoint. Uses `findTypeAndName`; null/missing match handling is unsafe. <!-- TODO: verify whether endpoint should be removed. --> |
-| `void addItem(Int? bundleId, String? selectedItem)` | Bundle ID and item-name path segments | `void` | Legacy `POST /orders/bundles/{bundleId}/{selectedItem}` endpoint. Attempts to infer selected-item type from existing selections, so it may not support adding new items correctly. <!-- TODO: verify whether endpoint should be removed. --> |
+| `ResponseEntity<MenuItemSummaryDto?> getMenuItem(String itemName)` | Menu item name | Item DTO | `GET /orders/items/{itemName}`. Assumes item exists; missing item can cause a server error. |
+| `void removeItem(Int? bundleId, String? selectedItem)` | Bundle ID and item-name path segments | `void` | Legacy `DELETE /orders/bundles/{bundleId}/{selectedItem}` endpoint. Uses `findTypeAndName`; null/missing match handling is unsafe. |
+| `void addItem(Int? bundleId, String? selectedItem)` | Bundle ID and item-name path segments | `void` | Legacy `POST /orders/bundles/{bundleId}/{selectedItem}` endpoint. Attempts to infer selected-item type from existing selections, so it may not support adding new items correctly. |
 | `ResponseEntity<Order> getOrderInformation()` | None | Current order summary | `GET /orders`. Returns total price including discount and tax. |
 | `void deleteOrder()` | None | `void` | `DELETE /orders`. Clears in-progress order. |
 | `ResponseEntity<out Any?>? finalizeOrder()` | None | Success or database error body | `POST /orders`. Finalizes and then clears in-progress order on success. |
