@@ -171,7 +171,7 @@ export async function getMenuItems(type: string): Promise<MenuItem[]> {
  */
 export async function getRewardScore(email: string): Promise<number> {
     const response = await fetch(
-        `${import.meta.env.VITE_API_BASE_URL}/orders/users/${encodeURIComponent(email)}`,
+        `${import.meta.env.VITE_API_BASE_URL}/orders/users/${encodeURIComponent(email)}/rewards`,
     );
 
     if (!response.ok) {
