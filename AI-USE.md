@@ -121,3 +121,34 @@ Order history looks good. X report doesn't need hover functionality; the price s
 - frontend/src/pages/manager/ManagerMenu.tsx
 - frontend/src/pages/manager/ManagerOrders.tsx
 - frontend/src/pages/manager/ManagerAnalysis.tsx
+
+## AI Usage for Sprint 3 Documentation
+
+**Prompt 1:**
+
+I need a gameplan for generating and hosting documentation. Needs to cover all files and functions
+
+**Context:**
+
+- `Full Repository (/*)`
+
+**Outputs:**
+
+- Recommendation to use GitHub Pages, directions for directory setup and supplying relevant outputs for documentation generation.
+- `Prompt 2`
+
+
+
+**Prompt 2:**
+
+Generate GitHub-Flavored Markdown reference docs for these files. For each file: an H2 with the filename, a 1–2 sentence purpose, then a markdown table of every exported function/class/method with columns Signature | Parameters | Returns | Notes. Document every export, including internal helpers. State invariants explicitly (money is integer cents, tax rate 0.0825, base bundle prices Bowl 8.50 / Plate 10.50 / Bigger Plate 12.50, premium upcharges added on top, drinks priced separately). Do not invent behavior — if something is unclear, add `<!-- TODO: verify -->`.
+
+**Inputs:**
+
+- All files of types `*.java` and `*.kt` from `/backend/`
+- All files of types `*.ts` and `*.tsx` from `/frontend/`
+
+**Outputs:**
+
+- `/docs/docs-backend.md`
+- `/docs/docs-frontend.md`
