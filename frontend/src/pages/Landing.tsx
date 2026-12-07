@@ -48,8 +48,11 @@ export default function Landing() {
                 className="bg-white text-red-700 hover:bg-gray-200 text-4xl mt-1"
               />
               {customerRole == "cashier" && (
-                <ButtonLink text="Employee" to="/cashier" className="bg-black text-white hover:bg-gray-700 text-4xl mt-1" />
-              )}        
+                <ButtonLink text="Cashier View" to="/cashier" className="bg-black text-white hover:bg-gray-700 text-4xl mt-1" />
+              )}
+              {customerRole == "manager" && (
+                <ButtonLink text="Manager View" to="/manager" className="bg-black text-white hover:bg-gray-700 text-4xl mt-1" />
+              )}  
             </div>
             <div className="absolute bottom-4 left-4"><LanguageSelector up /></div>
         </main>
