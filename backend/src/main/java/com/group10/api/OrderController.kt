@@ -352,7 +352,7 @@ class OrderController {
         }
     }
 
-    @GetMapping("users/{userEmail}/rewards")
+    @GetMapping("/users/{userEmail}/rewards")
     fun getCustomerScore(@PathVariable("userEmail") userEmail: String): ResponseEntity<Int> {
         return try {
             ResponseEntity.ok(model.getCustomerRewardScore(userEmail))
@@ -361,12 +361,12 @@ class OrderController {
         }
     }
 
-    @PutMapping("users/{userEmail}")
+    @PutMapping("/users/{userEmail}")
     fun login(@PathVariable("userEmail") userEmail: String) {
         model.setCustomer(userEmail);
     }
 
-    @PatchMapping("users/{userEmail}/rewards")
+    @PatchMapping("/users/{userEmail}/rewards")
     fun redeemReward(@PathVariable("userEmail") userEmail: String, @RequestBody discount: Discount): ResponseEntity<Void> {
         model.setCustomer(userEmail)
         if (model.customer.rewardScore < 2000) {
@@ -377,7 +377,7 @@ class OrderController {
         model.redeemReward()
         return ResponseEntity.noContent().build()
     }
-    @GetMapping("users/{userEmail}")
+    @GetMapping("/users/{userEmail}")
     fun getCustomer(@PathVariable("userEmail") userEmail: String): ResponseEntity<Customer?> {
         model.setCustomer(userEmail)
         return ResponseEntity.ok(model.customer)
