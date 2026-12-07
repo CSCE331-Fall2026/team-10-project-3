@@ -62,6 +62,7 @@ Keep in mind:
 - Never put credentials in code
 
 **Iteration Prompt 1**
+
 General: Also, these designs should work seamlessly with the rest of the project 3. How this page works with our Project 3 home page should be clear as well. Each title of the tabs should have a small descriptor sentence beneath it simmilar to the one on the home page, saying "Sunday...."
 
 Home: So far it looks good! The cashier view button in the nav bar is a little confusing. Right now it seems like it's saying you're in cashier view right now. The how to use the manager view seems a bit useuless and should have some other useful information. 
@@ -75,6 +76,7 @@ Order history: I would like a column with the price without tax to the left of t
 Analysis: There should be a button for  "All" that will show all of these to the left of the four buttons. Make sure to use Title-casing for the buttons and Cards: Sales Report vs Sales report. Sales report and x-report should show revenue rather than quantity. Ingredient usage and restock report should have Fridge written before Freezer in the buttons. X-report should not have an extra table view drop-down, and should show the entire 24-hour day including before 9 AM and after 9 PM.
 
 **Iteration Prompt 2**
+
 General: The "Sunday, December 6, 2026" is only needed on the home page. The rest of the text is good. The Employee button already automatically goes to Cashier view, but this can be changed if needed. 
 
 Home: Looks great! The Off the Menu section seems a little irrelevant. The open inventory should be right below the low stock list. 
@@ -86,16 +88,19 @@ Ingredient Usage: No need for a table view.
 X-Report: The title of the card does not need the "Revenue by Hour Today" text. This information can be mentioned in the line below it if needed. All menu items are assumed, all hours are assumed, and there is no such thing as store hours, so these pieces of information are irrelevant. Do not specify when the store is closed. We are always open since this is a student project.
 
 **Iteration Prompt 3**
+
 Order History: Upcharge should show in text such as (+$1.00) right after the meal option is listed rather than on its own line. The drink mentioned in bold should be removed as it is assumed a drink is part of the bundle. Only mention if additional items are added outside of theh standard bundle. The note about total is unessary, as it is assumed. I need a simplier text than Order per Page as it looks out of place right now, check what other sites use and copy that style. 
 
 X-Report: Use a better word than "Not Yet", something more professional. Grey out the future area so it's clear what is and isn't covered. The should be a lable near the end of the hour markings, so its clear where it ends. I'd move 12 AM to the right end, and leave the left end unmarked.
 
 **Iteration Prompt 4**
+
 Order History: if the drink is an upcharge, mention it like the Walnut Shrimp example not with the Plate. Typially plates with include the cost of a basic drink and this is not needed. 
 
 X-Report: We should be able to see how much each hour made when you hover over it, or even just have it shown by default (or with a toggle) Also the amout made this hour should be shown, only the extra text saying so far was supposed to be removed. No darker blue outline around the current hour. No need for "updating" next to the current hour legend part. Remove the text that says upcoming since the legend shows it. Move the legend to below the chart
 
 **Iteration Prompt 5**
+
 Order history looks good. X report doesn't need hover functionality; the price should be shown by default. If any of the text becomes too big say $1000 in sales, make each bar a little wider. Remove the text explaining hover. Remove the show amounts button. And move the legend above the bars again. Then, generate code.
 
 **Output**
