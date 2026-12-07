@@ -8,17 +8,11 @@ import com.group10.SaleRow
 import com.group10.query.InventoryQuery
 import org.springframework.http.ResponseEntity
 import org.springframework.web.bind.annotation.*
+import java.time.LocalDate
 import java.time.LocalDateTime
 import java.util.ArrayList
 
-//add minute selecting if requested
-data class SalesReportDTO(
-    val startDate: LocalDateTime,
-    val endDate: LocalDateTime,
-    val itemId: Int)
-data class XReportInputBody(
-    val date: LocalDateTime,
-    val itemId: Int)
+
 data class MenuItemDTO(
     val category: String? = null,
     val price: Double? = null,
@@ -38,12 +32,6 @@ data class CustomerInputDTO(
     val rewardScore: Int? = null
 )
 
-data class CustomerOutputDTO(
-    val id: Int,
-    val email: String,
-    val role: String,
-    val rewardScore: Int,
-)
 
 val model: ManagerModel = ManagerModel()
 
@@ -51,16 +39,31 @@ val model: ManagerModel = ManagerModel()
 @RequestMapping("/managers")
 class ManageController {
 
-    @GetMapping("/reports/x")
-    fun getXReport(report : XReportInputBody): ResponseEntity<List<LocalDateTime?>?> {
-        val sales: ArrayList<LocalDateTime?>? = model.getMenuItemSalesOverTime(report.date.toLocalDate(),report.date.toLocalDate(),0,0,9,59, report.itemId)
+    @GetMapping("/reports/x/{itemId}")
+    fun getXReport(@PathVariable itemId: Int): ResponseEntity<List<LocalDateTime?>?> {
+        val currentDate = LocalDateTime.now().toLocalDate()
+        val sales: ArrayList<LocalDateTime?>? = model.getMenuItemSalesOverTime(currentDate,currentDate,9,0,21,0, itemId)
         return ResponseEntity.ok((sales?.toList())) ?: ResponseEntity.badRequest().body(null)
     }
 
     @GetMapping("/reports/sales")
-    fun getSalesReport(salesReportDTO : SalesReportDTO): ResponseEntity<List<SaleRow?>?> {
-        val sales: ArrayList<SaleRow?>? = model.getMenuItemSales(salesReportDTO.startDate.toLocalDate(),salesReportDTO.endDate.toLocalDate(),salesReportDTO.startDate.hour,salesReportDTO.startDate.minute,salesReportDTO.endDate.hour,salesReportDTO.endDate.minute)
-        return ResponseEntity.ok((sales?.toList())) ?: ResponseEntity.badRequest().body(null)
+    fun getSalesReport(
+        @RequestParam startDate: LocalDateTime,
+        @RequestParam endDate: LocalDateTime
+    ): ResponseEntity<List<SaleRow?>?> {
+        if (startDate.isAfter(endDate)) {
+            return ResponseEntity.badRequest().body(null)
+        }
+
+        val sales = model.getMenuItemSales(
+            startDate.toLocalDate(),
+            endDate.toLocalDate(),
+            startDate.hour,
+            startDate.minute,
+            endDate.hour,
+            endDate.minute
+        )
+        return ResponseEntity.ok(sales.toList())
     }
 
     // storage type can be "all", "pantry", "freeze", "refrigerator"
@@ -77,22 +80,42 @@ class ManageController {
 
 
     @GetMapping("/reports/usage/{storage_type}")
-    fun getUsageInformation(@PathVariable("storage_type") storageType: String, @RequestParam startDate: LocalDateTime, @RequestParam endDate: LocalDateTime): ResponseEntity<List<InventoryItem?>?> {
-        try{
-            queryHelper(storageType,false, startDate, endDate)
-            return ResponseEntity.ok(model.inventoryItems.toList())
-        }
-        catch(e: Exception){
+    fun getUsageInformation(
+        @PathVariable("storage_type") storageType: String,
+        @RequestParam startDate: LocalDateTime,
+        @RequestParam endDate: LocalDateTime
+    ): ResponseEntity<Map<LocalDate, Map<String, Double>>?> {
+        val start = startDate.toLocalDate()
+        val end = endDate.toLocalDate()
+
+        if (start.isAfter(end)) {
             return ResponseEntity.badRequest().body(null)
         }
 
+        return try {
+            val usage = model.getInventoryUsageOverRange(start, end)
+
+            queryHelper(storageType, lowStock = false)
+            val allowedNames = model.inventoryItems.mapTo(mutableSetOf()) { it.name }
+
+            val filteredUsage = usage.mapNotNull { (date, itemUsage) ->
+                val matchingItems = itemUsage.filterKeys { it in allowedNames }
+                if (matchingItems.isEmpty()) null else date to matchingItems
+            }.toMap()
+
+            ResponseEntity.ok(filteredUsage)
+        } catch (e: IllegalArgumentException) {
+            ResponseEntity.badRequest().body(null)
+        }
     }
+
+
 
     // /items?storage=freezer&
     @GetMapping("/inventory")
-    fun queryItems(@RequestParam storageType: String, @RequestParam(defaultValue = "false") lowStock: Boolean, @RequestParam startDate: LocalDateTime?, @RequestParam endDate: LocalDateTime?): ResponseEntity<List<InventoryItem?>?>{
+    fun inventoryQuery(@RequestParam storageType: String, @RequestParam(defaultValue = "false") lowStock: Boolean): ResponseEntity<List<InventoryItem?>?>{
         try {
-            queryHelper(storageType, lowStock, startDate, endDate)
+            queryHelper(storageType, lowStock)
             return ResponseEntity.ok(model.inventoryItems.toList())
         }
         catch(e: Exception){
@@ -100,20 +123,16 @@ class ManageController {
         }
 
     }
-    private fun queryHelper(storageType: String, lowStock: Boolean, startDate: LocalDateTime? = null, endDate: LocalDateTime? = null) {
-        if( (startDate == null) xor (endDate == null) || endDate?.isBefore(startDate) ?: false) {
-            throw RuntimeException("Invalid date state")
-        }
-
+    private fun queryHelper(storageType: String, lowStock: Boolean) {
         var query = ""
         //low stock query
         if(lowStock) {
             query = InventoryQuery.LOWSTOCK.sql
             query += when (storageType.lowercase()) {
-                "all" -> InventoryQuery.ALL.sql
-                "pantry" -> InventoryQuery.DRY.sql
-                "freezer" -> InventoryQuery.FROZEN.sql
-                "refrigerator" -> InventoryQuery.REFRIGERATED.sql
+                "all" -> ""
+                "pantry" -> "AND storage_type = 'Dry'"
+                "freezer" -> "AND storage_type = 'Frozen'"
+                "refrigerator" -> "AND storage_type = 'Refrigerated'"
                 else -> throw IllegalArgumentException("Unknown storage type: $storageType")
             }
         }
@@ -125,10 +144,6 @@ class ManageController {
                 "refrigerator" -> InventoryQuery.REFRIGERATED.sql
                 else -> throw IllegalArgumentException("Unknown storage type: $storageType")
             }
-        }
-
-        startDate?.let {
-            query += "WHERE customer_order.ordered_at >= ${startDate.toLocalDate().atStartOfDay()} AND customer_order.ordered_at < ${endDate?.toLocalDate()?.atStartOfDay()}"
         }
         model.refreshInventory(query)
     }
@@ -143,7 +158,7 @@ class ManageController {
     }
 
 
-    @PatchMapping("menu/{inventory_item_name}")
+    @PatchMapping("inventory/{inventory_item_name}")
     fun updateInventoryItem(@PathVariable("inventory_item_name") itemName: String, @RequestBody inventoryItem: InventoryItemDTO) {
         inventoryItem.storageType?.let {
             model.updateInventoryItem(itemName, "storage_type", inventoryItem.storageType)
@@ -161,7 +176,7 @@ class ManageController {
 
     }
 
-    @PatchMapping("inventory/{menu_item_name}")
+    @PatchMapping("menu/{menu_item_name}")
     fun updateMenuItem(@PathVariable("menu_item_name") itemName: String, @RequestBody menuItem: MenuItemDTO) {
         menuItem.category?.let {
             model.updateMenuItem(itemName, "category", menuItem.category)
@@ -180,34 +195,17 @@ class ManageController {
 
     @PatchMapping("users/{userEmail}")
     fun updateCustomerInformation(@PathVariable("userEmail") userEmail: String, @RequestBody customer: CustomerInputDTO) {
-        customer.email?.let {
-            model.updateCustomer(userEmail, "email",customer.email)
-        }
         customer.role?.let {
             model.updateCustomer(userEmail, "role",customer.role)
         }
         customer.rewardScore?.let {
             model.updateCustomer(userEmail, "reward_score", customer.rewardScore.toString())
         }
+        customer.email?.let {
+            model.updateCustomer(userEmail, "email",customer.email)
+        }
     }
 
     @GetMapping("users")
     fun getCustomers(): ResponseEntity<List<Customer?>?> = ResponseEntity.ok(model.loadCustomers())
-
-
-
-
-    // DONE TODO: get mapping based on stock (low stock, pantry, freezer, fridge)
-
-    //DONE TODO: put/patch mappings based on: storage type, minimum restock, shelf life (days), current quantity
-
-    //DONE TODO: put endpoint based on item status (ie active/inactive)
-
-    // DONE TODO: put endpoint to change status of a menu item (category, price, premium upcharge)
-
-    // DONE TODO: get endpoint with order history
-
-    //TODO: fix generation script
-
-    //TODO: add user type to schema
 }

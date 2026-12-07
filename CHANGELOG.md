@@ -37,3 +37,22 @@
 
 *pom.xml*
 - Added Google OAuth dependencies, so the backend could connect to authentications.
+
+##  Changes Through Sprint 3:
+
+*schema.sql*
+- Added a new role attribute to the customer table to keep track of a customer's permissions.
+- Made the email attribute unique to prevent duplicate email entries.
+
+*ServerModel.java*
+- Fixed bugs with customer-based methods to make sure the code runs correctly.
+
+*CustomerModel.java*
+- Added methods to update and load user information.
+
+*OrderController.kt*
+- Fixed bugs with customer-based endpoints to make sure the code runs correctly.
+- Added additional HTTP status codes to existing endpoints.
+
+*ManagerController.kt*
+- Filled out the controller with endpoints relating to all important manager functions.
