@@ -1,7 +1,9 @@
 import logo from "../assets/panda-express-logo.png";
 import ButtonLink from "../components/ButtonLink";
 import {
+  getCurrentCustomerRole,
   getCustomerName,
+  getCustomerRole,
   LogInOutButton,
 } from "../components/SiteLoginComponents";
 import LanguageSelector from "../components/LanguageSelector";
@@ -11,6 +13,8 @@ import LanguageSelector from "../components/LanguageSelector";
  */
 export default function Landing() {
   const customerName = getCustomerName(false);
+  const customerRole = getCurrentCustomerRole();
+
     return (
         <main className="min-h-screen bg-red-700 text-center flex flex-col relative">
             <img
@@ -44,7 +48,9 @@ export default function Landing() {
                 to="/order"
                 className="bg-white text-red-700 hover:bg-gray-200 text-4xl mt-1"
               />
-              <ButtonLink text="Employee" to="/cashier" className="bg-black text-white hover:bg-gray-700 text-4xl mt-1" />
+              {customerRole == "cashier" && (
+                <ButtonLink text="Employee" to="/cashier" className="bg-black text-white hover:bg-gray-700 text-4xl mt-1" />
+              )}        
             </div>
             <div className="absolute bottom-4 left-4"><LanguageSelector up /></div>
         </main>

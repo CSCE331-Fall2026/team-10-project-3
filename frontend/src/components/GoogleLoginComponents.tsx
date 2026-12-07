@@ -1,5 +1,6 @@
 import {GoogleLogin, type CredentialResponse} from "@react-oauth/google";
 import {useNavigate} from "react-router-dom";
+import { getCustomerRole } from "./SiteLoginComponents";
 
 const USERKEY = "user"
 
@@ -72,7 +73,14 @@ export default function GoogleLoginComponents({
                 throw new Error("Unable to load customer");
             }
 
-            localStorage.setItem(USERKEY, JSON.stringify(data));
+            let role: string | null = null;
+            try {
+                role = await getCustomerRole(data.email);
+            } catch (roleError) {
+                console.error("Could not load customer role:", roleError);
+            }
+
+            localStorage.setItem(USERKEY, JSON.stringify({ ...data, role }));
 
             if (toLanding) {
                 navigate("/");

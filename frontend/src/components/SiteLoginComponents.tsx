@@ -6,6 +6,11 @@ import { clearCart } from "../services/localCart";
 
 const USERKEY = "user"
 
+/**
+ * A button for logging in and out based on your current login status.
+ * @param param0 className allows additional styling to be used
+ * @returns a login button if logged out, and a log out button if logged in
+ */
 export function LogInOutButton({className = ""}) {
     const navigate = useNavigate();
 
@@ -31,10 +36,56 @@ export function LogInOutButton({className = ""}) {
             Log Out
         </button>
     );
-    
 }
 
+type Customer = {
+  id: number;
+  email: string;
+  role: string;
+  rewardScore: number;
+};
 
+/**
+ * Reads the role of a customer given their email
+ * @param email customer email to read role from
+ * @returns the role of the customer (customer, cashier, manager)
+ */
+export async function getCustomerRole(email: string): Promise<string> {
+  const response = await fetch(
+    `${import.meta.env.VITE_API_BASE_URL}/orders/users/${encodeURIComponent(email)}`,
+  );
+
+  if (!response.ok) {
+    throw new Error("Failed to load customer info");
+  }
+
+  const customer = (await response.json()) as Customer;
+
+  if (typeof customer.role !== "string") {
+    throw new Error("Backend did not send a customer role");
+  }
+
+  return customer.role;
+}
+
+/**
+ * Reads the customer's role from local storage.
+ * @returns the currently logged in user's role, falls back to "customer" on failure
+ */
+export function getCurrentCustomerRole(): string {
+  const stored = localStorage.getItem(USERKEY);
+  if (stored === null) {
+    return "customer";
+  }
+
+  try {
+    const user = JSON.parse(stored) as {role?: string;};
+
+    return user.role? user.role : "customer";
+  } catch {
+    return "customer";
+  }
+}
 
 /**
  * Get name to call customer from local storage.
