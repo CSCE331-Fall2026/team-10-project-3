@@ -47,8 +47,9 @@
 *ServerModel.java*
 - Fixed bugs with customer-based methods to make sure the code runs correctly.
 
-*CustomerModel.java*
-- Added methods to update and load user information.
+*ManagerModel.java*
+- Added methods to update and load user information to support manager user control.
+- Added an additional profit attribute to the sales report query to increase the information given in the sales report.
 
 *OrderController.kt*
 - Fixed bugs with customer-based endpoints to make sure the code runs correctly.
@@ -56,3 +57,10 @@
 
 *ManagerController.kt*
 - Filled out the controller with endpoints relating to all important manager functions.
+
+*Customer.kt*
+- Added role attribute to reflect updated schema.
+
+*SaleRow.java*
+- Added an additional attribute to reflect new sales report profit row.
+
