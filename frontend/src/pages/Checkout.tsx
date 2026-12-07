@@ -2,6 +2,7 @@ import {useCallback, useEffect, useState} from "react";
 
 import logo from "../assets/panda-express-logo.png";
 import LanguageSelector from "../components/LanguageSelector";
+import { LogInOutButton } from "../components/SiteLoginComponents";
 import type {CheckoutDataSource} from "../components/checkout/checkoutDataSource";
 
 import {
@@ -178,12 +179,7 @@ export default function CheckoutPage({
 
                 <nav className="flex items-center gap-6">
                     <LanguageSelector isCheckout />
-                    <button
-                        type="button"
-                        className="font-semibold hover:text-red-400"
-                    >
-                        Account
-                    </button>
+                    <LogInOutButton className="hover:text-red-400"/>
                 </nav>
             </header>
 
