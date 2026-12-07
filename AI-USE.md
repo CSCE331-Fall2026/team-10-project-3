@@ -152,3 +152,17 @@ Generate GitHub-Flavored Markdown reference docs for these files. For each file:
 
 - `/docs/docs-backend.md`
 - `/docs/docs-frontend.md`
+
+**Prompt 3:**
+
+Okay, i need an index md file and more instructions on the github pages setup
+
+**Inputs:**
+
+- CLI output of: `tree docs/`
+
+**Outputs:**
+
+- `/docs/index.md`
+
+
