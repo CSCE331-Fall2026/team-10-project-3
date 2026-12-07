@@ -41,7 +41,8 @@ class ManageController {
 
     @GetMapping("/reports/x/{itemId}")
     fun getXReport(@PathVariable itemId: Int): ResponseEntity<List<LocalDateTime?>?> {
-        val sales: ArrayList<LocalDateTime?>? = model.getMenuItemSalesOverTime(LocalDateTime.now().toLocalDate(),LocalDateTime.now().toLocalDate(),0,0,9,59, itemId)
+        val currentDate = LocalDateTime.now().toLocalDate()
+        val sales: ArrayList<LocalDateTime?>? = model.getMenuItemSalesOverTime(currentDate,currentDate,9,0,21,0, itemId)
         return ResponseEntity.ok((sales?.toList())) ?: ResponseEntity.badRequest().body(null)
     }
 

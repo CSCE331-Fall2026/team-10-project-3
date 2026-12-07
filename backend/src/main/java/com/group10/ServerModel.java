@@ -753,7 +753,7 @@ public class ServerModel {
 
             //updates the user reward score based on their current purchase
             String scoreSql = "UPDATE customer set reward_score = reward_score + ? WHERE id = ?";
-            int change = (int)getDiscountedSubtotal()*100 - ( (redeem) ? 2000 : 0 );
+            int change = (int)(getDiscountedSubtotal()*100) - ( (redeem) ? 2000 : 0 );
             try (PreparedStatement scoreStatement = connection.prepareStatement(scoreSql)) {
                 customer.setRewardScore(customer.getRewardScore() + change);
                 scoreStatement.setInt(1,change);

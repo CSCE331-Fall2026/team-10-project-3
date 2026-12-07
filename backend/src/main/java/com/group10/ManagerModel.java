@@ -322,7 +322,7 @@ public class ManagerModel {
                 + "FROM customer_order "
                 + "INNER JOIN order_bundle ON customer_order.id = order_bundle.order_id "
                 + "INNER JOIN item_order ON order_bundle.id = item_order.bundle_id "
-                + "WHERE ordered_at >= ? AND ordered_at <= ? "
+                + "WHERE ordered_at >= ? AND ordered_at < ? "
                 + "AND (? = -1 OR item_order.menu_item_id = ?)";
         ArrayList<LocalDateTime> times = new ArrayList<>();
 
