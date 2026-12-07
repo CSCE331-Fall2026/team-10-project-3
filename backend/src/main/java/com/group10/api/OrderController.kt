@@ -1,6 +1,7 @@
 package com.group10.api
 
 
+import com.group10.Customer
 import com.group10.Discount
 import com.group10.MenuItem
 import com.group10.ServerModel
@@ -350,7 +351,7 @@ class OrderController {
         }
     }
 
-    @GetMapping("users/{userEmail}")
+    @GetMapping("/users/{userEmail}/rewards")
     fun getCustomerScore(@PathVariable("userEmail") userEmail: String): ResponseEntity<Int> {
         return try {
             ResponseEntity.ok(model.getCustomerRewardScore(userEmail))
@@ -359,14 +360,14 @@ class OrderController {
         }
     }
 
-    @PutMapping("users/{userEmail}")
+    @PutMapping("/users/{userEmail}")
     fun login(@PathVariable("userEmail") userEmail: String) {
-        model.setCustomerEmail(userEmail);
+        model.setCustomer(userEmail);
     }
 
-    @PatchMapping("users/{userEmail}/rewards")
+    @PatchMapping("/users/{userEmail}/rewards")
     fun redeemReward(@PathVariable("userEmail") userEmail: String, @RequestBody discount: Discount): ResponseEntity<Void> {
-        model.setCustomerEmail(userEmail)
+        model.setCustomer(userEmail)
         if (model.customer.rewardScore < 2000) {
             return ResponseEntity.status(409).build()
 
@@ -374,6 +375,11 @@ class OrderController {
         setDiscount(discount)
         model.redeemReward()
         return ResponseEntity.noContent().build()
+    }
+    @GetMapping("/users/{userEmail}")
+    fun getCustomer(@PathVariable("userEmail") userEmail: String): ResponseEntity<Customer?> {
+        model.setCustomer(userEmail)
+        return ResponseEntity.ok(model.customer)
     }
 
 }

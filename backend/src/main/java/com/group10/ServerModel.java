@@ -771,7 +771,7 @@ public class ServerModel {
     }
 
 
-    public void setCustomerEmail(String email) throws SQLException {
+    public void setCustomer(String email) throws SQLException {
         if(email != null) {
             customer = new Customer();
             customer.setEmail(email);
