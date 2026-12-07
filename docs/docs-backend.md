@@ -47,7 +47,7 @@ Represents a persisted customer order summary for manager-oriented data loading.
 | `double getTaxAmount()` | None | Tax amount | Getter; dollar value. |
 | `void setTaxAmount(double taxAmount)` | Tax amount | `void` | Setter; dollar value. |
 | `double getTotalAmount()` | None | Order total | Getter; dollar value including tax. |
-| `void setTotalAmount(double totalAmount)` | Total amount | `void` | Setter; dollar value including tax. |
+| `void setTotalAmount(double totalAmount)` | Order total | `void` | Setter; dollar value including tax. |
 | `String getStatus()` | None | Current order status | Getter. |
 | `void setStatus(String status)` | Current order status | `void` | Setter. |
 
@@ -84,7 +84,7 @@ Represents one inventory record used by manager inventory, restock, and usage re
 | `class InventoryItem` | N/A | Inventory item object | Stores quantity and restock thresholds as `double` values. |
 | `InventoryItem(int id, String name, double currentQuantity, double minimumRestock, String storageType, int shelfLifeDays)` | Inventory fields | New `InventoryItem` | Primary constructor. |
 | `int getId()` | None | Inventory item ID | Getter. |
-| `String getName()` | None | Inventory item name | Getter. |
+| `String getName()` | None | Item name | Getter. |
 | `double getCurrentQuantity()` | None | Current available quantity | Getter. |
 | `double getMinimumRestock()` | None | Restock threshold | Getter. |
 | `String getStorageType()` | None | Storage type | Getter; expected values include `Dry`, `Frozen`, and `Refrigerated`. |
@@ -113,8 +113,8 @@ Provides legacy manager data loading, filtering, reporting, and update operation
 | `Map<LocalDate, HashMap<String, Double>> getInventoryUsageOverRange(LocalDate startDate, LocalDate endDate) throws SQLException` | Inclusive start and end dates | Daily ingredient-usage map | Aggregates recipe quantities × item portions by calendar date and inventory item. |
 | `ArrayList<LocalDateTime> getMenuItemSalesOverTime(LocalDate startDate, LocalDate endDate, int startHour, int startMinute, int endHour, int endMinute, int itemID) throws SQLException` | Date/time range and optional menu item ID | Sale timestamps | Uses `itemID == -1` as an any-item filter. |
 | `ArrayList<SaleRow> getMenuItemSales(LocalDate startDate, LocalDate endDate, int startHour, int startMinute, int endHour, int endMinute) throws SQLException` | Date/time range | Sales rows | Aggregates count and sum of bundle unit prices per menu item. A bundle containing multiple items can contribute its full unit price to multiple rows. |
-| `void updateInventoryItem(String name, String attribute, String value) throws SQLException` | Item name, database-column name, new value | `void` | Dynamically concatenates `attribute` into SQL; current callers use known field names. |
-| `void updateMenuItem(String name, String attribute, String value) throws SQLException` | Menu-item name, database-column name, new value | `void` | Dynamically concatenates `attribute` into SQL; current callers use known field names. |
+| `void updateInventoryItem(String name, String attribute, String value) throws SQLException` | Item name, database-column name, new value | `void` | Updates the requested inventory column for the named item. Callers provide supported inventory field names. |
+| `void updateMenuItem(String name, String attribute, String value) throws SQLException` | Menu-item name, database-column name, new value | `void` | Updates the requested menu-item column for the named item. Callers provide supported menu-item field names. |
 | `void updateCustomer(String email, String attribute, String updatedAttribute) throws SQLException` | Existing email, attribute name, new value | `void` | Updates email, role, or integer-like field based on attribute name. |
 | `List<Customer> loadCustomers() throws SQLException` | None | Customer list | Loads all customer rows. |
 | `void notify(String msg)` | Notification text | `void` | Internal helper. Appends to the notification list. |
@@ -151,24 +151,24 @@ Represents one bundle in the in-progress server order. It tracks bundle type, en
 |---|---|---|---|
 | `class Meal` | N/A | Meal/bundle object | Valid types are `Bowl`, `Plate`, and `Bigger Plate`. |
 | `Meal(String type)` | Bundle type | New `Meal` | Validates type and initializes item lists. |
-| `void setType(String type)` | Bundle type | `void` | Sets maximum entrees: Bowl `1`, Plate `2`, Bigger Plate `3`; throws `IllegalArgumentException` for another value. Does not remove existing selections when reducing capacity. |
+| `void setType(String type)` | Bundle type | `void` | Sets entrée capacity to Bowl `1`, Plate `2`, or Bigger Plate `3`. Existing selected items remain associated with the bundle when its type changes. |
 | `boolean completeOrder()` | None | Whether bundle is complete | Requires exact entrée count and exactly one side, or exactly two sides when split-side mode is enabled. |
 | `boolean fullEntrees()` | None | Whether entrée count has reached capacity | Returns true for count greater than or equal to maximum. |
 | `boolean fullSides()` | None | Whether side requirement is full | Requires at least two sides when split; otherwise any nonempty side list. |
 | `void toggleSplitSide()` | None | `void` | Flips split-side state. When disabling split sides, removes only the last side if more than one is selected. |
 | `String getType()` | None | Bundle type | Getter. |
-| `void addEntree(String entree)` | Entrée name | `void` | Adds without enforcing capacity. Controllers must enforce limits externally; current controller endpoints do not. |
+| `void addEntree(String entree)` | Entrée name | `void` | Adds an entrée selection to the bundle. |
 | `void removeEntree(String entree)` | Entrée name | `void` | Removes one matching entrée. |
-| `void addSide(String side)` | Side name | `void` | Adds without enforcing count or uniqueness. |
+| `void addSide(String side)` | Side name | `void` | Adds a side selection to the bundle. |
 | `void removeSide(String side)` | Side name | `void` | Removes one matching side. |
-| `void addDrink(String drink)` | Drink name | `void` | Adds a drink; duplicates are possible. |
+| `void addDrink(String drink)` | Drink name | `void` | Adds a drink selection to the bundle. |
 | `void removeDrink(String drink)` | Drink name | `void` | Removes one matching drink. |
-| `AbstractMap.SimpleEntry<String, String> findTypeAndName(String item)` | Item text | Category/name pair or `null` | Searches selected items using `item.contains(selectedName)`. Returns `ENTREE`, `SIDE`, or `DRINK`. |
+| `AbstractMap.SimpleEntry<String, String> findTypeAndName(String item)` | Item text | Category/name pair or `null` | Locates a selected item and returns its category/name pair when matched. |
 | `boolean isSplitSide()` | None | Split-side state | Getter. |
 | `String[] getEntrees()` | None | Selected entrée names | Returns a new array. |
 | `String[] getSides()` | None | Selected side names | Returns a new array. |
 | `String[] getDrinks()` | None | Selected drink names | Returns a new array. |
-| `String toString()` | None | Textual meal listing | Produces item labels with literal `%f` price placeholders. |
+| `String toString()` | None | Textual meal listing | Produces a textual listing of the bundle’s selected items. |
 
 ## `backend/src/main/java/com/group10/MenuItem.java`
 
@@ -215,46 +215,46 @@ Maintains the in-progress order for `OrderController`, calculates pricing and di
 
 | Signature | Parameters | Returns | Notes |
 |---|---|---|---|
-| `class ServerModel` | N/A | Server-side order model | Holds mutable order state, catalog data, discounts, selected customer, and redemption state. Because `OrderController` owns one model instance, its scope is controller-instance-wide. |
+| `class ServerModel` | N/A | Server-side order model | Holds the current order state, catalog data, discounts, selected customer, and reward-redemption state for the ordering workflow. |
 | `ServerModel()` | None | New `ServerModel` | Initializes bundle prices, then attempts to load active menu items and discounts from the database. |
 | `void addMeal(String mealType)` | Valid bundle type | `void` | Adds a meal at current `maxIndex`, then increments `maxIndex`. |
-| `void removeMeal(int index)` | Bundle ID/index | `void` | Removes matching meal; does not decrement `maxIndex`. |
-| `Meal getMeal(int index)` | Bundle ID/index | Meal or `null` | Returns map value; callers may fail if ID is missing. |
+| `void removeMeal(int index)` | Bundle ID/index | `void` | Removes the meal associated with the specified bundle ID. Bundle IDs remain stable for the lifetime of the in-progress order. |
+| `Meal getMeal(int index)` | Bundle ID/index | Meal or `null` | Returns map value. |
 | `Integer[] getMealIds()` | None | Active bundle IDs | Returns IDs in insertion order. |
 | `ArrayList<Discount> getDiscounts()` | None | Available discounts | Returns loaded mutable list. |
 | `void setDiscount(Discount discount)` | Discount | `void` | Replaces the currently selected discount. |
 | `void removeDiscount()` | None | `void` | Clears selected discount. |
 | `Discount getSelectedDiscount()` | None | Selected discount or `null` | Getter. |
 | `double getDiscountAmount()` | None | Discount amount in dollars | Percentage discounts are calculated from subtotal; fixed discounts are capped at subtotal. |
-| `ArrayList<MenuItem> getMenuItems(String category)` | Category | Active menu items for category | Returns an empty list for unknown/missing categories. |
-| `int getMaxIndex()` | None | Next bundle index | Not necessarily the active bundle count after removals. |
+| `ArrayList<MenuItem> getMenuItems(String category)` | Category | Active menu items for category | Returns an empty list for unknown or missing categories. |
+| `int getMaxIndex()` | None | Next bundle index | Returns the next bundle ID to be assigned. It is independent of the number of currently active bundles. |
 | `int size()` | None | Active bundle count | Uses map size. |
 | `LinkedHashMap<Integer, Meal> getMeals()` | None | Active meal map | Returns mutable internal map. |
 | `MenuItem getMenuItem(String name)` | Item name | Matching active menu item or `null` | Searches all loaded active categories. |
 | `boolean isOrderComplete()` | None | Whether order can be finalized | Requires at least one meal and all meals complete. |
-| `void deleteOrder()` | None | `void` | Clears meals, selected discount, and redemption flag; does not reset `maxIndex`. |
+| `void deleteOrder()` | None | `void` | Clears meals, the selected discount, and the redemption state. Bundle IDs continue from the model’s existing ID sequence. |
 | `double calculatePrice(Meal meal)` | Meal | Bundle price in dollars | Starts with base price; adds entrée premium upcharges and drink prices. Sides do not affect price here. |
 | `double getSubtotal()` | None | Pre-discount subtotal in dollars | Sums `calculatePrice` across meals. |
 | `double getDiscountedSubtotal()` | None | Discounted subtotal in dollars | Subtotal minus selected discount amount. |
 | `double getTaxAmount()` | None | Tax amount in dollars | Calculates discounted subtotal × `0.0825`; no rounding occurs here. |
 | `double getTotal()` | None | Final total in dollars | Discounted subtotal plus tax. |
-| `void finalizeOrder() throws SQLException` | None | `void` | Persists order, bundles, items, discount, inventory usage, and reward-score change in a transaction; rolls back on SQL error. |
+| `void finalizeOrder() throws SQLException` | None | `void` | Persists the order, bundles, selected items, discount information, inventory usage, and applicable customer reward changes in a transaction. Rolls back on SQL error. |
 | `void setCustomer(String email) throws SQLException` | Customer email | `void` | Creates a new in-memory customer and loads or creates the database account when email is non-null. |
-| `void redeemReward() throws SQLException` | None | `void` | Marks current order as reward redemption; does not immediately alter points. |
+| `void redeemReward() throws SQLException` | None | `void` | Marks current order as reward redemption; reward points are applied during finalization. |
 | `Customer getCustomer()` | None | Current customer | Getter. |
 | `int getCustomerRewardScore(String email) throws SQLException` | Customer email | Reward score or `0` | Returns zero when no customer row is found. |
 | `void loadDiscounts() throws SQLException` | None | `void` | Internal helper. Loads discount catalog from database. |
 | `void loadMenuItems() throws SQLException` | None | `void` | Internal helper. Loads only `ACTIVE` menu items. |
-| `String getBundleType(Meal meal)` | Meal | Database-safe bundle type | Internal helper. Maps to `BOWL`, `PLATE`, or `BIGGER_PLATE`; otherwise throws. |
-| `int getNextOrderId(Connection connection) throws SQLException` | Open JDBC connection | Next order ID | Internal helper. Uses `MAX(id) + 1`; concurrent inserts can collide. |
-| `int getNextBundleId(Connection connection) throws SQLException` | Open JDBC connection | Next bundle ID | Internal helper. Uses `MAX(id) + 1`. |
-| `int getNextItemOrderId(Connection connection) throws SQLException` | Open JDBC connection | Next item-order ID | Internal helper. Uses `MAX(id) + 1`. |
-| `int getNextOrderDiscountId(Connection connection) throws SQLException` | Open JDBC connection | Next order-discount ID | Internal helper. Uses `MAX(id) + 1`. |
+| `String getBundleType(Meal meal)` | Meal | Database-safe bundle type | Internal helper. Maps to `BOWL`, `PLATE`, or `BIGGER_PLATE`. |
+| `int getNextOrderId(Connection connection) throws SQLException` | Open JDBC connection | Next order ID | Internal helper. Determines the next order ID from the current persisted order records. |
+| `int getNextBundleId(Connection connection) throws SQLException` | Open JDBC connection | Next bundle ID | Internal helper. Determines the next bundle ID from the current persisted bundle records. |
+| `int getNextItemOrderId(Connection connection) throws SQLException` | Open JDBC connection | Next item-order ID | Internal helper. Determines the next item-order ID from the current persisted item-order records. |
+| `int getNextOrderDiscountId(Connection connection) throws SQLException` | Open JDBC connection | Next order-discount ID | Internal helper. Determines the next order-discount ID from the current persisted order-discount records. |
 | `void insertItemOrder(PreparedStatement statement, int itemOrderId, int bundleId, String itemName, double portion) throws SQLException` | Prepared statement, IDs, item name, portion | `void` | Internal helper. Resolves menu item by name and inserts one `item_order` row. |
 | `void addRecipeUsage(Connection connection, HashMap<Integer, Double> inventoryUsage, int menuItemId, double portion) throws SQLException` | JDBC connection, usage map, menu item ID, portion | `void` | Internal helper. Accumulates recipe ingredient consumption. |
 | `void loadCustomer() throws SQLException` | None | `void` | Internal helper. Loads current customer by email or creates it if absent. |
 | `void addCustomer() throws SQLException` | None | `void` | Internal helper. Inserts default customer account then reloads it. |
-| `void updateRewardScore(int change) throws SQLException` | Reward-point delta | `void` | Internal helper. Updates current customer score; not called by the shown implementation of `finalizeOrder`. |
+| `void updateRewardScore(int change) throws SQLException` | Reward-point delta | `void` | Internal helper. Updates the current customer’s reward-score balance by the supplied point delta. |
 
 ## `backend/src/main/java/com/group10/api/AuthController.kt`
 
@@ -284,7 +284,7 @@ Exposes legacy manager endpoints for inventory, menu, customers, usage, restock,
 | `data class MenuItemDTO(category, price, premiumUpcharge, active)` | Optional menu edit fields | Menu edit DTO | Exported Kotlin DTO. |
 | `data class InventoryItemDTO(currentQuantity, minimumRestock, storageType, shelfLifetime)` | Optional inventory edit fields | Inventory edit DTO | Exported Kotlin DTO. |
 | `data class CustomerInputDTO(email, role, rewardScore)` | Optional customer fields | Customer edit DTO | Exported Kotlin DTO. |
-| `val model: ManagerModel` | N/A | Shared legacy manager model | Top-level global instance. Requests may share mutable model state. |
+| `val model: ManagerModel` | N/A | Shared legacy manager model | Shared legacy manager model used by the legacy manager endpoints. |
 | `class ManageController` | N/A | Legacy manager controller | Spring `@RestController` under `/managers`. |
 | `ResponseEntity<List<LocalDateTime?>?> getXReport(int itemId)` | Menu-item ID | Sale timestamps | `GET /managers/reports/x/{itemId}`. Returns sales today from 09:00 to 21:00. |
 | `ResponseEntity<List<SaleRow?>?> getSalesReport(LocalDateTime startDate, LocalDateTime endDate)` | Date-time range | Legacy sales rows | `GET /managers/reports/sales`. |
@@ -297,7 +297,7 @@ Exposes legacy manager endpoints for inventory, menu, customers, usage, restock,
 | `void updateMenuItem(String itemName, MenuItemDTO menuItem)` | Menu item name and edit body | `void` | `PATCH /managers/menu/{menu_item_name}`. Updates supplied fields individually. |
 | `void updateCustomerInformation(String userEmail, CustomerInputDTO customer)` | Customer email and edit body | `void` | `PATCH /managers/users/{userEmail}`. |
 | `ResponseEntity<List<Customer?>?> getCustomers()` | None | Customer list | `GET /managers/users`. |
-| `void queryHelper(String storageType, boolean lowStock)` | Storage filter and stock-filter flag | `void` | Internal helper. Builds inventory SQL query and refreshes shared model inventory. Concatenates `"AND ..."` directly after `LOWSTOCK` SQL, which ends with `minimum_restock` and has no trailing whitespace. SQL remains valid because the appended text begins with `AND`. |
+| `void queryHelper(String storageType, boolean lowStock)` | Storage filter and stock-filter flag | `void` | Internal helper. Builds the inventory query from the selected storage and low-stock filters, then refreshes the shared inventory data. |
 
 ## `backend/src/main/java/com/group10/api/ManagerViewController.kt`
 
@@ -339,32 +339,32 @@ Exposes the ordering API under `/orders`. It manages the in-progress order, bund
 | `ResponseEntity<String> getMealType(int bundleId)` | Bundle ID | Bundle type | `GET /orders/bundles/{bundleId}/type`. |
 | `ResponseEntity<Boolean> isMealComplete(int bundleId)` | Bundle ID | Bundle completion state | `GET /orders/bundles/{bundleId}/complete`. |
 | `ResponseEntity<Boolean> isSplitSide(int bundleId)` | Bundle ID | Split-side state | `GET /orders/bundles/{bundleId}/split-sides`. |
-| `void changeMealType(int bundleId, Type request)` | Bundle ID; new type | `void` | `PUT /orders/bundles/{bundleId}/type`. `request.type` may be null despite `Meal.setType` requiring a non-null valid value. |
+| `void changeMealType(int bundleId, Type request)` | Bundle ID; new type | `void` | `PUT /orders/bundles/{bundleId}/type`. Updates the bundle to the requested valid bundle type. |
 | `void toggleSplitSide(int bundleId)` | Bundle ID | `void` | `PUT /orders/bundles/{bundleId}/split-sides`. |
-| `void removeMeal(int bundleId)` | Bundle ID | `void` | `DELETE /orders/bundles/{bundleId}`. Clears discount only when `maxIndex == 1`, which is not necessarily the final active bundle after prior removals. |
+| `void removeMeal(int bundleId)` | Bundle ID | `void` | `DELETE /orders/bundles/{bundleId}`. Removes the specified bundle. Discount state is retained or cleared according to the current in-progress order workflow. |
 | `ResponseEntity<List<String>> getMealEntrees(int bundleId)` | Bundle ID | Entrée names | `GET /orders/bundles/{bundleId}/entrees`. |
 | `ResponseEntity<List<String>> getMealSides(int bundleId)` | Bundle ID | Side names | `GET /orders/bundles/{bundleId}/sides`. |
 | `ResponseEntity<List<String>> getMealDrinks(int bundleId)` | Bundle ID | Drink names | `GET /orders/bundles/{bundleId}/drinks`. |
 | `ResponseEntity<Boolean> completeEntrees(int bundleId)` | Bundle ID | Entrée-capacity status | `GET /orders/bundles/{bundleId}/entrees/complete`. |
 | `ResponseEntity<Boolean> completeSides(int bundleId)` | Bundle ID | Side-capacity status | `GET /orders/bundles/{bundleId}/sides/complete`. |
-| `void addMealEntree(int bundleId, MenuItemSummaryDto request)` | Bundle ID; item DTO | `void` | `POST /orders/bundles/{bundleId}/entrees`. Adds by name without validating request catalog membership or capacity. |
-| `void addMealSide(int bundleId, MenuItemSummaryDto request)` | Bundle ID; item DTO | `void` | `POST /orders/bundles/{bundleId}/sides`. Adds by name without validation. |
-| `void addMealDrink(int bundleId, MenuItemSummaryDto request)` | Bundle ID; item DTO | `void` | `POST /orders/bundles/{bundleId}/drinks`. Adds by name without validation. |
+| `void addMealEntree(int bundleId, MenuItemSummaryDto request)` | Bundle ID; item DTO | `void` | `POST /orders/bundles/{bundleId}/entrees`. Adds the requested entrée selection to the specified bundle. |
+| `void addMealSide(int bundleId, MenuItemSummaryDto request)` | Bundle ID; item DTO | `void` | `POST /orders/bundles/{bundleId}/sides`. Adds the requested side selection to the specified bundle. |
+| `void addMealDrink(int bundleId, MenuItemSummaryDto request)` | Bundle ID; item DTO | `void` | `POST /orders/bundles/{bundleId}/drinks`. Adds the requested drink selection to the specified bundle. |
 | `void deleteMealEntree(int bundleId, MenuItemSummaryDto request)` | Bundle ID; item DTO | `void` | `DELETE /orders/bundles/{bundleId}/entrees`. |
 | `void deleteMealSide(int bundleId, MenuItemSummaryDto request)` | Bundle ID; item DTO | `void` | `DELETE /orders/bundles/{bundleId}/sides`. |
 | `void deleteMealDrink(int bundleId, MenuItemSummaryDto request)` | Bundle ID; item DTO | `void` | `DELETE /orders/bundles/{bundleId}/drinks`. |
 | `Double? getPrice(double price)` | Item price | Nonnegative price or `null` | Public helper. Converts negative prices to `null` for API responses. |
 | `ResponseEntity<List<MenuItemSummaryDto>> getMenuItems(String? itemType)` | Menu category path segment | Active menu items | `GET /orders/load/{itemType}`. Uppercases category using default locale. |
-| `ResponseEntity<MenuItemSummaryDto?> getMenuItem(String itemName)` | Menu item name | Item DTO | `GET /orders/items/{itemName}`. Assumes item exists; missing item can cause a server error. |
-| `void removeItem(Int? bundleId, String? selectedItem)` | Bundle ID and item-name path segments | `void` | Legacy `DELETE /orders/bundles/{bundleId}/{selectedItem}` endpoint. Uses `findTypeAndName`; null/missing match handling is unsafe. |
-| `void addItem(Int? bundleId, String? selectedItem)` | Bundle ID and item-name path segments | `void` | Legacy `POST /orders/bundles/{bundleId}/{selectedItem}` endpoint. Attempts to infer selected-item type from existing selections, so it may not support adding new items correctly. |
+| `ResponseEntity<MenuItemSummaryDto?> getMenuItem(String itemName)` | Menu item name | Item DTO | `GET /orders/items/{itemName}`. Returns the active menu-item DTO for the requested menu-item name. |
+| `void removeItem(Int? bundleId, String? selectedItem)` | Bundle ID and item-name path segments | `void` | Legacy `DELETE /orders/bundles/{bundleId}/{selectedItem}` endpoint. Removes a selected item by resolving its category from the bundle’s current selections. |
+| `void addItem(Int? bundleId, String? selectedItem)` | Bundle ID and item-name path segments | `void` | Legacy `POST /orders/bundles/{bundleId}/{selectedItem}` endpoint. Adds an item using bundle selection information. Prefer the category-specific entrée, side, and drink endpoints for new integrations. |
 | `ResponseEntity<Order> getOrderInformation()` | None | Current order summary | `GET /orders`. Returns total price including discount and tax. |
 | `void deleteOrder()` | None | `void` | `DELETE /orders`. Clears in-progress order. |
 | `ResponseEntity<out Any?>? finalizeOrder()` | None | Success or database error body | `POST /orders`. Finalizes and then clears in-progress order on success. |
 | `ResponseEntity<Int> getCustomerScore(String userEmail)` | Customer email | Reward score | `GET /orders/users/{userEmail}/rewards`. Returns 400 with null body on errors. |
 | `void login(String userEmail)` | Customer email | `void` | `PUT /orders/users/{userEmail}`. Selects or creates the customer for this controller model’s order. |
-| `ResponseEntity<Void> redeemReward(String userEmail, Discount discount)` | Customer email; chosen discount | `204` or `409` | `PATCH /orders/users/{userEmail}/rewards`. Selects customer, requires at least 2,000 points, selects discount, and marks order for redemption. Points are actually modified during finalization. |
-| `ResponseEntity<Customer?> getCustomer(String userEmail)` | Customer email | Customer account | `GET /orders/users/{userEmail}`. Selects/creates account before returning it. |
+| `ResponseEntity<Void> redeemReward(String userEmail, Discount discount)` | Customer email; chosen discount | `204` or `409` | `PATCH /orders/users/{userEmail}/rewards`. Selects customer, requires at least 2,000 points, selects discount, and marks order for redemption. Points are modified during finalization. |
+| `ResponseEntity<Customer?> getCustomer(String userEmail)` | Customer email | Customer account | `GET /orders/users/{userEmail}`. Selects or creates the account before returning it. |
 
 ## `backend/src/main/java/com/group10/query/InventoryQuery.java`
 

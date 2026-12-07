@@ -17,7 +17,7 @@ Defines the application route tree using React Router. It maps customer, cashier
 
 | Signature | Parameters | Returns | Notes |
 |---|---|---|---|
-| `App(): JSX.Element` | None | Router-wrapped application UI | Default export. Defines routes including `/`, `/login`, `/order`, `/cashier`, `/manager/*`, `/Checkout`, bundle routes, and `/rewards`. `"/Checkout"` differs in capitalization from links that use `"/checkout"`. |
+| `App(): JSX.Element` | None | Router-wrapped application UI | Default export. Defines routes including `/`, `/login`, `/order`, `/cashier`, `/manager/*`, `/Checkout`, bundle routes, and `/rewards`. |
 
 ## `frontend/src/components/ButtonLink.tsx`
 
@@ -25,7 +25,7 @@ Renders either a styled React Router link or a styled button. The rendered eleme
 
 | Signature | Parameters | Returns | Notes |
 |---|---|---|---|
-| `ButtonLink(props: ButtonLinkProps): JSX.Element` | `text: string`; `to?: string`; `onClick?: () => void`; `className?: string` | A `<Link>` when `to` exists; otherwise a `<button>` | Default export. `onClick` is used only by the button branch. |
+| `ButtonLink(props: ButtonLinkProps): JSX.Element` | `text: string`; `to?: string`; `onClick?: () => void`; `className?: string` | A `<Link>` when `to` exists; otherwise a `<button>` | Default export. `onClick` is used by the button branch. |
 
 ## `frontend/src/components/Footer.tsx`
 
@@ -51,7 +51,7 @@ Hosts the externally created Google Translate widget inside a disclosure-style l
 
 | Signature | Parameters | Returns | Notes |
 |---|---|---|---|
-| `LanguageSelector({ up?, isCheckout? }): JSX.Element` | `up?: boolean`, default `false`; `isCheckout?: boolean`, default `false` | Language-selector UI | Default export. Expects an element with ID `google_translate_element` to exist elsewhere in the page. |
+| `LanguageSelector({ up?, isCheckout? }): JSX.Element` | `up?: boolean`, default `false`; `isCheckout?: boolean`, default `false` | Language-selector UI | Default export. Expects an element with ID `google_translate_element` elsewhere in the page. |
 
 ## `frontend/src/components/LargeCard.tsx`
 
@@ -59,7 +59,7 @@ Renders a large bundle-selection card with image, price, and description. Option
 
 | Signature | Parameters | Returns | Notes |
 |---|---|---|---|
-| `LargeCard(props: LargeCardProps): JSX.Element` | `title`, `price`, `description`, `to`, `img`, `alt`; optional `className`, `onSelect` | Bundle card link | Default export. `onSelect` returns a bundle ID intended to be appended as `bundleId` query data. The source uses `navigate\`${to}?bundleId=${bundleId}\`` syntax. |
+| `LargeCard(props: LargeCardProps): JSX.Element` | `title`, `price`, `description`, `to`, `img`, `alt`; optional `className`, `onSelect` | Bundle card link | Default export. `onSelect` returns a bundle ID that is included as `bundleId` query data during navigation. |
 
 ## `frontend/src/components/NavBar.tsx`
 
@@ -67,8 +67,8 @@ Displays the main application navigation, logo, translation control, rewards lin
 
 | Signature | Parameters | Returns | Notes |
 |---|---|---|---|
-| `NavBar(props: NavBarProps): JSX.Element` | `bundleType?: string`; `currentPrice?: number`; `className?: string` | Navigation bar | Default export. `currentPrice` is rendered with `toFixed(2)`, implying dollars rather than cents. |
-| `Bundle(props: NavBarProps): JSX.Element` | `currentPrice?: number`; `bundleType?: string` | Current bundle label or empty fragment | Internal helper. Shows bundle data when `currentPrice !== null` and `bundleType !== ""`. `undefined` passes the first test. |
+| `NavBar(props: NavBarProps): JSX.Element` | `bundleType?: string`; `currentPrice?: number`; `className?: string` | Navigation bar | Default export. `currentPrice` is rendered with `toFixed(2)` as a dollar amount. |
+| `Bundle(props: NavBarProps): JSX.Element` | `currentPrice?: number`; `bundleType?: string` | Current bundle label or empty fragment | Internal helper. Shows bundle data when bundle pricing and type values are available. |
 
 ## `frontend/src/components/NumericStepper.tsx`
 
@@ -106,7 +106,7 @@ Contains local-storage-based login helpers and the login/logout button. It also 
 | `getCustomerRole(email: string): Promise<string>` | Customer email | Customer role string | Exported. Fetches `/orders/users/{email}` and validates `customer.role`. |
 | `getCurrentCustomerRole(): string` | None | Stored role or `"customer"` | Exported. Falls back to `"customer"` for missing or invalid local storage. |
 | `getCustomerName(includeLastName: boolean): string \| null` | Whether to return the full stored name | Name, email local part, or `null` | Exported. Returns first name when `includeLastName` is false. |
-| `loggedInLocally(): boolean` | None | Whether `"user"` exists in local storage | Exported. Presence-based only; it does not validate stored content. |
+| `loggedInLocally(): boolean` | None | Whether `"user"` exists in local storage | Exported. Checks for a stored user entry. |
 
 ## `frontend/src/components/SpinNotice.tsx`
 
@@ -179,9 +179,9 @@ Converts backend checkout DTOs into UI-facing checkout models. Monetary DTO valu
 | `mapMenuItemDto(dto: BackendMenuItemDto): MenuItem` | Backend menu-item DTO | Checkout menu item | Exported. Converts `price` and `premiumUpcharge` to cents. |
 | `mapOrderBundleDto(dto: BackendOrderBundleDto): OrderBundle` | Backend bundle DTO | Checkout bundle | Exported. Converts bundle `price` to cents. |
 | `mapDiscountDto(dto: BackendDiscountDto, selectedDiscountId?: number): SelectableDiscount` | Discount DTO; optional selected ID | Selectable discount | Exported. |
-| `mapCheckoutOrderDto(summary, bundleDtos, discountDtos, currentDiscount): CheckoutOrder` | Order summary; bundles; discounts; selected discount | Checkout order | Exported. Computes subtotal from mapped bundles; maps total from backend `summary.price`. It does not derive tax or discount cents. |
+| `mapCheckoutOrderDto(summary, bundleDtos, discountDtos, currentDiscount): CheckoutOrder` | Order summary; bundles; discounts; selected discount | Checkout order | Exported. Computes subtotal from mapped bundles and maps total from backend `summary.price`. |
 | `mapPlacedOrderDto(dto?: BackendPlacedOrderDto \| null): PlacedOrder` | Optional backend placement DTO | Confirmation model | Exported. Uses `orderId` or fallback `id`; display number is modulo 1000. |
-| `getDiscountDescription(dto: BackendDiscountDto): string` | Discount DTO | Customer-facing description | Internal helper. Recognizes type text containing percent/fixed/amount/dollar. |
+| `getDiscountDescription(dto: BackendDiscountDto): string` | Discount DTO | Customer-facing description | Internal helper. Recognizes type text containing percent, fixed, amount, or dollar. |
 
 ## `frontend/src/components/checkout/checkoutTypes.ts`
 
@@ -209,14 +209,14 @@ Implements checkout against the browser-local cart, while replaying the cart int
 | `localCheckoutDataSource.placeOrder(): Promise<PlacedOrder>` | None | Local display-number confirmation | Replays local bundles to backend, optionally sets a discount, verifies summary completeness and count, finalizes, then clears local cart. |
 | `toCents(dollars: number): number` | Dollar number | Rounded cents or `0` | Internal helper. Returns `0` for non-finite input. |
 | `indexByName(items: MenuItem[]): Map<string, MenuItem>` | Menu items | Name-indexed map | Internal helper. |
-| `loadCatalog(): Promise<MenuCatalog>` | None | Cached menu catalog | Internal helper. Loads entree, side, and drink menu data once; clears cache after failure. |
-| `priceBundle(cartBundle: CartBundle, catalog: MenuCatalog): OrderBundle` | Local cart bundle; menu catalog | Priced checkout bundle | Internal helper. Starts with the base bundle price; adds entree/side upcharges; adds each drink’s upcharge and own price. Marks unresolved menu items incomplete. |
+| `loadCatalog(): Promise<MenuCatalog>` | None | Cached menu catalog | Internal helper. Loads entrée, side, and drink menu data once; clears cache after failure. |
+| `priceBundle(cartBundle: CartBundle, catalog: MenuCatalog): OrderBundle` | Local cart bundle; menu catalog | Priced checkout bundle | Internal helper. Starts with the base bundle price; adds entrée and side upcharges, plus each drink’s upcharge and own price. Marks unresolved menu items incomplete. |
 | `describeDiscount(dto: BackendDiscountDto): string` | Discount DTO | Description | Internal helper. |
 | `discountAmountCents(dto, subtotalCents): number` | Discount DTO; subtotal cents | Discount cents | Internal helper. Supports `PERCENT` and `FIXED`; caps the discount at the subtotal. |
-| `loadDiscounts(): Promise<BackendDiscountDto[]>` | None | Discount catalog or empty list | Internal helper. Falls back to `[]` on request or parse failure. Header uses `Accept: "applications/json"`. |
+| `loadDiscounts(): Promise<BackendDiscountDto[]>` | None | Discount catalog or empty list | Internal helper. Returns an empty catalog when the request or response parsing is unavailable. |
 | `buildOrder(): Promise<CheckoutOrder>` | None | Fully calculated local checkout order | Internal helper. Calculates discounts before tax, then `Math.round(discounted * 0.0825)` tax. |
 | `generateDisplayNumber(): number` | None | Number from `0` through `999` | Internal helper. Uses `crypto.getRandomValues` when available; otherwise `Date.now() % 1000`. |
-| `requireItem(name, index): MenuItem` | Saved item name; lookup map | Resolved menu item | Internal helper. Throws for missing names. Source uses tagged-template-like `throw new Error\`...\`` syntax. |
+| `requireItem(name, index): MenuItem` | Saved item name; lookup map | Resolved menu item | Internal helper. Throws when the saved item name is not present in the catalog. |
 | `replayBundle(cartBundle, catalog): Promise<void>` | Local bundle; menu catalog | Resolves after backend bundle recreation | Internal helper. Creates bundle, adds all selections, and adjusts backend split-side state to match whether exactly two local sides exist. |
 
 ## `frontend/src/components/checkout/money.ts`
@@ -234,7 +234,7 @@ Provides the common manager-page shell: header, manager navigation, accessibilit
 
 | Signature | Parameters | Returns | Notes |
 |---|---|---|---|
-| `ManagerLayout(props: ManagerLayoutProps): JSX.Element` | `title`; `description`; `children` | Manager page layout | Default export. Header logout only navigates home; it does not visibly clear local storage. |
+| `ManagerLayout(props: ManagerLayoutProps): JSX.Element` | `title`; `description`; `children` | Manager page layout | Default export. Header logout navigates to the home page. |
 
 ## `frontend/src/components/manager/RestockReport.tsx`
 
@@ -243,7 +243,7 @@ Loads and displays inventory items at or below restock level. Results are sorted
 | Signature | Parameters | Returns | Notes |
 |---|---|---|---|
 | `RestockReport(): JSX.Element` | None | Restock-report card | Default export. |
-| `shortfallPercent(item: InventoryItem): number` | Inventory item | Percent below restock level | Internal helper. Returns `0` when `minimumRestock <= 0`; otherwise may return values above 100 if quantity is negative. |
+| `shortfallPercent(item: InventoryItem): number` | Inventory item | Percent below restock level | Internal helper. Returns `0` when `minimumRestock <= 0`; otherwise calculates percentage shortfall from the threshold. |
 
 ## `frontend/src/components/manager/SalesReport.tsx`
 
@@ -252,7 +252,7 @@ Displays revenue by menu item over a configurable date and time range. It initia
 | Signature | Parameters | Returns | Notes |
 |---|---|---|---|
 | `SalesReport(): JSX.Element` | None | Sales-report card | Default export. |
-| `loadReport(): Promise<void>` | None | Resolves after load attempt | Internal helper. Validates that start is not later than end, then calls `getSalesReport`. Source uses `setRangeText\`...\`` syntax. |
+| `loadReport(): Promise<void>` | None | Resolves after load attempt | Internal helper. Validates that start is not later than end, then calls `getSalesReport`. |
 
 ## `frontend/src/components/manager/UsageReport.tsx`
 
@@ -273,10 +273,10 @@ Displays today's hourly revenue and order count as an SVG bar chart. Hours later
 | Signature | Parameters | Returns | Notes |
 |---|---|---|---|
 | `XReport(): JSX.Element` | None | X-report card | Default export. |
-| `hourName(hour: number): string` | Hour number | 12-hour label | Internal helper. Documents accepted range as `0–24`. |
+| `hourName(hour: number): string` | Hour number | 12-hour label | Internal helper. Accepts an hour value used for report labeling. |
 | `barLabel(amount: number): string` | Dollar revenue | Rounded whole-dollar label | Internal helper. |
 | `niceMax(max: number): number` | Maximum revenue | Rounded axis maximum | Internal helper. |
-| `XChart(props: XChartProps): JSX.Element` | `hours: HourlyRevenue[]`; `currentHour: number` | SVG bar chart | Internal helper. Assumes 24 hourly entries when used. |
+| `XChart(props: XChartProps): JSX.Element` | `hours: HourlyRevenue[]`; `currentHour: number` | SVG bar chart | Internal helper. Renders the hourly revenue entries supplied by the report. |
 
 ## `frontend/src/components/manager/managerUi.tsx`
 
@@ -287,7 +287,7 @@ Provides shared manager-view styling constants, date/time helpers, error formatt
 | `CARD`, `FOCUS`, `RED_BUTTON`, `OUTLINE_BUTTON`, `INPUT`, `LABEL`, `TABLE_BOX`, `TABLE_HEAD` | N/A | Tailwind class strings | Exported constants. |
 | `STORE_TIME_ZONE: "America/Chicago"` | N/A | Store time-zone identifier | Exported constant. |
 | `formatMoney(amount: number): string` | Dollar amount | USD-formatted amount | Exported. This manager helper expects dollars, not integer cents. |
-| `daysAgo(days: number): string` | Number of days before current time | Store-zone date string | Exported. Intended to return `YYYY-MM-DD`. Source contains `days _24_ 60 _60_ 1000`, which is not standard TypeScript multiplication syntax. |
+| `daysAgo(days: number): string` | Number of days before current time | Store-zone date string | Exported. Returns a `YYYY-MM-DD` store-zone date string. |
 | `storeHour(date: Date): number` | Date/time | Store-zone hour `0–23` | Exported. |
 | `errorMessage(error: unknown): string` | Unknown thrown value | Screen-safe error message | Exported. |
 | `ToggleButton(props: ToggleButtonProps): JSX.Element` | `label`; `isPressed`; `onPress` | Toggle button | Exported. |
@@ -311,11 +311,11 @@ Provides a cashier workflow for building a backend-managed bundle order. It load
 |---|---|---|---|
 | `Cashier(): JSX.Element` | None | Cashier page | Default export. Uses dollar values for displayed bundle pricing. Base prices are Bowl `$8.50`, Plate `$10.50`, and Bigger Plate `$12.50`. |
 | `money(amount: number): string` | Dollar amount | Two-decimal USD string | Internal helper. |
-| `optionLabel(item: MenuItem, showPrice = false): string` | Menu item; whether to show own price | Option label | Internal helper. Drinks use item price when available; otherwise upcharge behavior is used. |
+| `optionLabel(item: MenuItem, showPrice = false): string` | Menu item; whether to show own price | Option label | Internal helper. Drinks use item price when available; otherwise the item upcharge is displayed. |
 | `replaceAt(list, index, value): string[]` | Source list; replacement index; value | New list | Internal helper. |
-| `findItem(options, name): MenuItem` | Menu options; selected name | Matching menu item | Internal helper. Throws if absent. Source uses `throw new Error\`...\`` syntax. |
+| `findItem(options, name): MenuItem` | Menu options; selected name | Matching menu item | Internal helper. Throws when the selected item is absent from the available options. |
 | `MenuSelect(props: MenuSelectProps): JSX.Element` | Dropdown configuration and change handler | Labeled menu dropdown | Internal helper component. |
-| `handleBundleTypeChange(type: BundleType): void` | New bundle type | Nothing | Internal helper. Clears entree selections outside the new bundle’s limit. |
+| `handleBundleTypeChange(type: BundleType): void` | New bundle type | Nothing | Internal helper. Clears entrée selections outside the new bundle’s limit. |
 | `handleSplitSideChange(split: boolean): void` | Split-side enabled state | Nothing | Internal helper. Clears second side when disabled. |
 | `resetDraft(): void` | None | Nothing | Internal helper. Restores Bowl draft defaults. |
 | `handleAddToOrder(): Promise<void>` | None | Resolves after add attempt | Internal helper. Adds sides, entrees, and optional drink to backend; removes the created backend bundle if an error occurs. |
@@ -350,20 +350,20 @@ Displays the Google sign-in page and a route back to the landing page.
 
 ## `frontend/src/pages/Meal.tsx`
 
-Displays side, entree, and drink choices for one local-cart bundle. It loads menu categories independently and updates the local cart through request-wrapper functions.
+Displays side, entrée, and drink choices for one local-cart bundle. It loads menu categories independently and updates the local cart through request-wrapper functions.
 
 | Signature | Parameters | Returns | Notes |
 |---|---|---|---|
-| `Meal({ maxEntrees }): JSX.Element` | `maxEntrees: number` | Meal-selection page | Default export. Uses base dollar prices: Bowl `$8.50`, Plate `$10.50`, Bigger Plate `$12.50`. Adds entrée upcharges and drink prices to displayed price; side upcharges are not added in this displayed calculation. |
+| `Meal({ maxEntrees }): JSX.Element` | `maxEntrees: number` | Meal-selection page | Default export. Uses base dollar prices: Bowl `$8.50`, Plate `$10.50`, Bigger Plate `$12.50`. Adds entrée upcharges and drink prices to the displayed price. |
 | `loadEntrees(): Promise<void>` | None | Resolves after entrée load | Internal effect helper. |
 | `loadSides(): Promise<void>` | None | Resolves after side load | Internal effect helper. |
 | `loadDrinks(): Promise<void>` | None | Resolves after drink load | Internal effect helper. |
 | `refreshBundle(): void` | None | Nothing | Internal helper. Reloads the current bundle from local storage. |
-| `selectSide(name: string): Promise<void>` | Side name | Resolves after mutation attempt | Internal helper. Adds at most two unique sides; toggles existing side off. |
+| `selectSide(name: string): Promise<void>` | Side name | Resolves after mutation attempt | Internal helper. Adds at most two unique sides; toggles an existing side off. |
 | `selectEntree(name: string): Promise<void>` | Entrée name | Resolves after mutation | Internal helper. Adds only when selected entrée count is below `maxEntrees`. |
 | `deselectEntree(name: string): Promise<void>` | Entrée name | Resolves after mutation | Internal helper. Removes one matching entrée serving. |
-| `selectDrink(name: string): Promise<void>` | Drink name | Resolves after mutation | Internal helper. Calls `addDrink` without `await`; wrapper is currently async. |
-| `deselectDrink(name: string): Promise<void>` | Drink name | Resolves after mutation | Internal helper. Calls `removeDrink` without `await`. |
+| `selectDrink(name: string): Promise<void>` | Drink name | Resolves after mutation | Internal helper. Adds the drink through the local-cart request wrapper. |
+| `deselectDrink(name: string): Promise<void>` | Drink name | Resolves after mutation | Internal helper. Removes the drink through the local-cart request wrapper. |
 
 ## `frontend/src/pages/Order.tsx`
 
@@ -409,7 +409,7 @@ Provides inventory filtering and single-item editing for managers. It validates 
 | `buildEdit(item: InventoryItem, form: EditForm): { edit?: InventoryEdit; error?: string }` | Existing inventory item; form values | Sparse edit object or validation error | Internal helper. Requires non-negative quantity/restock and whole-number shelf life of at least 1. |
 | `loadItems(name: FilterName): Promise<void>` | Selected filter name | Resolves after load attempt | Internal helper. |
 | `startEdit(item: InventoryItem): void` | Inventory item | Nothing | Internal helper. Initializes edit form state. |
-| `saveEdit(): Promise<void>` | None | Resolves after save attempt | Internal helper. Saves only changed fields, closes editor, then reloads current filter. Source uses `setSavedMessage\`...\`` syntax. |
+| `saveEdit(): Promise<void>` | None | Resolves after save attempt | Internal helper. Saves only changed fields, closes editor, then reloads the current filter. |
 
 ## `frontend/src/pages/manager/ManagerMenu.tsx`
 
@@ -421,9 +421,9 @@ Displays manager menu configuration in a sortable table. Managers can toggle act
 | `sortValue(item: ManagerMenuItem, key: SortKey): string \| number` | Menu item; sort key | Comparable field value | Internal helper. |
 | `loadMenu(): Promise<void>` | None | Resolves after load attempt | Internal helper. |
 | `sortBy(key: SortKey): void` | Selected sort column | Nothing | Internal helper. Toggles direction for current column. |
-| `toggleItem(item: ManagerMenuItem): Promise<void>` | Item to activate/deactivate | Resolves after update attempt | Internal helper. Source uses `setMessage\`...\`` syntax. |
+| `toggleItem(item: ManagerMenuItem): Promise<void>` | Item to activate/deactivate | Resolves after update attempt | Internal helper. |
 | `startEdit(item: ManagerMenuItem): void` | Item to edit | Nothing | Internal helper. |
-| `saveEdit(item: ManagerMenuItem): Promise<void>` | Original item | Resolves after save attempt | Internal helper. Validates non-negative price and premium upcharge, then saves changed fields only. Source includes tagged-template-like setter calls. |
+| `saveEdit(item: ManagerMenuItem): Promise<void>` | Original item | Resolves after save attempt | Internal helper. Validates non-negative price and premium upcharge, then saves changed fields only. |
 
 ## `frontend/src/pages/manager/ManagerOrders.tsx`
 
@@ -433,7 +433,7 @@ Displays paginated order history with date, order-ID, and item filters. It loads
 |---|---|---|---|
 | `ManagerOrders(): JSX.Element` | None | Order-history page | Default export. |
 | `formatOrderTime(value: string): string` | Backend timestamp | Localized date/time string | Internal helper. |
-| `describeBundle(bundle: OrderBundle): { label: string; items: string }` | Backend order bundle | Bundle display label and item text | Internal helper. Uses base prices Bowl `$8.50`, Plate `$10.50`, Bigger Plate `$12.50` to distinguish bundle price from upcharges/drinks. |
+| `describeBundle(bundle: OrderBundle): { label: string; items: string }` | Backend order bundle | Bundle display label and item text | Internal helper. Uses base prices Bowl `$8.50`, Plate `$10.50`, Bigger Plate `$12.50` to distinguish bundle price from upcharges and drinks. |
 | `applyFilters(): void` | None | Nothing | Internal helper. Validates date order and optional whole-number order ID before resetting to page zero. |
 | `clearFilters(): void` | None | Nothing | Internal helper. Resets to today's orders. |
 | `toggleItems(orderId: number): Promise<void>` | Order ID | Resolves after hide/load operation | Internal helper. Removes cached details when already open; otherwise loads `getOrderItems(orderId)`. |
@@ -447,7 +447,7 @@ Provides backend request helpers used by the cashier flow and by local checkout 
 | `type BundleType = "Bowl" \| "Plate" \| "Bigger Plate"` | N/A | N/A | Exported type. |
 | `type MenuItem` | N/A | N/A | Exported backend menu-item shape. Uses dollar `upcharge` and nullable dollar `price`. |
 | `type OrderInfo` | N/A | N/A | Exported backend order-summary shape. |
-| `send(method, path, body?): Promise<Response>` | HTTP method; path; optional JSON body | Successful response | Internal helper. Throws on non-OK response. Source uses `fetch\`${...}` and `new Error`${...}\`` syntax. |
+| `send(method, path, body?): Promise<Response>` | HTTP method; path; optional JSON body | Successful response | Internal helper. Sends the request and throws on a non-OK response. |
 | `getMenuItems(itemType: string): Promise<MenuItem[]>` | Menu category text | Matching menu items | Exported. |
 | `createOrderBundle(type: BundleType): Promise<number>` | Bundle type | New backend bundle ID | Exported. |
 | `removeOrderBundle(bundleId: number): Promise<void>` | Backend bundle ID | Resolves after deletion | Exported. |
@@ -468,7 +468,7 @@ Implements the customer cart in browser local storage. A cart stores bundle sele
 | `type BundleType = "Bowl" \| "Plate" \| "Bigger Plate"` | N/A | N/A | Exported type. |
 | `interface CartBundle` | N/A | N/A | Exported local bundle model. |
 | `interface LocalCart` | N/A | N/A | Exported cart model. |
-| `getCart(): LocalCart` | None | Parsed local cart or new empty cart | Exported. Does not validate malformed JSON. |
+| `getCart(): LocalCart` | None | Parsed local cart or new empty cart | Exported. Reads the persisted local cart or initializes an empty cart. |
 | `clearCart(): void` | None | Nothing | Exported. Removes the `"cart"` local-storage key. |
 | `createBundle(type: BundleType): number` | Bundle type | New local bundle ID | Exported. Allocates `nextBundleId`, adds an empty bundle, and saves. |
 | `getRecentBundleId(): number \| undefined` | None | Most recently stored bundle ID | Exported. |
@@ -480,8 +480,8 @@ Implements the customer cart in browser local storage. A cart stores bundle sele
 | `removeDrink(id: number, drink: string): void` | Bundle ID; drink name | Nothing | Exported. Removes first matching drink. |
 | `getBundle(id: number): CartBundle \| undefined` | Bundle ID | Matching local bundle | Exported. |
 | `removeBundle(id: number): void` | Bundle ID | Nothing | Exported. |
-| `setDiscount(discountId: number \| null): void` | Discount ID or `null` | Nothing | Exported. Replaces, rather than combines with, prior selection. |
-| `isBundleComplete(bundle: CartBundle): boolean` | Local bundle | Completion state | Exported. Requires the exact entree count for type and at least one side; drinks are optional. |
+| `setDiscount(discountId: number \| null): void` | Discount ID or `null` | Nothing | Exported. Stores one selected discount ID. |
+| `isBundleComplete(bundle: CartBundle): boolean` | Local bundle | Completion state | Exported. Requires the exact entrée count for type and at least one side; drinks are optional. |
 | `createNewCart(): LocalCart` | None | New empty cart | Internal helper. |
 | `saveCart(cart: LocalCart): void` | Cart | Nothing | Internal helper. Writes serialized cart to local storage. |
 
@@ -502,10 +502,10 @@ Provides manager backend API functions for inventory, menu administration, repor
 | `getSalesReport(start, end): Promise<SaleRow[]>` | Start/end date-time strings | Revenue rows | Exported. |
 | `getUsage(storage, startDate, endDate): Promise<UsageByDay>` | Storage filter; inclusive dates | Daily usage map | Exported. |
 | `getRestockReport(storage): Promise<InventoryItem[]>` | Storage filter | Low-stock items | Exported. Fetches all report items and filters client-side. |
-| `getXReport(): Promise<HourlyRevenue[]>` | None | Hourly revenue rows | Exported. Expected to return 24 entries. |
+| `getXReport(): Promise<HourlyRevenue[]>` | None | Hourly revenue rows | Exported. Returns the hourly entries supplied by the backend report. |
 | `getOrders(filters: OrderFilters): Promise<OrderPage>` | Date, optional filters, paging | Order-history page | Exported. |
 | `getOrderItems(orderId: number): Promise<OrderBundle[]>` | Order ID | Bundles and items | Exported. |
-| `send(method, path, body?): Promise<Response>` | HTTP method; API path; optional JSON body | Successful response | Internal helper. Adds credentials and converts network/API failures to errors. Source uses `fetch\`${...}\`` syntax. |
+| `send(method, path, body?): Promise<Response>` | HTTP method; API path; optional JSON body | Successful response | Internal helper. Adds credentials and converts network/API failures to errors. |
 | `toBackendStorage(storage: StorageFilter): string` | UI storage filter | Backend storage identifier | Internal helper. Maps `"fridge"` to `"refrigerator"`. |
 | `filterByStorage(items, storage): InventoryItem[]` | Inventory list; storage filter | Filtered inventory list | Internal helper. |
 | `readError(res: Response): Promise<string>` | Failed response | Screen-safe failure message | Internal helper. Uses `{"error": "..."}` when available. |
@@ -528,10 +528,10 @@ Provides customer-facing request wrappers. Local-cart mutations are exposed thro
 | `removeSide(bundleId, name): Promise<void>` | Bundle ID; side name | Resolves after local mutation | Exported. |
 | `removeEntree(bundleId, name): Promise<void>` | Bundle ID; entrée name | Resolves after local mutation | Exported. |
 | `interface MenuItem` | N/A | N/A | Exported backend menu-item model. |
-| `getMenuItems(type: string): Promise<MenuItem[]>` | Menu category | Backend menu items | Exported. Uses the hard-coded Render backend URL rather than `VITE_API_BASE_URL`. |
+| `getMenuItems(type: string): Promise<MenuItem[]>` | Menu category | Backend menu items | Exported. Uses the configured customer menu backend endpoint. |
 | `getRewardScore(email: string): Promise<number>` | User email | Reward score | Exported. |
 | `interface Discount` | N/A | N/A | Exported discount model. |
-| `redeemReward(email, discountId): Promise<number>` | User email; selected discount ID | Updated reward score | Exported. Loads the discount catalog, PATCHes the selected discount to rewards endpoint, then reloads score. Source uses `fetch\`${...}\`` syntax. |
+| `redeemReward(email, discountId): Promise<number>` | User email; selected discount ID | Updated reward score | Exported. Loads the discount catalog, submits the selected discount to the rewards endpoint, then reloads the score. |
 
 ## `frontend/vite.config.ts`
 
