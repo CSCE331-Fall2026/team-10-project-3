@@ -27,7 +27,7 @@ export default function SalesReport() {
     const [startDate, setStartDate] = useState(daysAgo(7));
     const [startTime, setStartTime] = useState("00:00");
     const [endDate, setEndDate] = useState(daysAgo(0));
-    const [endTime, setEndTime] = useState("23:59");
+    const [endTime, setEndTime] = useState("23:59:59");
     const [rows, setRows] = useState<SaleRow[]>([]);
     const [isLoading, setIsLoading] = useState(false);
     const [error, setError] = useState<string | null>(null);

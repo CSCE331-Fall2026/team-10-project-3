@@ -4,8 +4,10 @@ import { getXReport, type HourlyRevenue } from "../../services/managerRequests";
 import {
     ReportCard,
     RequestStatus,
+    STORE_TIME_ZONE,
     errorMessage,
     formatMoney,
+    storeHour,
 } from "./managerUi";
 
 const COMPLETED_COLOR = "#2563eb";
@@ -162,10 +164,10 @@ export default function XReport() {
             .finally(() => setIsLoading(false));
     }, []);
 
-    const currentHour = (updatedAt ?? new Date()).getHours();
+    const currentHour = storeHour(updatedAt ?? new Date());
     const revenue = hours.reduce((sum, entry) => sum + entry.revenue, 0);
     const orders = hours.reduce((sum, entry) => sum + entry.orders, 0);
-    const updatedText = updatedAt?.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
+    const updatedText = updatedAt?.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", timeZone: STORE_TIME_ZONE, timeZoneName: "short" });
 
     return (
         <ReportCard

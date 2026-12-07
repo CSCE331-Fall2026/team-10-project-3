@@ -111,8 +111,10 @@ public class ManagerViewModel {
     /**
      * Gets revenue per menu item between two times.
      *
-     * <p>Each bundle's price is split across its items in proportion to
-     * (menu price + premium upcharge) x portion, so item revenue adds up to what was charged.</p>
+     * <p>Follows how ServerModel.calculatePrice() charges a bundle: base bundle price + each entree's
+     * premium upcharge + each drink's menu price. Each drink earns its menu price, each item earns its own
+     * upcharge, and the rest of the bundle's price (the base) is split across its non-drink items by portion,
+     * so item revenue always adds up to what the bundle was charged.</p>
      *
      * @param start first moment included
      * @param end last moment included
@@ -120,20 +122,26 @@ public class ManagerViewModel {
      * @throws SQLException if database access fails
      */
     public List<SalesRevenueRow> getSalesRevenue(LocalDateTime start, LocalDateTime end) throws SQLException {
-        String query = "WITH item_share AS ( "
-                + "SELECT menu_item.name AS name, "
+        String query = "WITH item_rows AS ( "
+                + "SELECT menu_item.name AS name, order_bundle.id AS bundle_id, "
                 + "order_bundle.unit_price * order_bundle.quantity AS bundle_revenue, "
-                + "(menu_item.price + menu_item.premium_upcharge) * item_order.portion AS weight, "
-                + "SUM((menu_item.price + menu_item.premium_upcharge) * item_order.portion) "
-                + "OVER (PARTITION BY order_bundle.id) AS bundle_weight "
+                + "order_bundle.quantity AS bundle_quantity, "
+                + "CASE WHEN menu_item.category = 'DRINK' THEN menu_item.price "
+                + "ELSE menu_item.premium_upcharge END AS extra_price, "
+                + "CASE WHEN menu_item.category = 'DRINK' THEN 0 ELSE item_order.portion END AS base_weight "
                 + "FROM customer_order "
                 + "JOIN order_bundle ON order_bundle.order_id = customer_order.id "
                 + "JOIN item_order ON item_order.bundle_id = order_bundle.id "
                 + "JOIN menu_item ON menu_item.id = item_order.menu_item_id "
-                + "WHERE customer_order.ordered_at >= ? AND customer_order.ordered_at <= ? ) "
-                + "SELECT name, COUNT(*) AS quantity, "
-                + "ROUND(SUM(bundle_revenue * weight / NULLIF(bundle_weight, 0))::numeric, 2) AS revenue "
-                + "FROM item_share GROUP BY name ORDER BY revenue DESC NULLS LAST";
+                + "WHERE customer_order.ordered_at >= ? AND customer_order.ordered_at <= ? ), "
+                + "item_revenue AS ( "
+                + "SELECT name, extra_price * bundle_quantity "
+                + "+ COALESCE((bundle_revenue - SUM(extra_price) OVER bundle_items * bundle_quantity) "
+                + "* base_weight / NULLIF(SUM(base_weight) OVER bundle_items, 0), 0) AS revenue "
+                + "FROM item_rows "
+                + "WINDOW bundle_items AS (PARTITION BY bundle_id) ) "
+                + "SELECT name, COUNT(*) AS quantity, ROUND(SUM(revenue)::numeric, 2) AS revenue "
+                + "FROM item_revenue GROUP BY name ORDER BY revenue DESC NULLS LAST";
         List<SalesRevenueRow> rows = new ArrayList<>();
 
         try (Connection connection = DatabaseConnection.getConnection();

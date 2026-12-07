@@ -11,6 +11,9 @@ export const LABEL = "mb-1.5 block font-bold";
 export const TABLE_BOX = "overflow-x-auto rounded-lg border border-gray-300 bg-white";
 export const TABLE_HEAD = "bg-gray-800 text-white";
 
+/** The backend saves and reports order times in this zone (ServerModel.java, ManagerViewController.kt). */
+export const STORE_TIME_ZONE = "America/Chicago";
+
 const STORAGE_LABELS: { value: StorageFilter; label: string }[] = [
     { value: "all", label: "All" },
     { value: "pantry", label: "Pantry" },
@@ -31,31 +34,29 @@ export function formatMoney(amount: number): string {
 
 
 /**
- * Formats a local date as "YYYY-MM-DD" for date inputs and requests.
+ * Gets the date a number of days before today in the store's time zone, as "YYYY-MM-DD".
  *
- * @param date the date to format
- * @returns the date string
+ * @param days how many days back
+ * @returns that date in the store's time zone
  */
-export function toDateInput(date: Date): string {
-    const month = String(date.getMonth() + 1).padStart(2, "0");
-    const day = String(date.getDate()).padStart(2, "0");
+export function daysAgo(days: number): string {
+    const date = new Date(Date.now() - days * 24 * 60 * 60 * 1000);
 
-    return `${date.getFullYear()}-${month}-${day}`;
+    // "en-CA" formats dates as YYYY-MM-DD, the format date inputs and the backend expect.
+    return new Intl.DateTimeFormat("en-CA", { timeZone: STORE_TIME_ZONE }).format(date);
 }
 
 
 /**
- * Gets the date a number of days before today.
+ * Gets the hour (0-23) of a moment in the store's time zone, matching how the backend groups the X-Report.
  *
- * @param days how many days back
- * @returns that date as "YYYY-MM-DD"
+ * @param date the moment to check
+ * @returns the hour in the store's time zone
  */
-export function daysAgo(days: number): string {
-    const date = new Date();
+export function storeHour(date: Date): number {
+    const hour = new Intl.DateTimeFormat("en-US", { hour: "numeric", hourCycle: "h23", timeZone: STORE_TIME_ZONE }).format(date);
 
-    date.setDate(date.getDate() - days);
-
-    return toDateInput(date);
+    return Number(hour) % 24;
 }
 
 
