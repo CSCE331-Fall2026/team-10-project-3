@@ -359,7 +359,7 @@ public class ManagerModel {
     public ArrayList<SaleRow> getMenuItemSales(
             LocalDate startDate, LocalDate endDate, int startHour, int startMinute,
             int endHour, int endMinute) throws SQLException {
-        String query = "SELECT menu_item.name,  COUNT(*) AS quantity FROM customer_order " +
+        String query = "SELECT menu_item.name,  COUNT(*) AS quantity, SUM(order_bundle.unit_price) AS profit FROM customer_order " +
                 "INNER JOIN order_bundle " +
                 "ON customer_order.id = order_bundle.order_id " +
                 "INNER JOIN item_order "  +
@@ -380,7 +380,7 @@ public class ManagerModel {
 
 
             while (queryResult.next()) {
-                items.add(new SaleRow(queryResult.getString("name"),queryResult.getInt("quantity")));
+                items.add(new SaleRow(queryResult.getString("name"),queryResult.getInt("quantity"),queryResult.getDouble("unit_price")));
             }
         }
 
