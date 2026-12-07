@@ -11,6 +11,7 @@ import ManagerHome from './pages/manager/ManagerHome';
 import ManagerAnalysis from './pages/manager/ManagerAnalysis';
 import ManagerInventory from './pages/manager/ManagerInventory';
 import ManagerMenu from './pages/manager/ManagerMenu';
+import ManagerOrders from './pages/manager/ManagerOrders';
 import "./App.css";
 
 /**
@@ -51,6 +52,10 @@ function App() {
                 <Route 
                     path="/manager/menu" 
                     element={<ManagerMenu/>}
+                />
+                <Route 
+                    path="/manager/orders" 
+                    element={<ManagerOrders/>}
                 />
                 <Route
                     path="/Checkout"
