@@ -7,6 +7,7 @@ package com.group10;
 public class SaleRow {
     private String name;
     private int quantity;
+    private double priceAmount;
 
     /**
      * Constructor method that sets the name and quantity attributes.
@@ -14,9 +15,10 @@ public class SaleRow {
      * @param name given name for the object.
      * @param quanity given name for the object.
      */
-    public SaleRow(String name, int quanity) {
+    public SaleRow(String name, int quanity, double priceAmount) {
         this.name = name;
         this.quantity = quanity;
+        this.priceAmount = priceAmount;
     }
 
     public SaleRow(){}
@@ -36,5 +38,7 @@ public class SaleRow {
     public int getQuantity() {
         return quantity;
     }
+
+    public double getPriceAmount() {return priceAmount;}
 
 }
