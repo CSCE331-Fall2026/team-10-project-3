@@ -3,6 +3,21 @@ Upgrade POS and inventory solution for Panda Express to have a locally hosted GU
 ## Live Links
 - **Deployed app:** [Deployed Project URL](https://team10-frontend.onrender.com/)
 - **Project board (backlog + burn-up):** [GitHub Projects URL](https://github.com/orgs/CSCE331-Fall2026/projects/11)
+
+## Backend API reference
+
+[Java Javadoc and Kotlin/Java API reference](https://csce331-fall2026.github.io/team-10-project-3-api-docs/)
+
+Build the Java Javadoc and the combined Kotlin and Java reference from the repository root.
+
+```sh
+mvn -f backend/pom.xml -Papi-docs prepare-package
+```
+
+Open `backend/target/api-docs/index.html` after the build. The **Build backend API docs** workflow also provides this directory as the `backend-api-docs` artifact.
+
+To update the live site, publish the generated contents to the root of `main` in the [docs-only repository](https://github.com/CSCE331-Fall2026/team-10-project-3-api-docs) and retain its `.nojekyll` file.
+
 ## Roles
 | Name | Role |
 |------|------|
