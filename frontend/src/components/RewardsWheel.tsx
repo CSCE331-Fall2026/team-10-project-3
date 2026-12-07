@@ -54,13 +54,13 @@ export default function RewardsWheel({onClose, onFinish, onSpinComplete}: Reward
     }
 
     return (
-        <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center">
-            <div className="bg-white rounded-xl p-8 text-center">
-                <h1 className="text-3xl font-bold mb-6">Spin the Wheel!</h1>
-                <div className="relative w-72 mx-auto">
+        <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center max-lg:items-center-safe max-lg:overflow-y-auto max-lg:p-3">
+            <div className="bg-white rounded-xl p-8 text-center max-sm:w-full max-sm:max-w-sm max-sm:p-4">
+                <h1 className="text-3xl font-bold mb-6 max-sm:text-2xl">Spin the Wheel!</h1>
+                <div className="relative w-72 mx-auto max-sm:w-full max-sm:max-w-72">
                     <div className="absolute -top-2 left-1/2 -translate-x-1/2 z-10 w-0 h-0 border-x-12 border-t-24 border-x-transparent border-t-black" />
                     <div
-                        className="w-72 h-72 rounded-full border-4 border-amber-400 mx-auto mb-6 relative transition-transform duration-3000 ease-out"
+                        className="w-72 h-72 rounded-full border-4 border-amber-400 mx-auto mb-6 relative transition-transform duration-3000 ease-out max-sm:aspect-square max-sm:h-auto max-sm:w-full"
                         style={{
                             background:
                                 "conic-gradient(#C8102E 0deg 120deg, #ffeac7 120deg 240deg, #4a4949 240deg 360deg)",

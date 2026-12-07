@@ -27,20 +27,20 @@ export default function SimpleCard({
 }: SimpleCardProps) {
     return (
         <div
-            className={`w-full h-full rounded-lg max-w-sm border shadow-xl flex flex-row items-center justify-center gap-x-2 ${selected ? "bg-red-700 text-white" : "bg-white"
+            className={`w-full h-full rounded-lg max-w-sm border shadow-xl flex flex-row items-center justify-center gap-x-2 max-[70rem]:h-auto max-sm:flex-col ${selected ? "bg-red-700 text-white" : "bg-white"
                 }`}
         >
             <button
                 type="button"
                 onClick={onSelect}
                 aria-pressed={selected}
-                className="flex-1 self-stretch p-6 text-center"
+                className="flex-1 self-stretch p-6 text-center max-[70rem]:min-w-0 max-[70rem]:wrap-anywhere max-[70rem]:p-3"
             >
                 <p>{title}</p>
                 <p className="font-bold">{upcharge}</p>
             </button>
 
-            {selected && subitem && <div className="pr-6">{subitem}</div>}
+            {selected && subitem && <div className="pr-6 max-[70rem]:pr-3 max-sm:px-0 max-sm:pb-2">{subitem}</div>}
         </div>
     );
 }
