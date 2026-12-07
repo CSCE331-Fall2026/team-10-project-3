@@ -17,7 +17,6 @@ import {
     removeBundle as removeLocalBundle,
     setDiscount,
     isBundleComplete,
-    createBundle,
 } from "../../services/localCart";
 
 import { getMenuItems, type MenuItem } from "../../services/requests";
@@ -187,7 +186,7 @@ async function loadDiscounts(): Promise<BackendDiscountDto[]> {
     try {
         const response = await fetch(
             `${API_BASE_URL}/orders/discounts/load`,
-            { headers: { Accepts: "applications/json" } },
+            { headers: { Accept: "applications/json" } },
         );
 
         if (!response.ok) {

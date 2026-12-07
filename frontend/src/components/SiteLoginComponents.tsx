@@ -1,4 +1,3 @@
-import { useNavigate } from "react-router-dom";
 import { useState } from "react";
 import ButtonLink from "./ButtonLink";
 
@@ -12,8 +11,6 @@ const USERKEY = "user"
  * @returns a login button if logged out, and a log out button if logged in
  */
 export function LogInOutButton({className = ""}) {
-    const navigate = useNavigate();
-
     const [loggedIn, setLoggedIn] = useState<boolean>(loggedInLocally);
 
     const styling = `px-6 py-3 rounded-xl font-bold ${className} min-w-30 text-center`

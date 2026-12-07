@@ -3,7 +3,6 @@ import ButtonLink from "../components/ButtonLink";
 import {
   getCurrentCustomerRole,
   getCustomerName,
-  getCustomerRole,
   LogInOutButton,
 } from "../components/SiteLoginComponents";
 import LanguageSelector from "../components/LanguageSelector";
