@@ -339,20 +339,31 @@ class OrderController {
      * Pushes the order to the database
      */
     @PostMapping("")
-    fun finalizeOrder() {
+    fun finalizeOrder(): ResponseEntity<Void> {
         try {
             model.finalizeOrder()
             deleteOrder()
+<<<<<<< HEAD
             ResponseEntity.ok("Order placed")
         } catch (e: SQLException) {
             e.printStackTrace()
             ResponseEntity.unprocessableEntity().body(e.message ?: "Could not place the order")
+=======
+            return ResponseEntity.ok().build()
+
+        } catch (e: SQLException) {
+            return ResponseEntity.status(500).build()
+>>>>>>> main
         }
     }
 
     @GetMapping("users/{userEmail}")
     fun getCustomerScore(@PathVariable("userEmail") userEmail: String): ResponseEntity<Int> {
-        return ResponseEntity.ok(model.getCustomerRewardScore(userEmail))
+        return try {
+            ResponseEntity.ok(model.getCustomerRewardScore(userEmail))
+        } catch(e: Exception) {
+            ResponseEntity.badRequest().body(null)
+        }
     }
 
     @PutMapping("users/{userEmail}")
@@ -361,12 +372,15 @@ class OrderController {
     }
 
     @PatchMapping("users/{userEmail}/rewards")
-    fun redeemReward(@PathVariable("userEmail") userEmail: String, @RequestBody discount: Discount) {
-        model.setCustomerEmail(userEmail);
-        if (model.customer.rewardScore >= 2000) {
-            setDiscount(discount);
-            model.redeemReward();
+    fun redeemReward(@PathVariable("userEmail") userEmail: String, @RequestBody discount: Discount): ResponseEntity<Void> {
+        model.setCustomerEmail(userEmail)
+        if (model.customer.rewardScore < 2000) {
+            return ResponseEntity.status(409).build()
+
         }
+        setDiscount(discount)
+        model.redeemReward()
+        return ResponseEntity.noContent().build()
     }
 
 }

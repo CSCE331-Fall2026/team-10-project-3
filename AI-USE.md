@@ -15,3 +15,7 @@
 ## AI Usage for Cashier View
 **Prompts:**
 - "I am working on creating a cashier view for my Panda Express POS system. My goal is to create a page that contains all ordering functionality, condensed into convenient drop-down menus, which a cashier may use to streamline the ordering process. This page should populate the drop-down menus with accurate information from our database, and send information to the check out page. The page should support multiple chosen sides, and mutiple orders of a single entree. I have attached files that explain our backend api, React-based customer view, and functions created to support major functionality. Create a basic frontend setup with core functionaity to built upon during the devlopment process."
+## AI Usage For Backend (Spring 3)
+**Prompts:**
+- "Check the files ManagerModel.java, ServerModel.java, schema.sql, ManagerController.kt, OrderController.kt to make sure they're correct"
+- "Update the /reports/sales get endpoint in ManagerController.kt to use RequestParams instead of a request body"
