@@ -1,6 +1,6 @@
-import { useEffect, useState } from "react";
+import {useEffect, useState} from "react";
 
-import { getUsage, type StorageFilter, type UsageByDay } from "../../services/managerRequests";
+import {getUsage, type StorageFilter, type UsageByDay} from "../../services/managerRequests";
 import {
     INPUT,
     LABEL,
@@ -16,7 +16,7 @@ import {
 const LINE_COLORS = ["#2563eb", "#c2410c", "#0d9488", "#7e22ce", "#be185d", "#4d7c0f"];
 const WIDTH = 900;
 const HEIGHT = 340;
-const PAD = { left: 56, right: 190, top: 20, bottom: 44 };
+const PAD = {left: 56, right: 190, top: 20, bottom: 44};
 
 type Series = {
     name: string;
@@ -48,7 +48,7 @@ function niceMax(max: number): number {
  * @param usage usage per day per ingredient
  * @returns the dates on the x-axis and the lines to draw
  */
-function buildSeries(usage: UsageByDay): { days: string[]; series: Series[]; total: number } {
+function buildSeries(usage: UsageByDay): {days: string[]; series: Series[]; total: number} {
     const days = Object.keys(usage).sort();
     const totals = new Map<string, number>();
 
@@ -69,7 +69,7 @@ function buildSeries(usage: UsageByDay): { days: string[]; series: Series[]; tot
         values: days.map((day) => usage[day][name] ?? 0),
     }));
 
-    return { days, series, total: totals.size };
+    return {days, series, total: totals.size};
 }
 
 
@@ -82,7 +82,7 @@ function buildSeries(usage: UsageByDay): { days: string[]; series: Series[]; tot
 function shortDay(day: string): string {
     const [year, month, date] = day.split("-").map(Number);
 
-    return new Date(year, month - 1, date).toLocaleDateString("en-US", { month: "short", day: "numeric" });
+    return new Date(year, month - 1, date).toLocaleDateString("en-US", {month: "short", day: "numeric"});
 }
 
 
@@ -99,17 +99,19 @@ type UsageChartProps = {
  * @param series the lines to draw
  * @returns the chart
  */
-function UsageChart({ days, series }: UsageChartProps) {
+function UsageChart({days, series}: UsageChartProps) {
     const plotWidth = WIDTH - PAD.left - PAD.right;
     const plotHeight = HEIGHT - PAD.top - PAD.bottom;
     const yMax = niceMax(Math.max(...series.flatMap((line) => line.values)));
+    /** Maps a day index to its horizontal position on the chart. */
     const x = (index: number) => PAD.left + (days.length === 1 ? plotWidth / 2 : (index * plotWidth) / (days.length - 1));
+    /** Maps an ingredient quantity to its vertical position on the chart. */
     const y = (value: number) => PAD.top + plotHeight * (1 - value / yMax);
     const ticks = [0, 0.25, 0.5, 0.75, 1].map((share) => Math.round(yMax * share));
 
     // Spread end labels at least 16px apart so they never overlap.
     const endLabels = series
-        .map((line) => ({ line, y: y(line.values[line.values.length - 1]) }))
+        .map((line) => ({line, y: y(line.values[line.values.length - 1])}))
         .sort((a, b) => a.y - b.y);
 
     for (let index = 1; index < endLabels.length; index++) {
@@ -130,16 +132,42 @@ function UsageChart({ days, series }: UsageChartProps) {
         >
             {ticks.map((tick) => (
                 <g key={tick}>
-                    <line x1={PAD.left} x2={PAD.left + plotWidth} y1={y(tick)} y2={y(tick)} stroke="#e5e7eb" />
-                    <text x={PAD.left - 8} y={y(tick) + 4} textAnchor="end" fontSize="13" fill="#4b5563">{tick}</text>
+                    <line
+                        x1={PAD.left}
+                        x2={PAD.left + plotWidth}
+                        y1={y(tick)}
+                        y2={y(tick)}
+                        stroke="#e5e7eb"
+                    />
+                    <text
+                        x={PAD.left - 8}
+                        y={y(tick) + 4}
+                        textAnchor="end"
+                        fontSize="13"
+                        fill="#4b5563"
+                    >{tick}</text>
                 </g>
             ))}
-            <text x={14} y={PAD.top + plotHeight / 2} transform={`rotate(-90 14 ${PAD.top + plotHeight / 2})`} textAnchor="middle" fontSize="13" fill="#4b5563">
+            <text
+                x={14}
+                y={PAD.top + plotHeight / 2}
+                transform={`rotate(-90 14 ${PAD.top + plotHeight / 2})`}
+                textAnchor="middle"
+                fontSize="13"
+                fill="#4b5563"
+            >
                 Units used
             </text>
             {days.map((day, index) => (
                 (days.length <= 10 || index % Math.ceil(days.length / 10) === 0) && (
-                    <text key={day} x={x(index)} y={HEIGHT - 16} textAnchor="middle" fontSize="13" fill="#4b5563">{shortDay(day)}</text>
+                    <text
+                        key={day}
+                        x={x(index)}
+                        y={HEIGHT - 16}
+                        textAnchor="middle"
+                        fontSize="13"
+                        fill="#4b5563"
+                    >{shortDay(day)}</text>
                 )
             ))}
             {series.map((line) => (
@@ -152,12 +180,26 @@ function UsageChart({ days, series }: UsageChartProps) {
                         strokeLinejoin="round"
                     />
                     {line.values.map((value, index) => (
-                        <circle key={days[index]} cx={x(index)} cy={y(value)} r="4" fill={line.color} stroke="#ffffff" strokeWidth="2" />
+                        <circle
+                            key={days[index]}
+                            cx={x(index)}
+                            cy={y(value)}
+                            r="4"
+                            fill={line.color}
+                            stroke="#ffffff"
+                            strokeWidth="2"
+                        />
                     ))}
                 </g>
             ))}
             {endLabels.map((label) => (
-                <text key={label.line.name} x={x(days.length - 1) + 10} y={label.y + 4} fontSize="13" fill="#111827">
+                <text
+                    key={label.line.name}
+                    x={x(days.length - 1) + 10}
+                    y={label.y + 4}
+                    fontSize="13"
+                    fill="#111827"
+                >
                     {label.line.name} {Math.round(label.line.values[label.line.values.length - 1])}
                 </text>
             ))}
@@ -208,7 +250,7 @@ export default function UsageReport() {
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [storage]);
 
-    const { days, series, total } = buildSeries(usage);
+    const {days, series, total} = buildSeries(usage);
 
     return (
         <ReportCard
@@ -216,7 +258,11 @@ export default function UsageReport() {
             title="Ingredient Usage"
             description="Units of each ingredient used per day. Filter by where it is stored."
         >
-            <StorageFilters groupLabel="Filter usage by storage" value={storage} onChange={setStorage} />
+            <StorageFilters
+                groupLabel="Filter usage by storage"
+                value={storage}
+                onChange={setStorage}
+            />
 
             <form
                 className="grid grid-cols-[repeat(auto-fill,minmax(170px,1fr))] items-end gap-4"
@@ -226,19 +272,46 @@ export default function UsageReport() {
                 }}
             >
                 <div>
-                    <label htmlFor="usage-start-date" className={LABEL}>Start Date</label>
-                    <input id="usage-start-date" className={INPUT} type="date" value={startDate} onChange={(event) => setStartDate(event.target.value)} required />
+                    <label
+                        htmlFor="usage-start-date"
+                        className={LABEL}
+                    >Start Date</label>
+                    <input
+                        id="usage-start-date"
+                        className={INPUT}
+                        type="date"
+                        value={startDate}
+                        onChange={(event) => setStartDate(event.target.value)}
+                        required
+                    />
                 </div>
                 <div>
-                    <label htmlFor="usage-end-date" className={LABEL}>End Date</label>
-                    <input id="usage-end-date" className={INPUT} type="date" value={endDate} onChange={(event) => setEndDate(event.target.value)} required />
+                    <label
+                        htmlFor="usage-end-date"
+                        className={LABEL}
+                    >End Date</label>
+                    <input
+                        id="usage-end-date"
+                        className={INPUT}
+                        type="date"
+                        value={endDate}
+                        onChange={(event) => setEndDate(event.target.value)}
+                        required
+                    />
                 </div>
-                <button type="submit" className={RED_BUTTON} disabled={isLoading}>
+                <button
+                    type="submit"
+                    className={RED_BUTTON}
+                    disabled={isLoading}
+                >
                     Generate
                 </button>
             </form>
 
-            <RequestStatus isLoading={isLoading} error={error} />
+            <RequestStatus
+                isLoading={isLoading}
+                error={error}
+            />
 
             {!isLoading && !error && days.length === 0 && (
                 <p className="font-bold">No ingredients were used in this date range.</p>
@@ -251,16 +324,29 @@ export default function UsageReport() {
                             Showing the {series.length} most-used of {total} ingredients. Pick Pantry, Fridge, or Freezer to see others.
                         </p>
                     )}
-                    <ul aria-label="Legend" className="flex flex-wrap gap-4 text-[15px]">
+                    <ul
+                        aria-label="Legend"
+                        className="flex flex-wrap gap-4 text-[15px]"
+                    >
                         {series.map((line) => (
-                            <li key={line.name} className="flex items-center gap-1.5">
-                                <span aria-hidden="true" className="inline-block size-3.5 rounded" style={{ background: line.color }} />
+                            <li
+                                key={line.name}
+                                className="flex items-center gap-1.5"
+                            >
+                                <span
+                                    aria-hidden="true"
+                                    className="inline-block size-3.5 rounded"
+                                    style={{background: line.color}}
+                                />
                                 {line.name}
                             </li>
                         ))}
                     </ul>
                     <div className="max-sm:overflow-x-auto">
-                        <UsageChart days={days} series={series} />
+                        <UsageChart
+                            days={days}
+                            series={series}
+                        />
                     </div>
                 </>
             )}

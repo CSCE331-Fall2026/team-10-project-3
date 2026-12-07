@@ -1,7 +1,7 @@
-
 package com.group10;
 
 import java.sql.*;
+
 
 /**
  * Establishes a connection to team's PSQL database.
@@ -19,7 +19,6 @@ public class DatabaseConnection {
      */
     private DatabaseConnection() {}
 
-
     /**
      * Establishes and returns the connection to the team's database.
      * 
@@ -30,7 +29,6 @@ public class DatabaseConnection {
      * @return A Connection object representing the connection to the database
      * @throws SQLException If a connection to the database cannot be established
      */
-
 
     /**
      * Establishes connection to database

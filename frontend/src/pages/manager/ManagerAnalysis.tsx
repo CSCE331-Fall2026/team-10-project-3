@@ -1,11 +1,11 @@
-import { useState } from "react";
+import {useState} from "react";
 
 import ManagerLayout from "../../components/manager/ManagerLayout";
 import RestockReport from "../../components/manager/RestockReport";
 import SalesReport from "../../components/manager/SalesReport";
 import UsageReport from "../../components/manager/UsageReport";
 import XReport from "../../components/manager/XReport";
-import { ToggleButton } from "../../components/manager/managerUi";
+import {ToggleButton} from "../../components/manager/managerUi";
 
 type ReportName = "All" | "Sales Report" | "Ingredient Usage" | "Restock Report" | "X-Report";
 

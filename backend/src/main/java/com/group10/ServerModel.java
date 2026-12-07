@@ -1,10 +1,10 @@
-
 package com.group10;
 
 import java.sql.*;
 import java.util.*;
 import java.time.LocalDateTime;
 import java.time.ZoneId;
+
 
 /**
  *
@@ -17,7 +17,7 @@ import java.time.ZoneId;
  * @author Garrett Morris
  */
 public class ServerModel {
-    private LinkedHashMap<Integer,Meal> meals = new LinkedHashMap<>();
+    private LinkedHashMap<Integer, Meal> meals = new LinkedHashMap<>();
     private HashMap<String, ArrayList<MenuItem>> menuItems;
     private HashMap<String, Double> bundlePrices;
     private ArrayList<Discount> discounts;
@@ -40,7 +40,6 @@ public class ServerModel {
         selectedDiscount = null;
         maxIndex = 0;
         customer = new Customer();
-
 
         bundlePrices.put("Bowl", 8.50);
         bundlePrices.put("Plate", 10.50);
@@ -126,10 +125,9 @@ public class ServerModel {
      * @param mealType The type of the meal (i.e.: "Bowl", "Plate", or "Bigger Plate").
      */
     public void addMeal(String mealType) {
-        meals.put(maxIndex,new Meal(mealType));
+        meals.put(maxIndex, new Meal(mealType));
         maxIndex++;
     }
-
 
     /**
      * Removes a given meal from the order.
@@ -139,7 +137,7 @@ public class ServerModel {
      * @param index The index of the meal (in the meals ArrayList) the user wants to remove.
      */
     public void removeMeal(int index) {
-            meals.remove(index);
+        meals.remove(index);
     }
 
     /**
@@ -159,7 +157,7 @@ public class ServerModel {
      * Gets an array containing all Bundle ids
      * @return an int array containing each active bundle's id, in order of addition
      */
-    public Integer[] getMealIds(){
+    public Integer[] getMealIds() {
         return meals.keySet().toArray(new Integer[0]);
     }
 
@@ -393,7 +391,7 @@ public class ServerModel {
      *
      * @return an int denoting the number of bundles in the order.
      */
-    public int size(){
+    public int size() {
         return meals.size();
     }
 
@@ -404,7 +402,7 @@ public class ServerModel {
      *
      * @return An ArrayList that contains every meal ordered.
      */
-    public LinkedHashMap<Integer,Meal> getMeals() {
+    public LinkedHashMap<Integer, Meal> getMeals() {
         return meals;
     }
 
@@ -556,7 +554,7 @@ public class ServerModel {
      * @throws SQLException An exception is thrown if the insertion does not work.
      */
     private void insertItemOrder(PreparedStatement statement, int itemOrderId, int bundleId, String itemName,
-            double portion) throws SQLException {
+        double portion) throws SQLException {
         MenuItem item = getMenuItem(itemName);
 
         statement.setInt(1, itemOrderId);
@@ -581,7 +579,7 @@ public class ServerModel {
      * @throws SQLException An exception is thrown if the query does not work.
      */
     private void addRecipeUsage(Connection connection, HashMap<Integer, Double> inventoryUsage, int menuItemId,
-            double portion) throws SQLException {
+        double portion) throws SQLException {
         String sql = "SELECT inventory_id, quantity_needed FROM recipe_item WHERE menu_item_id = ?";
 
         try (PreparedStatement statement = connection.prepareStatement(sql)) {
@@ -625,12 +623,13 @@ public class ServerModel {
             HashMap<Integer, Double> inventoryUsage = new HashMap<>();
 
             // create customer order
-            String orderSql = "INSERT INTO customer_order (id, customer_id, ordered_at, tax_amount, total_amount, status) " +
-                    "VALUES (?,?, ?, ?, ?, ?)";
+            String orderSql = "INSERT INTO customer_order (id, customer_id, ordered_at, tax_amount, total_amount, status) "
+                              +
+                              "VALUES (?,?, ?, ?, ?, ?)";
 
             try (PreparedStatement statement = connection.prepareStatement(orderSql)) {
                 statement.setInt(1, orderId);
-                statement.setInt(2,customer.getId());
+                statement.setInt(2, customer.getId());
                 statement.setObject(3, LocalDateTime.now(ZoneId.of("America/Chicago")));
                 statement.setDouble(4, getTaxAmount());
                 statement.setDouble(5, getTotal());
@@ -639,14 +638,16 @@ public class ServerModel {
             }
 
             // create item order and order bundle entry, plus build the inventory usage map
-            String bundleSql = "INSERT INTO order_bundle (id, order_id, bundle_type, quantity, unit_price)" +
-                    "VALUES (?, ?, ?, ?, ?)";
-            String itemSql = "INSERT INTO item_order (id, menu_item_id, bundle_id, portion)" +
-                    "VALUES (?, ?, ?, ?)";
+            String bundleSql = "INSERT INTO order_bundle (id, order_id, bundle_type, quantity, unit_price)"
+                               +
+                               "VALUES (?, ?, ?, ?, ?)";
+            String itemSql = "INSERT INTO item_order (id, menu_item_id, bundle_id, portion)"
+                             +
+                             "VALUES (?, ?, ?, ?)";
 
             try (
-                    PreparedStatement bundleStatement = connection.prepareStatement(bundleSql);
-                    PreparedStatement itemStatement = connection.prepareStatement(itemSql);) {
+                PreparedStatement bundleStatement = connection.prepareStatement(bundleSql);
+                PreparedStatement itemStatement = connection.prepareStatement(itemSql);) {
                 for (Meal meal : meals.values()) {
                     int currentBundleId = bundleId;
 
@@ -694,8 +695,9 @@ public class ServerModel {
             // record selected discount for order
             if (selectedDiscount != null) {
                 int orderDiscountId = getNextOrderDiscountId(connection);
-                String discountSQL = "INSERT INTO order_discount (id, order_id, discount_id, amount_applied)" +
-                        "VALUES(?,?,?,?)";
+                String discountSQL = "INSERT INTO order_discount (id, order_id, discount_id, amount_applied)"
+                                     +
+                                     "VALUES(?,?,?,?)";
 
                 try (PreparedStatement discountStatement = connection.prepareStatement(discountSQL)) {
                     int currentOrderDiscountId = orderDiscountId;
@@ -721,21 +723,18 @@ public class ServerModel {
                         double availableQuantity = result.getDouble("current_quantity");
                         double neededQuantity = entry.getValue();
 
-                        if (availableQuantity < neededQuantity){
-                            missingIngredients += result.getString("name") + " (Need: " + neededQuantity +", Only Have: " + availableQuantity + ")\n";
+                        if (availableQuantity < neededQuantity) {
+                            missingIngredients += result.getString("name") + " (Need: " + neededQuantity + ", Only Have: " + availableQuantity + ")\n";
                         }
-                    }
-                    else{
+                    } else {
                         missingIngredients += "Inventory item #" + entry.getKey() + " not found\n";
                     }
                 }
             }
 
-            if(!missingIngredients.isEmpty()){
+            if (!missingIngredients.isEmpty()) {
                 throw new SQLException("Not enough ingredients! See below:\n" + missingIngredients);
             }
-
-
 
             // update inventory with built out usage
             String inventorySql = "UPDATE inventory SET current_quantity = current_quantity - ? WHERE id = ?";
@@ -751,13 +750,13 @@ public class ServerModel {
                 inventoryStatement.executeBatch();
             }
 
-            //updates the user reward score based on their current purchase
+            // updates the user reward score based on their current purchase
             String scoreSql = "UPDATE customer set reward_score = reward_score + ? WHERE id = ?";
-            int change = (int)(getDiscountedSubtotal()*100) - ( (redeem) ? 2000 : 0 );
+            int change = (int)(getDiscountedSubtotal() * 100) - ((redeem) ? 2000 : 0);
             try (PreparedStatement scoreStatement = connection.prepareStatement(scoreSql)) {
                 customer.setRewardScore(customer.getRewardScore() + change);
-                scoreStatement.setInt(1,change);
-                scoreStatement.setInt(2,customer.getId());
+                scoreStatement.setInt(1, change);
+                scoreStatement.setInt(2, customer.getId());
                 scoreStatement.execute();
             }
 
@@ -770,41 +769,40 @@ public class ServerModel {
         }
     }
 
-
     public void setCustomer(String email) throws SQLException {
-        if(email != null) {
+        if (email != null) {
             customer = new Customer();
             customer.setEmail(email);
             loadCustomer();
         }
     }
 
-    private void loadCustomer() throws SQLException{
+    private void loadCustomer() throws SQLException {
         String query = "SELECT id, role, reward_score FROM customer WHERE email = ?";
+
         try (Connection connection = DatabaseConnection.getConnection();
-             PreparedStatement statement = connection.prepareStatement(query)) {
+            PreparedStatement statement = connection.prepareStatement(query)) {
             statement.setObject(1, customer.getEmail());
             ResultSet queryResult = statement.executeQuery();
 
-            if(queryResult.next()) {
+            if (queryResult.next()) {
                 customer.setId(queryResult.getInt("id"));
                 customer.setRole(queryResult.getString("role"));
                 customer.setRewardScore(queryResult.getInt("reward_score"));
-            }
-            else {
+            } else {
                 addCustomer();
             }
         }
-
     }
 
-    private void addCustomer() throws SQLException{
+    private void addCustomer() throws SQLException {
         String insert = "INSERT INTO customer(email, reward_score, role) VALUES(?,?, ?)";
+
         try (Connection connection = DatabaseConnection.getConnection();
-             PreparedStatement statement = connection.prepareStatement(insert)) {
-            statement.setString(1,customer.getEmail());
-            statement.setInt(2,0);
-            statement.setString(3,customer.getRole());
+            PreparedStatement statement = connection.prepareStatement(insert)) {
+            statement.setString(1, customer.getEmail());
+            statement.setInt(2, 0);
+            statement.setString(3, customer.getRole());
             statement.execute();
             loadCustomer();
         }
@@ -812,11 +810,12 @@ public class ServerModel {
 
     private void updateRewardScore(int change) throws SQLException {
         String update = "UPDATE customer set reward_score = reward_score + ? WHERE id = ?";
+
         try (Connection connection = DatabaseConnection.getConnection();
-             PreparedStatement statement = connection.prepareStatement(update)) {
+            PreparedStatement statement = connection.prepareStatement(update)) {
             customer.setRewardScore(customer.getRewardScore() + change);
-            statement.setInt(1,change);
-            statement.setInt(2,customer.getId());
+            statement.setInt(1, change);
+            statement.setInt(2, customer.getId());
             statement.execute();
         }
     }
@@ -831,14 +830,12 @@ public class ServerModel {
 
     public int getCustomerRewardScore(String email) throws SQLException {
         String query = "SELECT reward_score FROM customer WHERE email = ?";
+
         try (Connection connection = DatabaseConnection.getConnection();
-             PreparedStatement statement = connection.prepareStatement(query)) {
+            PreparedStatement statement = connection.prepareStatement(query)) {
             statement.setObject(1, email);
             ResultSet queryResult = statement.executeQuery();
             return queryResult.next() ? queryResult.getInt("reward_score") : 0;
-
         }
-
     }
-
 }

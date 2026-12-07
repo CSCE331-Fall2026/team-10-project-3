@@ -5,28 +5,23 @@ package com.group10.query;
 public enum InventoryQuery {
     ALL(
         "SELECT id, name, current_quantity, minimum_restock, storage_type, shelf_life_days "
-            + "FROM inventory"
-    ),
+        + "FROM inventory"),
 
     LOWSTOCK(
         "SELECT id, name, current_quantity, minimum_restock, storage_type, shelf_life_days FROM inventory "
-            + "WHERE current_quantity <= minimum_restock"
-    ),
+        + "WHERE current_quantity <= minimum_restock"),
 
     REFRIGERATED(
         "SELECT id, name, current_quantity, minimum_restock, storage_type, shelf_life_days FROM inventory "
-            + "WHERE storage_type = 'Refrigerated'"
-    ),
+        + "WHERE storage_type = 'Refrigerated'"),
 
     FROZEN(
         "SELECT id, name, current_quantity, minimum_restock, storage_type, shelf_life_days FROM inventory "
-            + "WHERE storage_type = 'Frozen'"
-    ),
+        + "WHERE storage_type = 'Frozen'"),
 
     DRY(
         "SELECT id, name, current_quantity, minimum_restock, storage_type, shelf_life_days FROM inventory "
-            + "WHERE storage_type = 'Dry'"
-    );
+        + "WHERE storage_type = 'Dry'");
 
     private final String sql;
 

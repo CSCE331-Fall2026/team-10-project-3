@@ -1,6 +1,6 @@
-import { useEffect, useState } from "react";
+import {useEffect, useState} from "react";
 
-import { getSalesReport, type SaleRow } from "../../services/managerRequests";
+import {getSalesReport, type SaleRow} from "../../services/managerRequests";
 import {
     INPUT,
     LABEL,
@@ -82,27 +82,74 @@ export default function SalesReport() {
                 }}
             >
                 <div>
-                    <label htmlFor="sales-start-date" className={LABEL}>Start Date</label>
-                    <input id="sales-start-date" className={INPUT} type="date" value={startDate} onChange={(event) => setStartDate(event.target.value)} required />
+                    <label
+                        htmlFor="sales-start-date"
+                        className={LABEL}
+                    >Start Date</label>
+                    <input
+                        id="sales-start-date"
+                        className={INPUT}
+                        type="date"
+                        value={startDate}
+                        onChange={(event) => setStartDate(event.target.value)}
+                        required
+                    />
                 </div>
                 <div>
-                    <label htmlFor="sales-start-time" className={LABEL}>Start Time</label>
-                    <input id="sales-start-time" className={INPUT} type="time" value={startTime} onChange={(event) => setStartTime(event.target.value)} required />
+                    <label
+                        htmlFor="sales-start-time"
+                        className={LABEL}
+                    >Start Time</label>
+                    <input
+                        id="sales-start-time"
+                        className={INPUT}
+                        type="time"
+                        value={startTime}
+                        onChange={(event) => setStartTime(event.target.value)}
+                        required
+                    />
                 </div>
                 <div>
-                    <label htmlFor="sales-end-date" className={LABEL}>End Date</label>
-                    <input id="sales-end-date" className={INPUT} type="date" value={endDate} onChange={(event) => setEndDate(event.target.value)} required />
+                    <label
+                        htmlFor="sales-end-date"
+                        className={LABEL}
+                    >End Date</label>
+                    <input
+                        id="sales-end-date"
+                        className={INPUT}
+                        type="date"
+                        value={endDate}
+                        onChange={(event) => setEndDate(event.target.value)}
+                        required
+                    />
                 </div>
                 <div>
-                    <label htmlFor="sales-end-time" className={LABEL}>End Time</label>
-                    <input id="sales-end-time" className={INPUT} type="time" value={endTime} onChange={(event) => setEndTime(event.target.value)} required />
+                    <label
+                        htmlFor="sales-end-time"
+                        className={LABEL}
+                    >End Time</label>
+                    <input
+                        id="sales-end-time"
+                        className={INPUT}
+                        type="time"
+                        value={endTime}
+                        onChange={(event) => setEndTime(event.target.value)}
+                        required
+                    />
                 </div>
-                <button type="submit" className={RED_BUTTON} disabled={isLoading}>
+                <button
+                    type="submit"
+                    className={RED_BUTTON}
+                    disabled={isLoading}
+                >
                     Generate
                 </button>
             </form>
 
-            <RequestStatus isLoading={isLoading} error={error} />
+            <RequestStatus
+                isLoading={isLoading}
+                error={error}
+            />
 
             {!error && rangeText && (
                 <p className="font-bold">
@@ -118,14 +165,26 @@ export default function SalesReport() {
                         <caption className="sr-only">Revenue per menu item, highest first</caption>
                         <thead className={TABLE_HEAD}>
                             <tr>
-                                <th scope="col" className="px-4 py-3 text-left">Menu Item</th>
-                                <th scope="col" className="px-4 py-3 text-right">Revenue</th>
+                                <th
+                                    scope="col"
+                                    className="px-4 py-3 text-left"
+                                >Menu Item</th>
+                                <th
+                                    scope="col"
+                                    className="px-4 py-3 text-right"
+                                >Revenue</th>
                             </tr>
                         </thead>
                         <tbody>
                             {shownRows.map((row, index) => (
-                                <tr key={row.name} className={`border-t border-gray-200 ${index % 2 ? "bg-gray-50" : "bg-white"}`}>
-                                    <th scope="row" className="px-4 py-2.5 text-left font-semibold">{row.name}</th>
+                                <tr
+                                    key={row.name}
+                                    className={`border-t border-gray-200 ${index % 2 ? "bg-gray-50" : "bg-white"}`}
+                                >
+                                    <th
+                                        scope="row"
+                                        className="px-4 py-2.5 text-left font-semibold"
+                                    >{row.name}</th>
                                     <td className="px-4 py-2.5 text-right">{formatMoney(row.revenue)}</td>
                                 </tr>
                             ))}
@@ -135,7 +194,11 @@ export default function SalesReport() {
             )}
 
             {rows.length > TOP_COUNT && (
-                <button type="button" className={`${OUTLINE_BUTTON} self-start`} onClick={() => setShowAll(!showAll)}>
+                <button
+                    type="button"
+                    className={`${OUTLINE_BUTTON} self-start`}
+                    onClick={() => setShowAll(!showAll)}
+                >
                     {showAll ? `Show Top ${TOP_COUNT}` : `Show All ${rows.length} Items`}
                 </button>
             )}

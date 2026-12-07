@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useState } from "react";
+import {Fragment, useEffect, useState} from "react";
 
 import ManagerLayout from "../../components/manager/ManagerLayout";
 import {
@@ -27,10 +27,10 @@ import {
 type PageSize = OrderFilters["size"];
 
 // Base meal prices (same as BUNDLE_PRICES in data_generator.py); anything above these is a drink or upcharge.
-const BASE_PRICES: Record<string, { label: string; price: number }> = {
-    BOWL: { label: "Bowl", price: 8.5 },
-    PLATE: { label: "Plate", price: 10.5 },
-    BIGGER_PLATE: { label: "Bigger Plate", price: 12.5 },
+const BASE_PRICES: Record<string, {label: string; price: number}> = {
+    BOWL: {label: "Bowl", price: 8.5},
+    PLATE: {label: "Plate", price: 10.5},
+    BIGGER_PLATE: {label: "Bigger Plate", price: 12.5},
 };
 
 const PAGE_SIZES: PageSize[] = [10, 25, 50];
@@ -65,7 +65,7 @@ function formatOrderTime(value: string): string {
  * @param bundle the bundle from the backend
  * @returns the bold label and the item list text
  */
-function describeBundle(bundle: OrderBundle): { label: string; items: string } {
+function describeBundle(bundle: OrderBundle): {label: string; items: string} {
     const key = bundle.bundleType.toUpperCase().replace(/\s*\+\s*DRINK$|_DRINK$/, "").replace(/\s+/g, "_");
     const base = BASE_PRICES[key];
     const upchargeTotal = bundle.items.reduce((sum, item) => sum + item.upcharge, 0);
@@ -93,7 +93,7 @@ function describeBundle(bundle: OrderBundle): { label: string; items: string } {
         return notes.length > 0 ? `${item.name} (${notes.join(", ")})` : item.name;
     });
 
-    return { label, items: items.join(", ") };
+    return {label, items: items.join(", ")};
 }
 
 
@@ -107,7 +107,7 @@ export default function ManagerOrders() {
     const [endDate, setEndDate] = useState(daysAgo(0));
     const [orderIdText, setOrderIdText] = useState("");
     const [itemId, setItemId] = useState("");
-    const [filters, setFilters] = useState<OrderFilters>({ start: daysAgo(0), end: daysAgo(0), page: 0, size: 10 });
+    const [filters, setFilters] = useState<OrderFilters>({start: daysAgo(0), end: daysAgo(0), page: 0, size: 10});
     const [orders, setOrders] = useState<OrderSummary[]>([]);
     const [totalCount, setTotalCount] = useState(0);
     const [isLoading, setIsLoading] = useState(true);
@@ -188,7 +188,7 @@ export default function ManagerOrders() {
         setEndDate(today);
         setOrderIdText("");
         setItemId("");
-        setFilters({ start: today, end: today, page: 0, size: filters.size });
+        setFilters({start: today, end: today, page: 0, size: filters.size});
     }
 
     /**
@@ -199,7 +199,7 @@ export default function ManagerOrders() {
     async function toggleItems(orderId: number): Promise<void> {
         if (openItems[orderId]) {
             setOpenItems((current) => {
-                const next = { ...current };
+                const next = {...current};
 
                 delete next[orderId];
 
@@ -208,14 +208,14 @@ export default function ManagerOrders() {
             return;
         }
 
-        setOpenItems((current) => ({ ...current, [orderId]: { isLoading: true, error: null, bundles: [] } }));
+        setOpenItems((current) => ({...current, [orderId]: {isLoading: true, error: null, bundles: []}}));
 
         try {
             const bundles = await getOrderItems(orderId);
 
-            setOpenItems((current) => ({ ...current, [orderId]: { isLoading: false, error: null, bundles } }));
+            setOpenItems((current) => ({...current, [orderId]: {isLoading: false, error: null, bundles}}));
         } catch (requestError) {
-            setOpenItems((current) => ({ ...current, [orderId]: { isLoading: false, error: errorMessage(requestError), bundles: [] } }));
+            setOpenItems((current) => ({...current, [orderId]: {isLoading: false, error: errorMessage(requestError), bundles: []}}));
         }
     }
 
@@ -247,28 +247,73 @@ export default function ManagerOrders() {
                     }}
                 >
                     <div>
-                        <label htmlFor="oh-start" className={LABEL}>Start Date</label>
-                        <input id="oh-start" className={INPUT} type="date" value={startDate} onChange={(event) => setStartDate(event.target.value)} required />
+                        <label
+                            htmlFor="oh-start"
+                            className={LABEL}
+                        >Start Date</label>
+                        <input
+                            id="oh-start"
+                            className={INPUT}
+                            type="date"
+                            value={startDate}
+                            onChange={(event) => setStartDate(event.target.value)}
+                            required
+                        />
                     </div>
                     <div>
-                        <label htmlFor="oh-end" className={LABEL}>End Date</label>
-                        <input id="oh-end" className={INPUT} type="date" value={endDate} onChange={(event) => setEndDate(event.target.value)} required />
+                        <label
+                            htmlFor="oh-end"
+                            className={LABEL}
+                        >End Date</label>
+                        <input
+                            id="oh-end"
+                            className={INPUT}
+                            type="date"
+                            value={endDate}
+                            onChange={(event) => setEndDate(event.target.value)}
+                            required
+                        />
                     </div>
                     <div>
-                        <label htmlFor="oh-id" className={LABEL}>Order ID</label>
-                        <input id="oh-id" className={INPUT} type="search" inputMode="numeric" placeholder="e.g. 104812" value={orderIdText} onChange={(event) => setOrderIdText(event.target.value)} />
+                        <label
+                            htmlFor="oh-id"
+                            className={LABEL}
+                        >Order ID</label>
+                        <input
+                            id="oh-id"
+                            className={INPUT}
+                            type="search"
+                            inputMode="numeric"
+                            placeholder="e.g. 104812"
+                            value={orderIdText}
+                            onChange={(event) => setOrderIdText(event.target.value)}
+                        />
                     </div>
                     <div>
-                        <label htmlFor="oh-item" className={LABEL}>Contains Item</label>
-                        <select id="oh-item" className={INPUT} value={itemId} onChange={(event) => setItemId(event.target.value)}>
+                        <label
+                            htmlFor="oh-item"
+                            className={LABEL}
+                        >Contains Item</label>
+                        <select
+                            id="oh-item"
+                            className={INPUT}
+                            value={itemId}
+                            onChange={(event) => setItemId(event.target.value)}
+                        >
                             <option value="">Any Item</option>
                             {menu.map((item) => (
-                                <option key={item.id} value={item.id}>{item.name}</option>
+                                <option
+                                    key={item.id}
+                                    value={item.id}
+                                >{item.name}</option>
                             ))}
                         </select>
                     </div>
                     <div className="flex flex-wrap gap-2">
-                        <button type="submit" className={RED_BUTTON}>Apply</button>
+                        <button
+                            type="submit"
+                            className={RED_BUTTON}
+                        >Apply</button>
                         <button
                             type="button"
                             onClick={clearFilters}
@@ -283,7 +328,10 @@ export default function ManagerOrders() {
             <p className="text-gray-700">
                 Orders from {filters.start === filters.end ? filters.start : `${filters.start} to ${filters.end}`}, newest first.
             </p>
-            <RequestStatus isLoading={isLoading} error={error} />
+            <RequestStatus
+                isLoading={isLoading}
+                error={error}
+            />
 
             {!isLoading && !error && orders.length === 0 && (
                 <p className="font-bold">No orders match these filters.</p>
@@ -295,12 +343,30 @@ export default function ManagerOrders() {
                         <caption className="sr-only">Customer orders, newest first</caption>
                         <thead className={TABLE_HEAD}>
                             <tr>
-                                <th scope="col" className="px-4 py-3 text-left">Order ID</th>
-                                <th scope="col" className="px-4 py-3 text-left">Ordered At</th>
-                                <th scope="col" className="px-4 py-3 text-right">Subtotal</th>
-                                <th scope="col" className="px-4 py-3 text-right">Tax</th>
-                                <th scope="col" className="px-4 py-3 text-right">Total</th>
-                                <th scope="col" className="px-4 py-3 text-left">Items</th>
+                                <th
+                                    scope="col"
+                                    className="px-4 py-3 text-left"
+                                >Order ID</th>
+                                <th
+                                    scope="col"
+                                    className="px-4 py-3 text-left"
+                                >Ordered At</th>
+                                <th
+                                    scope="col"
+                                    className="px-4 py-3 text-right"
+                                >Subtotal</th>
+                                <th
+                                    scope="col"
+                                    className="px-4 py-3 text-right"
+                                >Tax</th>
+                                <th
+                                    scope="col"
+                                    className="px-4 py-3 text-right"
+                                >Total</th>
+                                <th
+                                    scope="col"
+                                    className="px-4 py-3 text-left"
+                                >Items</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -311,7 +377,10 @@ export default function ManagerOrders() {
                                 return (
                                     <Fragment key={order.id}>
                                         <tr className={`border-t border-gray-200 ${index % 2 ? "bg-gray-50" : "bg-white"}`}>
-                                            <th scope="row" className="px-4 py-2.5 text-left font-semibold">#{order.id}</th>
+                                            <th
+                                                scope="row"
+                                                className="px-4 py-2.5 text-left font-semibold"
+                                            >#{order.id}</th>
                                             <td className="px-4 py-2.5">{formatOrderTime(order.orderedAt)}</td>
                                             <td className="px-4 py-2.5 text-right">{formatMoney(order.subtotal)}</td>
                                             <td className="px-4 py-2.5 text-right">{formatMoney(order.tax)}</td>
@@ -331,10 +400,19 @@ export default function ManagerOrders() {
                                             </td>
                                         </tr>
                                         {details && (
-                                            <tr id={detailId} className="bg-red-50">
-                                                <td colSpan={6} className="py-3 pl-8 pr-4">
+                                            <tr
+                                                id={detailId}
+                                                className="bg-red-50"
+                                            >
+                                                <td
+                                                    colSpan={6}
+                                                    className="py-3 pl-8 pr-4"
+                                                >
                                                     {details.isLoading && <p role="status">Loading items…</p>}
-                                                    {details.error && <p role="alert" className="font-semibold text-red-900">{details.error}</p>}
+                                                    {details.error && <p
+                                                        role="alert"
+                                                        className="font-semibold text-red-900"
+                                                    >{details.error}</p>}
                                                     {!details.isLoading && !details.error && details.bundles.length === 0 && <p>No items recorded for this order.</p>}
                                                     <ul className="flex flex-col gap-1.5">
                                                         {details.bundles.map((bundle, bundleIndex) => {
@@ -364,21 +442,27 @@ export default function ManagerOrders() {
                     <select
                         id="oh-per-page"
                         value={filters.size}
-                        onChange={(event) => setFilters({ ...filters, page: 0, size: Number(event.target.value) as PageSize })}
+                        onChange={(event) => setFilters({...filters, page: 0, size: Number(event.target.value) as PageSize})}
                         className={`min-h-11 rounded-lg border border-gray-500 bg-white px-2.5 py-2 text-gray-900 ${FOCUS}`}
                     >
                         {PAGE_SIZES.map((size) => (
-                            <option key={size} value={size}>{size}</option>
+                            <option
+                                key={size}
+                                value={size}
+                            >{size}</option>
                         ))}
                     </select>
                 </div>
                 <p>{firstShown}–{lastShown} of {totalCount}</p>
-                <nav aria-label="Order history pages" className="flex gap-1">
+                <nav
+                    aria-label="Order history pages"
+                    className="flex gap-1"
+                >
                     <button
                         type="button"
                         aria-label="Previous page"
                         disabled={!hasPrevious || isLoading}
-                        onClick={() => setFilters({ ...filters, page: filters.page - 1 })}
+                        onClick={() => setFilters({...filters, page: filters.page - 1})}
                         className={`inline-flex size-11 items-center justify-center rounded-full text-xl text-gray-900 hover:bg-gray-200 disabled:cursor-not-allowed disabled:text-gray-400 ${FOCUS}`}
                     >
                         <span aria-hidden="true">‹</span>
@@ -387,7 +471,7 @@ export default function ManagerOrders() {
                         type="button"
                         aria-label="Next page"
                         disabled={!hasNext || isLoading}
-                        onClick={() => setFilters({ ...filters, page: filters.page + 1 })}
+                        onClick={() => setFilters({...filters, page: filters.page + 1})}
                         className={`inline-flex size-11 items-center justify-center rounded-full text-xl text-gray-900 hover:bg-gray-200 disabled:cursor-not-allowed disabled:text-gray-400 ${FOCUS}`}
                     >
                         <span aria-hidden="true">›</span>

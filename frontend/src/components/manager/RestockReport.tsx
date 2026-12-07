@@ -1,6 +1,6 @@
-import { useEffect, useState } from "react";
+import {useEffect, useState} from "react";
 
-import { getRestockReport, type InventoryItem, type StorageFilter } from "../../services/managerRequests";
+import {getRestockReport, type InventoryItem, type StorageFilter} from "../../services/managerRequests";
 import {
     ReportCard,
     RequestStatus,
@@ -78,9 +78,16 @@ export default function RestockReport() {
             title="Restock Report"
             description="Items at or below their restock level, sorted by how far below they are. Short shelf life means order smaller amounts more often."
         >
-            <StorageFilters groupLabel="Filter restock report by storage" value={storage} onChange={setStorage} />
+            <StorageFilters
+                groupLabel="Filter restock report by storage"
+                value={storage}
+                onChange={setStorage}
+            />
 
-            <RequestStatus isLoading={isLoading} error={error} />
+            <RequestStatus
+                isLoading={isLoading}
+                error={error}
+            />
 
             {!isLoading && !error && items.length === 0 && (
                 <p className="font-bold">Nothing needs restocking here.</p>
@@ -92,13 +99,34 @@ export default function RestockReport() {
                         <caption className="sr-only">Items at or below restock level, furthest below first</caption>
                         <thead className={TABLE_HEAD}>
                             <tr>
-                                <th scope="col" className="px-4 py-3 text-left">Item</th>
-                                <th scope="col" className="px-4 py-3 text-left">Storage</th>
-                                <th scope="col" className="px-4 py-3 text-right">In Stock</th>
-                                <th scope="col" className="px-4 py-3 text-right">Restock At</th>
-                                <th scope="col" className="px-4 py-3 text-right">Amount Needed</th>
-                                <th scope="col" className="px-4 py-3 text-left">Below Restock By</th>
-                                <th scope="col" className="px-4 py-3 text-right">Shelf Life (Days)</th>
+                                <th
+                                    scope="col"
+                                    className="px-4 py-3 text-left"
+                                >Item</th>
+                                <th
+                                    scope="col"
+                                    className="px-4 py-3 text-left"
+                                >Storage</th>
+                                <th
+                                    scope="col"
+                                    className="px-4 py-3 text-right"
+                                >In Stock</th>
+                                <th
+                                    scope="col"
+                                    className="px-4 py-3 text-right"
+                                >Restock At</th>
+                                <th
+                                    scope="col"
+                                    className="px-4 py-3 text-right"
+                                >Amount Needed</th>
+                                <th
+                                    scope="col"
+                                    className="px-4 py-3 text-left"
+                                >Below Restock By</th>
+                                <th
+                                    scope="col"
+                                    className="px-4 py-3 text-right"
+                                >Shelf Life (Days)</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -106,8 +134,14 @@ export default function RestockReport() {
                                 const percent = shortfallPercent(item);
 
                                 return (
-                                    <tr key={item.id} className={`border-t border-gray-200 ${index % 2 ? "bg-gray-50" : "bg-white"}`}>
-                                        <th scope="row" className="px-4 py-2.5 text-left font-semibold">{item.name}</th>
+                                    <tr
+                                        key={item.id}
+                                        className={`border-t border-gray-200 ${index % 2 ? "bg-gray-50" : "bg-white"}`}
+                                    >
+                                        <th
+                                            scope="row"
+                                            className="px-4 py-2.5 text-left font-semibold"
+                                        >{item.name}</th>
                                         <td className="px-4 py-2.5">{STORAGE_NAMES[item.storageType] ?? item.storageType}</td>
                                         <td className="px-4 py-2.5 text-right">{item.currentQuantity}</td>
                                         <td className="px-4 py-2.5 text-right">{item.minimumRestock}</td>
@@ -115,8 +149,14 @@ export default function RestockReport() {
                                         <td className="px-4 py-2.5">
                                             <div className="flex items-center gap-2">
                                                 <span className="min-w-12 text-right">{Math.round(percent)}%</span>
-                                                <span aria-hidden="true" className="inline-block h-2.5 w-30 rounded bg-gray-200">
-                                                    <span className="block h-2.5 rounded bg-red-700" style={{ width: `${percent}%` }} />
+                                                <span
+                                                    aria-hidden="true"
+                                                    className="inline-block h-2.5 w-30 rounded bg-gray-200"
+                                                >
+                                                    <span
+                                                        className="block h-2.5 rounded bg-red-700"
+                                                        style={{width: `${percent}%`}}
+                                                    />
                                                 </span>
                                             </div>
                                         </td>

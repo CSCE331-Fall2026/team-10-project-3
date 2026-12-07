@@ -99,16 +99,16 @@ export async function addOrderItem(
     kind: "entrees" | "sides" | "drinks",
     item: MenuItem
 ): Promise<void> {
-  await send("POST", `/orders/bundles/${bundleId}/${kind}`, item);
+    await send("POST", `/orders/bundles/${bundleId}/${kind}`, item);
 }
 
 /** Summary of an order, matched to OrderController.kt on the backend. */
 export type OrderInfo = {
-  complete: boolean;
-  price: number;
-  size: number;
-  nextId: number;
-  bundleIds: number[];
+    complete: boolean;
+    price: number;
+    size: number;
+    nextId: number;
+    bundleIds: number[];
 }
 
 /**
@@ -116,14 +116,16 @@ export type OrderInfo = {
  * @returns the current order's summary
  */
 export async function getOrderInfo(): Promise<OrderInfo> {
-  const res = await send("GET", "/orders");
-  return res.json();
+    const res = await send("GET", "/orders");
+    return res.json();
 }
+
 
 /** Clears (deletes) the order currently held in the backend. */
 export async function deleteOrder(): Promise<void> {
-  await send("DELETE", "/orders");
+    await send("DELETE", "/orders");
 }
+
 
 /**
  * Applies a discount the order in backend.
@@ -131,8 +133,9 @@ export async function deleteOrder(): Promise<void> {
  * @param discount the discount to apply.
  */
 export async function setOrderDiscount(discount: unknown): Promise<void> {
-  await send("PUT", "/orders/discounts", discount);
+    await send("PUT", "/orders/discounts", discount);
 }
+
 
 /**
  * Reads whether a bundle has been made with split sides
@@ -140,13 +143,14 @@ export async function setOrderDiscount(discount: unknown): Promise<void> {
  * @returns true if the sides are split
  */
 export async function getOrderSplitSide(bundleId: number): Promise<boolean> {
-  const res = await send("GET", `/orders/bundles/${bundleId}/split-sides`);
-  return res.json();
+    const res = await send("GET", `/orders/bundles/${bundleId}/split-sides`);
+    return res.json();
 }
+
 
 /**
  * Writes backend order to the database and clears it.
  */
 export async function finalizeOrder(): Promise<void> {
-  await send("POST", "/orders");
+    await send("POST", "/orders");
 }

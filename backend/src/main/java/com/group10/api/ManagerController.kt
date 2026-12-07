@@ -13,13 +13,16 @@ import java.time.LocalDate
 import java.time.LocalDateTime
 import java.util.ArrayList
 
-
+/** Carries the menu fields that a manager can update. */
 data class MenuItemDTO(
     val category: String? = null,
     val price: Double? = null,
-    val premiumUpcharge : Double? = null,
+    val premiumUpcharge: Double? = null,
     val active: Boolean? = null,
 )
+
+
+/** Carries the stock and storage fields that a manager can update. */
 data class InventoryItemDTO(
     val currentQuantity: Double? = null,
     val minimumRestock: Double? = null,
@@ -27,6 +30,8 @@ data class InventoryItemDTO(
     val shelfLifetime: Int? = null
 )
 
+
+/** Carries optional account fields for a customer update. */
 data class CustomerInputDTO(
     val email: String? = null,
     val role: String? = null,
@@ -36,17 +41,20 @@ data class CustomerInputDTO(
 
 val model: ManagerModel = ManagerModel()
 
+
+/** Exposes manager endpoints for stock, menu, customer, and sales data. */
 @RestController
 @RequestMapping("/managers")
 class ManageController {
-
+    /** Returns the sale times for the requested menu item during today’s operating hours. */
     @GetMapping("/reports/x/{itemId}")
     fun getXReport(@PathVariable itemId: Int): ResponseEntity<List<LocalDateTime?>?> {
         val currentDate = LocalDateTime.now().toLocalDate()
-        val sales: ArrayList<LocalDateTime?>? = model.getMenuItemSalesOverTime(currentDate,currentDate,9,0,21,0, itemId)
+        val sales: ArrayList<LocalDateTime?>? = model.getMenuItemSalesOverTime(currentDate, currentDate, 9, 0, 21, 0, itemId)
         return ResponseEntity.ok((sales?.toList())) ?: ResponseEntity.badRequest().body(null)
     }
 
+    /** Returns menu item sales for the requested date and time range. */
     @GetMapping("/reports/sales")
     fun getSalesReport(
         @RequestParam startDate: LocalDateTime,
@@ -67,19 +75,19 @@ class ManageController {
         return ResponseEntity.ok(sales.toList())
     }
 
-    // storage type can be "all", "pantry", "freeze", "refrigerator"
+    /** Returns low-stock inventory for the requested storage category. */
     @GetMapping("/reports/restock/{storage_type}")
     fun getRestockReport(@PathVariable("storage_type") storageType: String): ResponseEntity<List<InventoryItem?>?> {
-        try{
+        try {
             queryHelper(storageType, true)
             return ResponseEntity.ok(model.inventoryItems.toList())
-        }
-        catch(e: RuntimeException){
+        } catch (e: RuntimeException) {
             return ResponseEntity.badRequest().body(null)
         }
     }
 
 
+    /** Returns the daily usage of ingredients in the requested storage category. */
     @GetMapping("/reports/usage/{storage_type}")
     fun getUsageInformation(
         @PathVariable("storage_type") storageType: String,
@@ -111,23 +119,27 @@ class ManageController {
     }
 
 
-
-    // /items?storage=freezer&
+    /** Returns inventory for the selected storage category and stock filter. */
     @GetMapping("/inventory")
-    fun inventoryQuery(@RequestParam storageType: String, @RequestParam(defaultValue = "false") lowStock: Boolean): ResponseEntity<List<InventoryItem?>?>{
+    fun inventoryQuery(@RequestParam storageType: String, @RequestParam(defaultValue = "false") lowStock: Boolean): ResponseEntity<List<InventoryItem?>?> {
         try {
             queryHelper(storageType, lowStock)
             return ResponseEntity.ok(model.inventoryItems.toList())
-        }
-        catch(e: Exception){
+        } catch (e: Exception) {
             return ResponseEntity.badRequest().body(null)
         }
-
     }
+
+    /**
+     * Refreshes the inventory cache using the selected storage category and stock filter.
+     *
+     * @param storageType the storage category to query
+     * @param lowStock whether to load only items that need restocking
+     */
     private fun queryHelper(storageType: String, lowStock: Boolean) {
         var query = ""
-        //low stock query
-        if(lowStock) {
+        // Match the low-stock query with a storage category when one is selected.
+        if (lowStock) {
             query = InventoryQuery.LOWSTOCK.sql
             query += when (storageType.lowercase()) {
                 "all" -> ""
@@ -136,8 +148,7 @@ class ManageController {
                 "refrigerator" -> "AND storage_type = 'Refrigerated'"
                 else -> throw IllegalArgumentException("Unknown storage type: $storageType")
             }
-        }
-        else {
+        } else {
             query = when (storageType.lowercase()) {
                 "all" -> InventoryQuery.ALL.sql
                 "pantry" -> InventoryQuery.DRY.sql
@@ -149,23 +160,25 @@ class ManageController {
         model.refreshInventory(query)
     }
 
+    /** Refreshes and returns the manager’s menu item list. */
     @GetMapping("/menu")
     fun getMenuItems(): ResponseEntity<List<MenuItem>?> {
         model.refreshMenuItems("SELECT * FROM menu_item")
         return ResponseEntity.ok(model.menuItems.toList())
     }
 
+    /** Refreshes and returns the stored customer orders. */
     @GetMapping("/orders/customer")
     fun getCustomerOrders(): ResponseEntity<List<CustomerOrder?>?> {
         model.refreshCustomerOrders()
         val customerOrders = model.customerOrders
-        return customerOrders?.let{
+        return customerOrders?.let {
             ResponseEntity.ok(model.customerOrders.toList())
         } ?: ResponseEntity.badRequest().body(null)
-
     }
 
 
+    /** Updates the supplied inventory fields for the named item. */
     @PatchMapping("/inventory/{inventory_item_name}")
     fun updateInventoryItem(@PathVariable("inventory_item_name") itemName: String, @RequestBody inventoryItem: InventoryItemDTO) {
         inventoryItem.storageType?.let {
@@ -181,9 +194,9 @@ class ManageController {
         inventoryItem.currentQuantity?.let {
             model.updateInventoryItem(itemName, "current_quantity", inventoryItem.currentQuantity.toString())
         }
-
     }
 
+    /** Updates the supplied menu fields for the named item. */
     @PatchMapping("/menu/{menu_item_name}")
     fun updateMenuItem(@PathVariable("menu_item_name") itemName: String, @RequestBody menuItem: MenuItemDTO) {
         menuItem.category?.let {
@@ -196,24 +209,25 @@ class ManageController {
             model.updateMenuItem(itemName, "price", menuItem.price.toString())
         }
         menuItem.active?.let {
-            model.updateMenuItem(itemName, "status", if(it) "ACTIVE" else "INACTIVE")
+            model.updateMenuItem(itemName, "status", if (it) "ACTIVE" else "INACTIVE")
         }
-
     }
 
+    /** Updates the supplied account fields for the customer identified by email. */
     @PatchMapping("/users/{userEmail}")
     fun updateCustomerInformation(@PathVariable("userEmail") userEmail: String, @RequestBody customer: CustomerInputDTO) {
         customer.role?.let {
-            model.updateCustomer(userEmail, "role",customer.role)
+            model.updateCustomer(userEmail, "role", customer.role)
         }
         customer.rewardScore?.let {
             model.updateCustomer(userEmail, "reward_score", customer.rewardScore.toString())
         }
         customer.email?.let {
-            model.updateCustomer(userEmail, "email",customer.email)
+            model.updateCustomer(userEmail, "email", customer.email)
         }
     }
 
+    /** Returns the list of customer accounts. */
     @GetMapping("/users")
     fun getCustomers(): ResponseEntity<List<Customer?>?> = ResponseEntity.ok(model.loadCustomers())
 }

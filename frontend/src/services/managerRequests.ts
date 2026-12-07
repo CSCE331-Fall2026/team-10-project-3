@@ -145,7 +145,7 @@ async function send(method: string, path: string, body?: unknown): Promise<Respo
         res = await fetch(`${API_BASE_URL}${path}`, {
             method,
             credentials: "include",
-            headers: body === undefined ? undefined : { "Content-Type": "application/json" },
+            headers: body === undefined ? undefined : {"Content-Type": "application/json"},
             body: body === undefined ? undefined : JSON.stringify(body),
         });
     } catch {
@@ -195,7 +195,7 @@ function filterByStorage(items: InventoryItem[], storage: StorageFilter): Invent
  */
 async function readError(res: Response): Promise<string> {
     try {
-        const data = await res.json() as { error?: string };
+        const data = await res.json() as {error?: string};
 
         if (data.error) {
             return data.error;

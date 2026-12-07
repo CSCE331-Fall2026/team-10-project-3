@@ -1,13 +1,13 @@
-
 package com.group10;
 
 import java.util.AbstractMap;
 import java.util.ArrayList;
 
+
 /**
- * Managers the entries in an order bundle.
+ * Manages the entries in an order bundle.
  *
- * <p>This class managers all menu items added to an order bundle, ensuring that they meet the requirements of their
+ * <p>This class manages all menu items added to an order bundle, ensuring that they meet the requirements of their
  * respective bundle, and that, when the user decides to complete the order, the meal is valid. This class consists of the
  * attributes type: A String that tracks what bundle type the meal is (i.e. "Bowl", "Plate", "Bigger Plate"); maxEntrees:
  * An integer which keeps track of how many entrees the meal can fit; and entrees, sides, and drinks: String ArrayLists which
@@ -18,14 +18,12 @@ import java.util.ArrayList;
  */
 public class Meal {
 
-
     private String type;
     private int maxEntrees;
     private boolean splitSide = false;
     private ArrayList<String> entrees;
     private ArrayList<String> sides;
     private ArrayList<String> drinks;
-
 
     /**
      * The constructor method for Meal.
@@ -46,9 +44,9 @@ public class Meal {
      * Sets the bundle-type and maxEntrees attributes depending on the given input.
      *
      * <p>This method has three cases. If the inputted type is "Bowl", maxEntrees is set to 1 and
-     *type is set to Bowl. "Plate" sets the maxEntrees variable to 2, then sets type to "Plate".
-     *"Bigger Plate" sets maxEntrees to 3, and type is set to "Bigger Plate". If it is not one of
-     *these three types, it is an invalid meal type and an error is thrown.</p>
+     * type is set to Bowl. "Plate" sets the maxEntrees variable to 2, then sets type to "Plate".
+     * "Bigger Plate" sets maxEntrees to 3, and type is set to "Bigger Plate". If it is not one of
+     * these three types, it is an invalid meal type and an error is thrown.</p>
      *
      * @param type the String specifying the bundle type; must be: "Bowl", "Plate", "Bigger Plate".
      *
@@ -199,28 +197,26 @@ public class Meal {
      * @return a SimpleEntry containing the type in all caps (i.e. "ENTREE", "SIDE", "DRINK") as the key and the item as the value.
      * If the item is not present, null is returned.
      */
-    public AbstractMap.SimpleEntry<String, String> findTypeAndName(String item){
-        for(String entree : entrees){
-            if(item.contains(entree)){
+    public AbstractMap.SimpleEntry<String, String> findTypeAndName(String item) {
+        for (String entree : entrees) {
+            if (item.contains(entree)) {
                 return new AbstractMap.SimpleEntry<>("ENTREE", entree);
             }
         }
-        for(String side : sides){
-            if(item.contains(side)){
+        for (String side : sides) {
+            if (item.contains(side)) {
                 return new AbstractMap.SimpleEntry<>("SIDE", side);
             }
         }
 
-        for(String drink : drinks){
-            if(item.contains(drink)){
+        for (String drink : drinks) {
+            if (item.contains(drink)) {
                 return new AbstractMap.SimpleEntry<>("DRINK", drink);
             }
         }
 
         return null;
     }
-
-
 
     /**
      * Gets the status of whether the meal's sides are split.

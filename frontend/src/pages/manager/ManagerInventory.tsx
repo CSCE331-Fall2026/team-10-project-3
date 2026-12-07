@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import {useEffect, useRef, useState} from "react";
 
 import ManagerLayout from "../../components/manager/ManagerLayout";
 import {
@@ -22,12 +22,12 @@ import {
 
 type FilterName = "All" | "Low Stock" | "Pantry" | "Fridge" | "Freezer";
 
-const FILTERS: { name: FilterName; storage: StorageFilter; lowStock: boolean }[] = [
-    { name: "All", storage: "all", lowStock: false },
-    { name: "Low Stock", storage: "all", lowStock: true },
-    { name: "Pantry", storage: "pantry", lowStock: false },
-    { name: "Fridge", storage: "fridge", lowStock: false },
-    { name: "Freezer", storage: "freezer", lowStock: false },
+const FILTERS: {name: FilterName; storage: StorageFilter; lowStock: boolean}[] = [
+    {name: "All", storage: "all", lowStock: false},
+    {name: "Low Stock", storage: "all", lowStock: true},
+    {name: "Pantry", storage: "pantry", lowStock: false},
+    {name: "Fridge", storage: "fridge", lowStock: false},
+    {name: "Freezer", storage: "freezer", lowStock: false},
 ];
 
 const STORAGE_NAMES: Record<StorageType, string> = {
@@ -51,21 +51,21 @@ type EditForm = {
  * @param form the values in the form
  * @returns the changes to send, or an error sentence
  */
-function buildEdit(item: InventoryItem, form: EditForm): { edit?: InventoryEdit; error?: string } {
+function buildEdit(item: InventoryItem, form: EditForm): {edit?: InventoryEdit; error?: string} {
     const quantity = Number(form.currentQuantity);
     const restock = Number(form.minimumRestock);
     const shelfLife = Number(form.shelfLifeDays);
 
     if (form.currentQuantity.trim() === "" || !Number.isFinite(quantity) || quantity < 0) {
-        return { error: "Current Quantity must be a number 0 or greater." };
+        return {error: "Current Quantity must be a number 0 or greater."};
     }
 
     if (form.minimumRestock.trim() === "" || !Number.isFinite(restock) || restock < 0) {
-        return { error: "Restock Level must be a number 0 or greater." };
+        return {error: "Restock Level must be a number 0 or greater."};
     }
 
     if (!Number.isInteger(shelfLife) || shelfLife < 1) {
-        return { error: "Shelf Life must be a whole number of days, 1 or more." };
+        return {error: "Shelf Life must be a whole number of days, 1 or more."};
     }
 
     const edit: InventoryEdit = {};
@@ -86,7 +86,7 @@ function buildEdit(item: InventoryItem, form: EditForm): { edit?: InventoryEdit;
         edit.shelfLifetime = shelfLife;
     }
 
-    return { edit };
+    return {edit};
 }
 
 
@@ -166,7 +166,7 @@ export default function ManagerInventory() {
             return;
         }
 
-        const { edit, error } = buildEdit(editing, form);
+        const {edit, error} = buildEdit(editing, form);
 
         if (error || !edit) {
             setFormError(error ?? "Check the form and try again.");
@@ -255,7 +255,10 @@ export default function ManagerInventory() {
                         }}
                     >
                         <div>
-                            <label htmlFor="inv-qty" className={LABEL}>Current Quantity</label>
+                            <label
+                                htmlFor="inv-qty"
+                                className={LABEL}
+                            >Current Quantity</label>
                             <input
                                 id="inv-qty"
                                 className={INPUT}
@@ -263,11 +266,14 @@ export default function ManagerInventory() {
                                 min="0"
                                 step="any"
                                 value={form.currentQuantity}
-                                onChange={(event) => setForm({ ...form, currentQuantity: event.target.value })}
+                                onChange={(event) => setForm({...form, currentQuantity: event.target.value})}
                             />
                         </div>
                         <div>
-                            <label htmlFor="inv-restock" className={LABEL}>Restock Level</label>
+                            <label
+                                htmlFor="inv-restock"
+                                className={LABEL}
+                            >Restock Level</label>
                             <input
                                 id="inv-restock"
                                 className={INPUT}
@@ -276,17 +282,23 @@ export default function ManagerInventory() {
                                 step="any"
                                 aria-describedby="inv-restock-hint"
                                 value={form.minimumRestock}
-                                onChange={(event) => setForm({ ...form, minimumRestock: event.target.value })}
+                                onChange={(event) => setForm({...form, minimumRestock: event.target.value})}
                             />
-                            <p id="inv-restock-hint" className="mt-1.5 text-sm text-gray-600">Low Stock when at or below this.</p>
+                            <p
+                                id="inv-restock-hint"
+                                className="mt-1.5 text-sm text-gray-600"
+                            >Low Stock when at or below this.</p>
                         </div>
                         <div>
-                            <label htmlFor="inv-storage" className={LABEL}>Storage Type</label>
+                            <label
+                                htmlFor="inv-storage"
+                                className={LABEL}
+                            >Storage Type</label>
                             <select
                                 id="inv-storage"
                                 className={INPUT}
                                 value={form.storageType}
-                                onChange={(event) => setForm({ ...form, storageType: event.target.value as StorageType })}
+                                onChange={(event) => setForm({...form, storageType: event.target.value as StorageType})}
                             >
                                 <option value="Dry">Pantry (Dry)</option>
                                 <option value="Refrigerated">Fridge (Refrigerated)</option>
@@ -294,7 +306,10 @@ export default function ManagerInventory() {
                             </select>
                         </div>
                         <div>
-                            <label htmlFor="inv-shelf" className={LABEL}>Shelf Life (Days)</label>
+                            <label
+                                htmlFor="inv-shelf"
+                                className={LABEL}
+                            >Shelf Life (Days)</label>
                             <input
                                 id="inv-shelf"
                                 className={INPUT}
@@ -303,12 +318,19 @@ export default function ManagerInventory() {
                                 step="1"
                                 aria-describedby="inv-shelf-hint"
                                 value={form.shelfLifeDays}
-                                onChange={(event) => setForm({ ...form, shelfLifeDays: event.target.value })}
+                                onChange={(event) => setForm({...form, shelfLifeDays: event.target.value})}
                             />
-                            <p id="inv-shelf-hint" className="mt-1.5 text-sm text-gray-600">Optional. Whole number, 1 or more.</p>
+                            <p
+                                id="inv-shelf-hint"
+                                className="mt-1.5 text-sm text-gray-600"
+                            >Optional. Whole number, 1 or more.</p>
                         </div>
                         <div className="col-span-full flex flex-wrap gap-2">
-                            <button type="submit" className={RED_BUTTON} disabled={isSaving}>
+                            <button
+                                type="submit"
+                                className={RED_BUTTON}
+                                disabled={isSaving}
+                            >
                                 {isSaving ? "Saving…" : "Save Changes"}
                             </button>
                             <button
@@ -326,7 +348,10 @@ export default function ManagerInventory() {
                 </section>
             )}
 
-            <RequestStatus isLoading={false} error={loadError} />
+            <RequestStatus
+                isLoading={false}
+                error={loadError}
+            />
 
             <h2 className="mt-2 text-2xl font-bold">Items</h2>
             <ul className="grid grid-cols-[repeat(auto-fill,minmax(180px,1fr))] gap-4">
@@ -344,7 +369,17 @@ export default function ManagerInventory() {
                             </p>
                             {isLow && (
                                 <p className="flex items-center gap-1.5 text-sm font-bold text-red-800">
-                                    <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                                    <svg
+                                        aria-hidden="true"
+                                        width="16"
+                                        height="16"
+                                        viewBox="0 0 24 24"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        strokeWidth="2.5"
+                                        strokeLinecap="round"
+                                        strokeLinejoin="round"
+                                    >
                                         <path d="M12 9v4" />
                                         <path d="M12 17h.01" />
                                         <path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z" />

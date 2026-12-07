@@ -12,6 +12,7 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.*;
 
+
 /**
  * Manages data retrieval, filtering, and modification for manager application data functions.
  *
@@ -184,10 +185,10 @@ public class ManagerModel {
      */
     private void loadCustomerOrders() throws SQLException {
         String getOrdersQuery =
-                "SELECT id, ordered_at, tax_amount, total_amount, status FROM customer_order";
+            "SELECT id, ordered_at, tax_amount, total_amount, status FROM customer_order";
 
         try (Connection connection = DatabaseConnection.getConnection();
-                Statement statement = connection.createStatement()) {
+            Statement statement = connection.createStatement()) {
             ResultSet queryResult = statement.executeQuery(getOrdersQuery);
 
             while (queryResult.next()) {
@@ -212,7 +213,7 @@ public class ManagerModel {
      */
     private void loadInventory(String query) throws SQLException {
         try (Connection connection = DatabaseConnection.getConnection();
-                Statement statement = connection.createStatement()) {
+            Statement statement = connection.createStatement()) {
             ResultSet queryResult = statement.executeQuery(query);
 
             while (queryResult.next()) {
@@ -224,7 +225,7 @@ public class ManagerModel {
                 int shelfLifeDays = queryResult.getInt("shelf_life_days");
 
                 InventoryItem inventory = new InventoryItem(
-                        id, name, currentQuantity, minimumRestock, storageType, shelfLifeDays);
+                    id, name, currentQuantity, minimumRestock, storageType, shelfLifeDays);
 
                 inventoryItems.add(inventory);
             }
@@ -239,7 +240,7 @@ public class ManagerModel {
      */
     private void loadMenuItems(String query) throws SQLException {
         try (Connection connection = DatabaseConnection.getConnection();
-                Statement statement = connection.createStatement()) {
+            Statement statement = connection.createStatement()) {
             ResultSet queryResult = statement.executeQuery(query);
 
             while (queryResult.next()) {
@@ -266,24 +267,24 @@ public class ManagerModel {
      * @throws SQLException if database access or query execution fails.
      */
     public Map<LocalDate, HashMap<String, Double>> getInventoryUsageOverRange(
-            LocalDate startDate, LocalDate endDate) throws SQLException {
+        LocalDate startDate, LocalDate endDate) throws SQLException {
         Map<LocalDate, HashMap<String, Double>> result = new TreeMap<>();
 
         // Join order, recipe, and inventory tables to calculate daily inventory usage.
         String massQuery = "SELECT "
-                + "DATE(customer_order.ordered_at) AS day, inventory.name AS product, "
-                + "SUM(recipe_item.quantity_needed * item_order.portion) AS total_used "
-                + "FROM customer_order JOIN order_bundle "
-                + "ON order_bundle.order_id = customer_order.id "
-                + "JOIN item_order ON item_order.bundle_id = order_bundle.id "
-                + "JOIN recipe_item ON recipe_item.menu_item_id = item_order.menu_item_id "
-                + "JOIN inventory ON inventory.id = recipe_item.inventory_id "
-                + "WHERE customer_order.ordered_at >= ? AND customer_order.ordered_at < ? "
-                + "GROUP BY DATE(customer_order.ordered_at), inventory.id, inventory.name "
-                + "ORDER BY day";
+                           + "DATE(customer_order.ordered_at) AS day, inventory.name AS product, "
+                           + "SUM(recipe_item.quantity_needed * item_order.portion) AS total_used "
+                           + "FROM customer_order JOIN order_bundle "
+                           + "ON order_bundle.order_id = customer_order.id "
+                           + "JOIN item_order ON item_order.bundle_id = order_bundle.id "
+                           + "JOIN recipe_item ON recipe_item.menu_item_id = item_order.menu_item_id "
+                           + "JOIN inventory ON inventory.id = recipe_item.inventory_id "
+                           + "WHERE customer_order.ordered_at >= ? AND customer_order.ordered_at < ? "
+                           + "GROUP BY DATE(customer_order.ordered_at), inventory.id, inventory.name "
+                           + "ORDER BY day";
 
         try (Connection connection = DatabaseConnection.getConnection();
-                PreparedStatement statement = connection.prepareStatement(massQuery)) {
+            PreparedStatement statement = connection.prepareStatement(massQuery)) {
             statement.setObject(1, startDate.atStartOfDay());
             statement.setObject(2, endDate.plusDays(1).atStartOfDay());
 
@@ -316,18 +317,18 @@ public class ManagerModel {
      * @throws SQLException if database access or query execution fails.
      */
     public ArrayList<LocalDateTime> getMenuItemSalesOverTime(
-            LocalDate startDate, LocalDate endDate, int startHour, int startMinute,
-            int endHour, int endMinute, int itemID) throws SQLException {
+        LocalDate startDate, LocalDate endDate, int startHour, int startMinute,
+        int endHour, int endMinute, int itemID) throws SQLException {
         String query = "SELECT customer_order.ordered_at AS time "
-                + "FROM customer_order "
-                + "INNER JOIN order_bundle ON customer_order.id = order_bundle.order_id "
-                + "INNER JOIN item_order ON order_bundle.id = item_order.bundle_id "
-                + "WHERE ordered_at >= ? AND ordered_at < ? "
-                + "AND (? = -1 OR item_order.menu_item_id = ?)";
+                       + "FROM customer_order "
+                       + "INNER JOIN order_bundle ON customer_order.id = order_bundle.order_id "
+                       + "INNER JOIN item_order ON order_bundle.id = item_order.bundle_id "
+                       + "WHERE ordered_at >= ? AND ordered_at < ? "
+                       + "AND (? = -1 OR item_order.menu_item_id = ?)";
         ArrayList<LocalDateTime> times = new ArrayList<>();
 
         try (Connection connection = DatabaseConnection.getConnection();
-                PreparedStatement statement = connection.prepareStatement(query)) {
+            PreparedStatement statement = connection.prepareStatement(query)) {
             statement.setObject(1, startDate.atTime(startHour, startMinute));
             statement.setObject(2, endDate.atTime(endHour, endMinute));
             statement.setObject(3, itemID);
@@ -343,7 +344,6 @@ public class ManagerModel {
         return times;
     }
 
-
     /**
      * Gets the number of items sold for each category over a specified time range.
      *
@@ -357,30 +357,38 @@ public class ManagerModel {
      * @throws SQLException if database access or query execution fails.
      */
     public ArrayList<SaleRow> getMenuItemSales(
-            LocalDate startDate, LocalDate endDate, int startHour, int startMinute,
-            int endHour, int endMinute) throws SQLException {
-        String query = "SELECT menu_item.name,  COUNT(*) AS quantity, SUM(order_bundle.unit_price) AS profit FROM customer_order " +
-                "INNER JOIN order_bundle " +
-                "ON customer_order.id = order_bundle.order_id " +
-                "INNER JOIN item_order "  +
-                "ON order_bundle.id = item_order.bundle_id " +
-                "INNER JOIN menu_item " +
-                "ON item_order.menu_item_id = menu_item.id " +
-                "WHERE ordered_at >= ? " +
-                "AND ordered_at <= ? " +
-                "GROUP BY menu_item.name ";
+        LocalDate startDate, LocalDate endDate, int startHour, int startMinute,
+        int endHour, int endMinute) throws SQLException {
+        String query = "SELECT menu_item.name,  COUNT(*) AS quantity, SUM(order_bundle.unit_price) AS profit FROM customer_order "
+                       +
+                       "INNER JOIN order_bundle "
+                       +
+                       "ON customer_order.id = order_bundle.order_id "
+                       +
+                       "INNER JOIN item_order "
+                       +
+                       "ON order_bundle.id = item_order.bundle_id "
+                       +
+                       "INNER JOIN menu_item "
+                       +
+                       "ON item_order.menu_item_id = menu_item.id "
+                       +
+                       "WHERE ordered_at >= ? "
+                       +
+                       "AND ordered_at <= ? "
+                       +
+                       "GROUP BY menu_item.name ";
         ArrayList<SaleRow> items = new ArrayList<>();
 
         try (Connection connection = DatabaseConnection.getConnection();
-             PreparedStatement statement = connection.prepareStatement(query)) {
+            PreparedStatement statement = connection.prepareStatement(query)) {
             statement.setObject(1, startDate.atTime(startHour, startMinute));
             statement.setObject(2, endDate.atTime(endHour, endMinute));
 
             ResultSet queryResult = statement.executeQuery();
 
-
             while (queryResult.next()) {
-                items.add(new SaleRow(queryResult.getString("name"),queryResult.getInt("quantity"),queryResult.getDouble("profit")));
+                items.add(new SaleRow(queryResult.getString("name"), queryResult.getInt("quantity"), queryResult.getDouble("profit")));
             }
         }
 
@@ -399,7 +407,7 @@ public class ManagerModel {
         String sql = "UPDATE inventory SET " + attribute + " = ? WHERE name = ?";
 
         try (Connection connection = DatabaseConnection.getConnection();
-                PreparedStatement statement = connection.prepareStatement(sql)) {
+            PreparedStatement statement = connection.prepareStatement(sql)) {
             if (attribute.equals("current_quantity") || attribute.equals("minimum_restock")) {
                 statement.setDouble(1, Double.parseDouble(value));
             } else if (attribute.equals("shelf_life_days")) {
@@ -425,7 +433,7 @@ public class ManagerModel {
         String sql = "UPDATE menu_item SET " + attribute + " = ? WHERE name = ?";
 
         try (Connection connection = DatabaseConnection.getConnection();
-                PreparedStatement statement = connection.prepareStatement(sql)) {
+            PreparedStatement statement = connection.prepareStatement(sql)) {
             if (attribute.equals("price") || attribute.equals("premium_upcharge")) {
                 statement.setDouble(1, Double.parseDouble(value));
             } else {
@@ -437,11 +445,11 @@ public class ManagerModel {
         }
     }
 
-    public void updateCustomer(String email, String attribute, String updatedAttribute) throws SQLException{
+    public void updateCustomer(String email, String attribute, String updatedAttribute) throws SQLException {
         String sql = "UPDATE customer SET " + attribute + " = ? WHERE email = ?";
 
         try (Connection connection = DatabaseConnection.getConnection();
-             PreparedStatement statement = connection.prepareStatement(sql)) {
+            PreparedStatement statement = connection.prepareStatement(sql)) {
 
             if (attribute.equals("email") || attribute.equals("role")) {
                 statement.setString(1, updatedAttribute);
@@ -456,20 +464,18 @@ public class ManagerModel {
 
     public List<Customer> loadCustomers() throws SQLException {
         String query = "SELECT id, email, role, reward_score FROM customer ";
-            ArrayList<Customer> customers = new ArrayList<>();
+        ArrayList<Customer> customers = new ArrayList<>();
 
-            try (Connection connection = DatabaseConnection.getConnection();
-                 PreparedStatement statement = connection.prepareStatement(query)) {
+        try (Connection connection = DatabaseConnection.getConnection();
+            PreparedStatement statement = connection.prepareStatement(query)) {
 
-                ResultSet queryResult = statement.executeQuery();
+            ResultSet queryResult = statement.executeQuery();
 
-
-                while (queryResult.next()) {
-                    customers.add(new Customer(queryResult.getInt("id"), queryResult.getString("email"), queryResult.getString("role"), queryResult.getInt("reward_score")));
-                }
+            while (queryResult.next()) {
+                customers.add(new Customer(queryResult.getInt("id"), queryResult.getString("email"), queryResult.getString("role"), queryResult.getInt("reward_score")));
             }
-
-            return customers.stream().toList();
         }
 
+        return customers.stream().toList();
+    }
 }

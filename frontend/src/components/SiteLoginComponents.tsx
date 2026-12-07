@@ -1,7 +1,7 @@
-import { useState } from "react";
+import {useState} from "react";
 import ButtonLink from "./ButtonLink";
 
-import { clearCart } from "../services/localCart";
+import {clearCart} from "../services/localCart";
 
 const USERKEY = "user"
 
@@ -16,7 +16,11 @@ export function LogInOutButton({className = ""}) {
     const styling = `px-6 py-3 rounded-xl font-bold ${className} min-w-30 text-center`
 
     if (!loggedIn) {
-        return (<ButtonLink text="Login" to="/login" className={styling}/>);
+        return (<ButtonLink
+            text="Login"
+            to="/login"
+            className={styling}
+        />);
     }
 
     return (
@@ -36,10 +40,10 @@ export function LogInOutButton({className = ""}) {
 }
 
 type Customer = {
-  id: number;
-  email: string;
-  role: string;
-  rewardScore: number;
+    id: number;
+    email: string;
+    role: string;
+    rewardScore: number;
 };
 
 /**
@@ -48,78 +52,81 @@ type Customer = {
  * @returns the role of the customer (customer, cashier, manager)
  */
 export async function getCustomerRole(email: string): Promise<string> {
-  const response = await fetch(
-    `${import.meta.env.VITE_API_BASE_URL}/orders/users/${encodeURIComponent(email)}`,
-  );
+    const response = await fetch(
+        `${import.meta.env.VITE_API_BASE_URL}/orders/users/${encodeURIComponent(email)}`,
+    );
 
-  if (!response.ok) {
-    throw new Error("Failed to load customer info");
-  }
+    if (!response.ok) {
+        throw new Error("Failed to load customer info");
+    }
 
-  const customer = (await response.json()) as Customer;
+    const customer = (await response.json()) as Customer;
 
-  if (typeof customer.role !== "string") {
-    throw new Error("Backend did not send a customer role");
-  }
+    if (typeof customer.role !== "string") {
+        throw new Error("Backend did not send a customer role");
+    }
 
-  return customer.role;
+    return customer.role;
 }
+
 
 /**
  * Reads the customer's role from local storage.
  * @returns the currently logged in user's role, falls back to "customer" on failure
  */
 export function getCurrentCustomerRole(): string {
-  const stored = localStorage.getItem(USERKEY);
-  if (stored === null) {
-    return "customer";
-  }
+    const stored = localStorage.getItem(USERKEY);
+    if (stored === null) {
+        return "customer";
+    }
 
-  try {
-    const user = JSON.parse(stored) as {role?: string;};
+    try {
+        const user = JSON.parse(stored) as {role?: string;};
 
-    return user.role? user.role : "customer";
-  } catch {
-    return "customer";
-  }
+        return user.role ? user.role : "customer";
+    } catch {
+        return "customer";
+    }
 }
+
 
 /**
  * Get name to call customer from local storage.
  * @returns first name if includeLastName is false, full name otherwise, their trimmed email if their name is missing, or null if the user doesn't have their data in local storage
  */
 export function getCustomerName(includeLastName: boolean): string | null {
-  const stored = localStorage.getItem(USERKEY);
-  if ( stored === null) {
-    return null;
-  }
-
-  try {
-    const user = JSON.parse(stored) as {
-      name?: string;
-      email?: string;
-    };
-
-    const name = user.name?.trim();
-
-    // returns first name + last name (if its inclusion is set true)
-    if (name) {
-      return includeLastName ? name : name.split(" ")[0];
+    const stored = localStorage.getItem(USERKEY);
+    if (stored === null) {
+        return null;
     }
 
-    // name is null -> refer to user by their email
-    const email = user.email?.trim();
+    try {
+        const user = JSON.parse(stored) as {
+            name?: string;
+            email?: string;
+        };
 
-    return email ? email.split("@")[0] : null;
-  } catch {
-    return null;
-  }
+        const name = user.name?.trim();
+
+        // returns first name + last name (if its inclusion is set true)
+        if (name) {
+            return includeLastName ? name : name.split(" ")[0];
+        }
+
+        // name is null -> refer to user by their email
+        const email = user.email?.trim();
+
+        return email ? email.split("@")[0] : null;
+    } catch {
+        return null;
+    }
 }
+
 
 /**
  * Reads whether the user is logged in with respect to local storage.
  * @returns true if local storage has the user's information
  */
-export function loggedInLocally(): boolean  {
+export function loggedInLocally(): boolean {
     return (localStorage.getItem(USERKEY) !== null);
 }

@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import {Link} from "react-router-dom";
 
 import ManagerLayout from "../../components/manager/ManagerLayout";
 
@@ -10,10 +10,10 @@ const TODAY = new Date().toLocaleDateString("en-US", {
 });
 
 const LINKS = [
-    { to: "/manager/inventory", label: "Open Inventory", text: "Check stock levels and update any item." },
-    { to: "/manager/menu", label: "Open Menu Configuration", text: "Turn items on or off and edit prices." },
-    { to: "/manager/orders", label: "View Order History", text: "Find past orders and see what was in them." },
-    { to: "/manager/analysis", label: "Run X-Report", text: "See today's revenue by hour and other reports." },
+    {to: "/manager/inventory", label: "Open Inventory", text: "Check stock levels and update any item."},
+    {to: "/manager/menu", label: "Open Menu Configuration", text: "Turn items on or off and edit prices."},
+    {to: "/manager/orders", label: "View Order History", text: "Find past orders and see what was in them."},
+    {to: "/manager/analysis", label: "Run X-Report", text: "See today's revenue by hour and other reports."},
 ];
 
 

@@ -6,20 +6,26 @@ import java.security.GeneralSecurityException
 import org.springframework.http.ResponseEntity
 import org.springframework.web.bind.annotation.*
 
-data class GoogleLoginRequest (
+/** Carries the Google ID token supplied by the sign-in client. */
+data class GoogleLoginRequest(
     val credential: String
 )
 
-// class configured to handle HTTP requests over /auth
+
+/** Handles Google sign-in requests under the authentication API. */
 @RestController
 @RequestMapping("/auth")
-class AuthController (
+class AuthController(
     private val googleTokenVerifier: GoogleTokenVerifier
 ) {
-
-    // POST requests will go on /auth/google
+    /**
+     * Validates the Google credential and returns the verified account details.
+     *
+     * @param request the client request containing the Google ID token
+     * @return the verified account details or an HTTP error response
+     */
     @PostMapping("/google")
-    fun googleLogin (
+    fun googleLogin(
         @RequestBody request: GoogleLoginRequest
     ): ResponseEntity<Any> {
         if (request.credential.isBlank()) {
@@ -28,21 +34,18 @@ class AuthController (
             )
         }
 
-        // Process: verify credential -> get payload -> map payload data into response
         return try {
-            // get user credential payload from GoogleTokenVerifier
             val payload = googleTokenVerifier.verify(request.credential)
                 ?: return ResponseEntity.status(401).body(
                     mapOf("error" to "Invalid Google credential")
                 )
-            
+
             if (payload.emailVerified != true) {
                 return ResponseEntity.status(401).body(
                     mapOf("error" to "Unverified Google email address")
                 )
             }
 
-            // pull and map payload data into ResponseEntity with 'ok' status
             ResponseEntity.ok(
                 mapOf(
                     "googleSubject" to payload.subject,

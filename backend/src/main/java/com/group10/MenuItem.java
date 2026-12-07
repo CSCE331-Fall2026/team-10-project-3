@@ -1,4 +1,3 @@
-
 package com.group10;
 
 public class MenuItem {
@@ -9,7 +8,7 @@ public class MenuItem {
     private double premiumUpcharge;
     private String status;
 
-    public MenuItem(int id, String name, String category, double price, double premiumUpcharge, String status){
+    public MenuItem(int id, String name, String category, double price, double premiumUpcharge, String status) {
         this.id = id;
         this.name = name;
         this.category = category;
@@ -45,6 +44,7 @@ public class MenuItem {
     public String description() {
         String tier = (premiumUpcharge > 0) ? "Premium" : "Standard";
         String availability = (status.equals("ACTIVE")) ? "Available" : "Discontinued";
+
         return String.format("%s %s, %s", tier, category, availability);
     }
 

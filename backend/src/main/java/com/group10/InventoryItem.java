@@ -12,7 +12,6 @@ public class InventoryItem {
     private String storageType;
     private int shelfLifeDays;
 
-
     /**
      * Creates an inventory item with the following specified attributes.
      * 
@@ -103,7 +102,7 @@ public class InventoryItem {
      * 
      * @return the item's name as a string
      */
-    @Override 
+    @Override
     public String toString() {
         return name;
     }

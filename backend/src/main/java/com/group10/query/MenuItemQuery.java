@@ -5,8 +5,7 @@ package com.group10.query;
 public enum MenuItemQuery {
     ALL(
         "SELECT id, name, category, price, premium_upcharge, status "
-            + "FROM menu_item"
-    );
+        + "FROM menu_item");
 
     private final String sql;
 

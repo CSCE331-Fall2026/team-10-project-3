@@ -2,6 +2,7 @@ package com.group10;
 
 import java.time.LocalDateTime;
 
+
 /**
  * Represents a customer order, including its identifier, order date and 
  * time, tax amount, total amount, and current status.
@@ -30,7 +31,8 @@ public class CustomerOrder {
         this.totalAmount = totalAmount;
         this.status = status;
     }
-    public CustomerOrder(){}
+
+    public CustomerOrder() {}
 
     /**
      * Getter for Id

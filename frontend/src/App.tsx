@@ -37,25 +37,25 @@ function App() {
                     path="/cashier"
                     element={<Cashier />}
                 />
-                <Route 
-                    path="/manager" 
-                    element={<ManagerHome/>}
+                <Route
+                    path="/manager"
+                    element={<ManagerHome />}
                 />
-                <Route 
-                    path="/manager/analysis" 
-                    element={<ManagerAnalysis/>}
+                <Route
+                    path="/manager/analysis"
+                    element={<ManagerAnalysis />}
                 />
-                <Route 
-                    path="/manager/inventory" 
-                    element={<ManagerInventory/>}
+                <Route
+                    path="/manager/inventory"
+                    element={<ManagerInventory />}
                 />
-                <Route 
-                    path="/manager/menu" 
-                    element={<ManagerMenu/>}
+                <Route
+                    path="/manager/menu"
+                    element={<ManagerMenu />}
                 />
-                <Route 
-                    path="/manager/orders" 
-                    element={<ManagerOrders/>}
+                <Route
+                    path="/manager/orders"
+                    element={<ManagerOrders />}
                 />
                 <Route
                     path="/Checkout"

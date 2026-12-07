@@ -1,6 +1,6 @@
-import type { ReactNode } from "react";
+import type {ReactNode} from "react";
 
-import type { StorageFilter } from "../../services/managerRequests";
+import type {StorageFilter} from "../../services/managerRequests";
 
 export const CARD = "flex flex-col gap-4 rounded-lg border border-gray-300 bg-white p-6 shadow-xl max-sm:p-4";
 export const FOCUS = "focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-blue-700";
@@ -14,11 +14,11 @@ export const TABLE_HEAD = "bg-gray-800 text-white";
 /** The backend saves and reports order times in this zone (ServerModel.java, ManagerViewController.kt). */
 export const STORE_TIME_ZONE = "America/Chicago";
 
-const STORAGE_LABELS: { value: StorageFilter; label: string }[] = [
-    { value: "all", label: "All" },
-    { value: "pantry", label: "Pantry" },
-    { value: "fridge", label: "Fridge" },
-    { value: "freezer", label: "Freezer" },
+const STORAGE_LABELS: {value: StorageFilter; label: string}[] = [
+    {value: "all", label: "All"},
+    {value: "pantry", label: "Pantry"},
+    {value: "fridge", label: "Fridge"},
+    {value: "freezer", label: "Freezer"},
 ];
 
 
@@ -29,7 +29,7 @@ const STORAGE_LABELS: { value: StorageFilter; label: string }[] = [
  * @returns the formatted amount
  */
 export function formatMoney(amount: number): string {
-    return amount.toLocaleString("en-US", { style: "currency", currency: "USD" });
+    return amount.toLocaleString("en-US", {style: "currency", currency: "USD"});
 }
 
 
@@ -43,7 +43,7 @@ export function daysAgo(days: number): string {
     const date = new Date(Date.now() - days * 24 * 60 * 60 * 1000);
 
     // "en-CA" formats dates as YYYY-MM-DD, the format date inputs and the backend expect.
-    return new Intl.DateTimeFormat("en-CA", { timeZone: STORE_TIME_ZONE }).format(date);
+    return new Intl.DateTimeFormat("en-CA", {timeZone: STORE_TIME_ZONE}).format(date);
 }
 
 
@@ -54,7 +54,7 @@ export function daysAgo(days: number): string {
  * @returns the hour in the store's time zone
  */
 export function storeHour(date: Date): number {
-    const hour = new Intl.DateTimeFormat("en-US", { hour: "numeric", hourCycle: "h23", timeZone: STORE_TIME_ZONE }).format(date);
+    const hour = new Intl.DateTimeFormat("en-US", {hour: "numeric", hourCycle: "h23", timeZone: STORE_TIME_ZONE}).format(date);
 
     return Number(hour) % 24;
 }
@@ -86,15 +86,14 @@ type ToggleButtonProps = {
  * @param onPress runs when the button is clicked
  * @returns the button
  */
-export function ToggleButton({ label, isPressed, onPress }: ToggleButtonProps) {
+export function ToggleButton({label, isPressed, onPress}: ToggleButtonProps) {
     return (
         <button
             type="button"
             aria-pressed={isPressed}
             onClick={onPress}
-            className={`min-h-11 rounded-xl border-2 border-red-700 px-5 py-2.5 font-bold ${FOCUS} ${
-                isPressed ? "bg-red-700 text-white" : "bg-white text-red-700 hover:bg-red-50"
-            }`}
+            className={`min-h-11 rounded-xl border-2 border-red-700 px-5 py-2.5 font-bold ${FOCUS} ${isPressed ? "bg-red-700 text-white" : "bg-white text-red-700 hover:bg-red-50"
+                }`}
         >
             {label}
         </button>
@@ -117,7 +116,7 @@ type StorageFiltersProps = {
  * @param onChange runs with the newly selected filter
  * @returns the button group
  */
-export function StorageFilters({ groupLabel, value, onChange }: StorageFiltersProps) {
+export function StorageFilters({groupLabel, value, onChange}: StorageFiltersProps) {
     return (
         <div
             role="group"
@@ -154,7 +153,7 @@ type ReportCardProps = {
  * @param children the report's controls and results
  * @returns the report card
  */
-export function ReportCard({ id, title, description, children }: ReportCardProps) {
+export function ReportCard({id, title, description, children}: ReportCardProps) {
     return (
         <section
             aria-labelledby={id}
@@ -190,7 +189,7 @@ type StatusProps = {
  * @param error the failure message, or null
  * @returns the status message, or nothing
  */
-export function RequestStatus({ isLoading, error }: StatusProps) {
+export function RequestStatus({isLoading, error}: StatusProps) {
     if (error) {
         return (
             <p

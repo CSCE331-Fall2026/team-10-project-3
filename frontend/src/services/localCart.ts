@@ -279,6 +279,7 @@ export function removeBundle(id: number) {
     saveCart(cart);
 }
 
+
 /**
  * Applies a discount to the cart, or removes current discount when null is passed in.
  * Setting a discount does not add atop the previously applied discount, it replaces it.
@@ -289,6 +290,7 @@ export function setDiscount(discountId: number | null) {
     cart.discountId = discountId;
     saveCart(cart);
 }
+
 
 /**
  * Checks if a bundle is complete based on the number of entrees and sides it contains

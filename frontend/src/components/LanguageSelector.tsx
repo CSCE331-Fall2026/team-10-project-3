@@ -13,7 +13,6 @@ export default function LanguageSelector({up = false, isCheckout = false}) {
 
     useEffect(() => {
         const widget = document.getElementById("google_translate_element");
-        //could be null
         const parent = widget?.parentElement;
 
         if (widget && ref.current) {

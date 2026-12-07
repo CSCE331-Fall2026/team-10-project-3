@@ -1,5 +1,5 @@
-import type { ReactNode } from "react";
-import { Link, NavLink, useNavigate } from "react-router-dom";
+import type {ReactNode} from "react";
+import {Link, NavLink, useNavigate} from "react-router-dom";
 
 import logo from "../../assets/panda-express-logo.png";
 
@@ -10,11 +10,11 @@ type ManagerLayoutProps = {
 };
 
 const SECTIONS = [
-    { label: "Home", to: "/manager" },
-    { label: "Inventory", to: "/manager/inventory" },
-    { label: "Menu Configuration", to: "/manager/menu" },
-    { label: "Order History", to: "/manager/orders" },
-    { label: "Analysis", to: "/manager/analysis" },
+    {label: "Home", to: "/manager"},
+    {label: "Inventory", to: "/manager/inventory"},
+    {label: "Menu Configuration", to: "/manager/menu"},
+    {label: "Order History", to: "/manager/orders"},
+    {label: "Analysis", to: "/manager/analysis"},
 ];
 
 const BUTTON = "inline-flex min-h-11 items-center gap-2 rounded-xl px-6 py-3 font-bold focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-blue-700 max-sm:px-3 max-sm:py-2 max-sm:text-sm";
@@ -28,7 +28,7 @@ const BUTTON = "inline-flex min-h-11 items-center gap-2 rounded-xl px-6 py-3 fon
  * @param children the page's content
  * @returns the manager page layout
  */
-export default function ManagerLayout({ title, description, children }: ManagerLayoutProps) {
+export default function ManagerLayout({title, description, children}: ManagerLayoutProps) {
     const navigate = useNavigate();
 
     return (
@@ -85,9 +85,8 @@ export default function ManagerLayout({ title, description, children }: ManagerL
                                 <NavLink
                                     to={section.to}
                                     end
-                                    className={({ isActive }) => (
-                                        `block rounded-xl px-4 py-3 font-bold focus-visible:outline-3 focus-visible:outline-blue-700 max-sm:flex max-sm:h-full max-sm:min-h-11 max-sm:items-center max-sm:px-3 max-sm:py-2 max-sm:text-sm ${
-                                            isActive ? "bg-red-700 text-white" : "text-gray-900 hover:bg-gray-100"
+                                    className={({isActive}) => (
+                                        `block rounded-xl px-4 py-3 font-bold focus-visible:outline-3 focus-visible:outline-blue-700 max-sm:flex max-sm:h-full max-sm:min-h-11 max-sm:items-center max-sm:px-3 max-sm:py-2 max-sm:text-sm ${isActive ? "bg-red-700 text-white" : "text-gray-900 hover:bg-gray-100"
                                         }`
                                     )}
                                 >

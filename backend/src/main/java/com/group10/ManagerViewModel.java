@@ -12,6 +12,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
+
 /**
  * Database queries for the Project 3 manager web view.
  *
@@ -23,22 +24,28 @@ import java.util.Map;
 public class ManagerViewModel {
 
     /** Revenue and quantity sold for one menu item. */
-    public record SalesRevenueRow(String name, int quantity, double revenue) {}
+    public record SalesRevenueRow(String name, int quantity, double revenue) {
+    }
 
     /** Revenue and order count for one hour of a day (hour is 0-23). */
-    public record HourlyRevenue(int hour, double revenue, int orders) {}
+    public record HourlyRevenue(int hour, double revenue, int orders) {
+    }
 
     /** One row of the order history table. */
-    public record OrderSummary(int id, LocalDateTime orderedAt, double subtotal, double tax, double total) {}
+    public record OrderSummary(int id, LocalDateTime orderedAt, double subtotal, double tax, double total) {
+    }
 
     /** One page of order history plus the number of orders that match the filters. */
-    public record OrderPage(List<OrderSummary> orders, int totalCount) {}
+    public record OrderPage(List<OrderSummary> orders, int totalCount) {
+    }
 
     /** One item inside a bundle. */
-    public record OrderItem(String name, String category, double portion, double upcharge) {}
+    public record OrderItem(String name, String category, double portion, double upcharge) {
+    }
 
     /** One bundle (meal) inside an order. */
-    public record OrderBundle(String bundleType, double unitPrice, int quantity, List<OrderItem> items) {}
+    public record OrderBundle(String bundleType, double unitPrice, int quantity, List<OrderItem> items) {
+    }
 
     /**
      * Updates any of an inventory item's editable fields in one statement.
@@ -54,16 +61,16 @@ public class ManagerViewModel {
      * @throws SQLException if database access fails
      */
     public int updateInventoryItem(String name, Double currentQuantity, Double minimumRestock,
-            String storageType, Integer shelfLifeDays) throws SQLException {
+        String storageType, Integer shelfLifeDays) throws SQLException {
         String sql = "UPDATE inventory SET "
-                + "current_quantity = COALESCE(CAST(? AS DOUBLE PRECISION), current_quantity), "
-                + "minimum_restock = COALESCE(CAST(? AS DOUBLE PRECISION), minimum_restock), "
-                + "storage_type = COALESCE(CAST(? AS VARCHAR), storage_type), "
-                + "shelf_life_days = COALESCE(CAST(? AS INT), shelf_life_days) "
-                + "WHERE name = ?";
+                     + "current_quantity = COALESCE(CAST(? AS DOUBLE PRECISION), current_quantity), "
+                     + "minimum_restock = COALESCE(CAST(? AS DOUBLE PRECISION), minimum_restock), "
+                     + "storage_type = COALESCE(CAST(? AS VARCHAR), storage_type), "
+                     + "shelf_life_days = COALESCE(CAST(? AS INT), shelf_life_days) "
+                     + "WHERE name = ?";
 
         try (Connection connection = DatabaseConnection.getConnection();
-                PreparedStatement statement = connection.prepareStatement(sql)) {
+            PreparedStatement statement = connection.prepareStatement(sql)) {
             statement.setObject(1, currentQuantity, Types.DOUBLE);
             statement.setObject(2, minimumRestock, Types.DOUBLE);
             statement.setObject(3, storageType, Types.VARCHAR);
@@ -88,16 +95,16 @@ public class ManagerViewModel {
      * @throws SQLException if database access fails
      */
     public int updateMenuItem(String name, String category, Double price, Double premiumUpcharge,
-            String status) throws SQLException {
+        String status) throws SQLException {
         String sql = "UPDATE menu_item SET "
-                + "category = COALESCE(CAST(? AS VARCHAR), category), "
-                + "price = COALESCE(CAST(? AS NUMERIC), price), "
-                + "premium_upcharge = COALESCE(CAST(? AS NUMERIC), premium_upcharge), "
-                + "status = COALESCE(CAST(? AS VARCHAR), status) "
-                + "WHERE name = ?";
+                     + "category = COALESCE(CAST(? AS VARCHAR), category), "
+                     + "price = COALESCE(CAST(? AS NUMERIC), price), "
+                     + "premium_upcharge = COALESCE(CAST(? AS NUMERIC), premium_upcharge), "
+                     + "status = COALESCE(CAST(? AS VARCHAR), status) "
+                     + "WHERE name = ?";
 
         try (Connection connection = DatabaseConnection.getConnection();
-                PreparedStatement statement = connection.prepareStatement(sql)) {
+            PreparedStatement statement = connection.prepareStatement(sql)) {
             statement.setObject(1, category, Types.VARCHAR);
             statement.setObject(2, price, Types.DOUBLE);
             statement.setObject(3, premiumUpcharge, Types.DOUBLE);
@@ -123,29 +130,29 @@ public class ManagerViewModel {
      */
     public List<SalesRevenueRow> getSalesRevenue(LocalDateTime start, LocalDateTime end) throws SQLException {
         String query = "WITH item_rows AS ( "
-                + "SELECT menu_item.name AS name, order_bundle.id AS bundle_id, "
-                + "order_bundle.unit_price * order_bundle.quantity AS bundle_revenue, "
-                + "order_bundle.quantity AS bundle_quantity, "
-                + "CASE WHEN menu_item.category = 'DRINK' THEN menu_item.price "
-                + "ELSE menu_item.premium_upcharge END AS extra_price, "
-                + "CASE WHEN menu_item.category = 'DRINK' THEN 0 ELSE item_order.portion END AS base_weight "
-                + "FROM customer_order "
-                + "JOIN order_bundle ON order_bundle.order_id = customer_order.id "
-                + "JOIN item_order ON item_order.bundle_id = order_bundle.id "
-                + "JOIN menu_item ON menu_item.id = item_order.menu_item_id "
-                + "WHERE customer_order.ordered_at >= ? AND customer_order.ordered_at <= ? ), "
-                + "item_revenue AS ( "
-                + "SELECT name, extra_price * bundle_quantity "
-                + "+ COALESCE((bundle_revenue - SUM(extra_price) OVER bundle_items * bundle_quantity) "
-                + "* base_weight / NULLIF(SUM(base_weight) OVER bundle_items, 0), 0) AS revenue "
-                + "FROM item_rows "
-                + "WINDOW bundle_items AS (PARTITION BY bundle_id) ) "
-                + "SELECT name, COUNT(*) AS quantity, ROUND(SUM(revenue)::numeric, 2) AS revenue "
-                + "FROM item_revenue GROUP BY name ORDER BY revenue DESC NULLS LAST";
+                       + "SELECT menu_item.name AS name, order_bundle.id AS bundle_id, "
+                       + "order_bundle.unit_price * order_bundle.quantity AS bundle_revenue, "
+                       + "order_bundle.quantity AS bundle_quantity, "
+                       + "CASE WHEN menu_item.category = 'DRINK' THEN menu_item.price "
+                       + "ELSE menu_item.premium_upcharge END AS extra_price, "
+                       + "CASE WHEN menu_item.category = 'DRINK' THEN 0 ELSE item_order.portion END AS base_weight "
+                       + "FROM customer_order "
+                       + "JOIN order_bundle ON order_bundle.order_id = customer_order.id "
+                       + "JOIN item_order ON item_order.bundle_id = order_bundle.id "
+                       + "JOIN menu_item ON menu_item.id = item_order.menu_item_id "
+                       + "WHERE customer_order.ordered_at >= ? AND customer_order.ordered_at <= ? ), "
+                       + "item_revenue AS ( "
+                       + "SELECT name, extra_price * bundle_quantity "
+                       + "+ COALESCE((bundle_revenue - SUM(extra_price) OVER bundle_items * bundle_quantity) "
+                       + "* base_weight / NULLIF(SUM(base_weight) OVER bundle_items, 0), 0) AS revenue "
+                       + "FROM item_rows "
+                       + "WINDOW bundle_items AS (PARTITION BY bundle_id) ) "
+                       + "SELECT name, COUNT(*) AS quantity, ROUND(SUM(revenue)::numeric, 2) AS revenue "
+                       + "FROM item_revenue GROUP BY name ORDER BY revenue DESC NULLS LAST";
         List<SalesRevenueRow> rows = new ArrayList<>();
 
         try (Connection connection = DatabaseConnection.getConnection();
-                PreparedStatement statement = connection.prepareStatement(query)) {
+            PreparedStatement statement = connection.prepareStatement(query)) {
             statement.setObject(1, start);
             statement.setObject(2, end);
 
@@ -153,9 +160,9 @@ public class ManagerViewModel {
 
             while (result.next()) {
                 rows.add(new SalesRevenueRow(
-                        result.getString("name"),
-                        result.getInt("quantity"),
-                        result.getDouble("revenue")));
+                    result.getString("name"),
+                    result.getInt("quantity"),
+                    result.getDouble("revenue")));
             }
         }
 
@@ -171,15 +178,15 @@ public class ManagerViewModel {
      */
     public List<HourlyRevenue> getHourlyRevenue(LocalDate day) throws SQLException {
         String query = "SELECT EXTRACT(HOUR FROM ordered_at)::int AS hour, "
-                + "SUM(total_amount - tax_amount) AS revenue, COUNT(*) AS orders "
-                + "FROM customer_order "
-                + "WHERE ordered_at >= ? AND ordered_at < ? "
-                + "GROUP BY hour ORDER BY hour";
+                       + "SUM(total_amount - tax_amount) AS revenue, COUNT(*) AS orders "
+                       + "FROM customer_order "
+                       + "WHERE ordered_at >= ? AND ordered_at < ? "
+                       + "GROUP BY hour ORDER BY hour";
         double[] revenue = new double[24];
         int[] orders = new int[24];
 
         try (Connection connection = DatabaseConnection.getConnection();
-                PreparedStatement statement = connection.prepareStatement(query)) {
+            PreparedStatement statement = connection.prepareStatement(query)) {
             statement.setObject(1, day.atStartOfDay());
             statement.setObject(2, day.plusDays(1).atStartOfDay());
 
@@ -187,6 +194,7 @@ public class ManagerViewModel {
 
             while (result.next()) {
                 int hour = result.getInt("hour");
+
                 revenue[hour] = result.getDouble("revenue");
                 orders[hour] = result.getInt("orders");
             }
@@ -214,26 +222,26 @@ public class ManagerViewModel {
      * @throws SQLException if database access fails
      */
     public OrderPage getOrders(LocalDate start, LocalDate end, Integer orderId, Integer itemId,
-            int page, int size) throws SQLException {
+        int page, int size) throws SQLException {
         String query = "SELECT customer_order.id, customer_order.ordered_at, "
-                + "customer_order.total_amount - customer_order.tax_amount AS subtotal, "
-                + "customer_order.tax_amount, customer_order.total_amount, "
-                + "COUNT(*) OVER () AS total_count "
-                + "FROM customer_order "
-                + "WHERE customer_order.ordered_at >= ? AND customer_order.ordered_at < ? "
-                + "AND (CAST(? AS INT) IS NULL OR customer_order.id = ?) "
-                + "AND (CAST(? AS INT) IS NULL OR EXISTS ( "
-                + "SELECT 1 FROM order_bundle "
-                + "JOIN item_order ON item_order.bundle_id = order_bundle.id "
-                + "WHERE order_bundle.order_id = customer_order.id "
-                + "AND item_order.menu_item_id = ?)) "
-                + "ORDER BY customer_order.ordered_at DESC "
-                + "LIMIT ? OFFSET ?";
+                       + "customer_order.total_amount - customer_order.tax_amount AS subtotal, "
+                       + "customer_order.tax_amount, customer_order.total_amount, "
+                       + "COUNT(*) OVER () AS total_count "
+                       + "FROM customer_order "
+                       + "WHERE customer_order.ordered_at >= ? AND customer_order.ordered_at < ? "
+                       + "AND (CAST(? AS INT) IS NULL OR customer_order.id = ?) "
+                       + "AND (CAST(? AS INT) IS NULL OR EXISTS ( "
+                       + "SELECT 1 FROM order_bundle "
+                       + "JOIN item_order ON item_order.bundle_id = order_bundle.id "
+                       + "WHERE order_bundle.order_id = customer_order.id "
+                       + "AND item_order.menu_item_id = ?)) "
+                       + "ORDER BY customer_order.ordered_at DESC "
+                       + "LIMIT ? OFFSET ?";
         List<OrderSummary> orders = new ArrayList<>();
         int totalCount = 0;
 
         try (Connection connection = DatabaseConnection.getConnection();
-                PreparedStatement statement = connection.prepareStatement(query)) {
+            PreparedStatement statement = connection.prepareStatement(query)) {
             statement.setObject(1, start.atStartOfDay());
             statement.setObject(2, end.plusDays(1).atStartOfDay());
             statement.setObject(3, orderId, Types.INTEGER);
@@ -248,11 +256,11 @@ public class ManagerViewModel {
             while (result.next()) {
                 totalCount = result.getInt("total_count");
                 orders.add(new OrderSummary(
-                        result.getInt("id"),
-                        result.getObject("ordered_at", LocalDateTime.class),
-                        result.getDouble("subtotal"),
-                        result.getDouble("tax_amount"),
-                        result.getDouble("total_amount")));
+                    result.getInt("id"),
+                    result.getObject("ordered_at", LocalDateTime.class),
+                    result.getDouble("subtotal"),
+                    result.getDouble("tax_amount"),
+                    result.getDouble("total_amount")));
             }
         }
 
@@ -268,17 +276,17 @@ public class ManagerViewModel {
      */
     public List<OrderBundle> getOrderItems(int orderId) throws SQLException {
         String query = "SELECT order_bundle.id AS bundle_id, order_bundle.bundle_type, "
-                + "order_bundle.unit_price, order_bundle.quantity, menu_item.name, "
-                + "menu_item.category, menu_item.premium_upcharge, item_order.portion "
-                + "FROM order_bundle "
-                + "JOIN item_order ON item_order.bundle_id = order_bundle.id "
-                + "JOIN menu_item ON menu_item.id = item_order.menu_item_id "
-                + "WHERE order_bundle.order_id = ? "
-                + "ORDER BY order_bundle.id, item_order.id";
+                       + "order_bundle.unit_price, order_bundle.quantity, menu_item.name, "
+                       + "menu_item.category, menu_item.premium_upcharge, item_order.portion "
+                       + "FROM order_bundle "
+                       + "JOIN item_order ON item_order.bundle_id = order_bundle.id "
+                       + "JOIN menu_item ON menu_item.id = item_order.menu_item_id "
+                       + "WHERE order_bundle.order_id = ? "
+                       + "ORDER BY order_bundle.id, item_order.id";
         Map<Integer, OrderBundle> bundles = new LinkedHashMap<>();
 
         try (Connection connection = DatabaseConnection.getConnection();
-                PreparedStatement statement = connection.prepareStatement(query)) {
+            PreparedStatement statement = connection.prepareStatement(query)) {
             statement.setInt(1, orderId);
 
             ResultSet result = statement.executeQuery();
@@ -288,20 +296,20 @@ public class ManagerViewModel {
                 OrderBundle bundle = bundles.computeIfAbsent(bundleId, id -> {
                     try {
                         return new OrderBundle(
-                                result.getString("bundle_type"),
-                                result.getDouble("unit_price"),
-                                result.getInt("quantity"),
-                                new ArrayList<>());
+                            result.getString("bundle_type"),
+                            result.getDouble("unit_price"),
+                            result.getInt("quantity"),
+                            new ArrayList<>());
                     } catch (SQLException e) {
                         throw new IllegalStateException(e);
                     }
                 });
 
                 bundle.items().add(new OrderItem(
-                        result.getString("name"),
-                        result.getString("category"),
-                        result.getDouble("portion"),
-                        result.getDouble("premium_upcharge")));
+                    result.getString("name"),
+                    result.getString("category"),
+                    result.getDouble("portion"),
+                    result.getDouble("premium_upcharge")));
             }
         }
 
@@ -319,7 +327,7 @@ public class ManagerViewModel {
         String query = "SELECT 1 FROM customer_order WHERE id = ?";
 
         try (Connection connection = DatabaseConnection.getConnection();
-                PreparedStatement statement = connection.prepareStatement(query)) {
+            PreparedStatement statement = connection.prepareStatement(query)) {
             statement.setInt(1, orderId);
 
             return statement.executeQuery().next();

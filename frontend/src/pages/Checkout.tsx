@@ -2,16 +2,16 @@ import {useCallback, useEffect, useState} from "react";
 
 import logo from "../assets/panda-express-logo.png";
 import LanguageSelector from "../components/LanguageSelector";
-import { LogInOutButton } from "../components/SiteLoginComponents";
+import {LogInOutButton} from "../components/SiteLoginComponents";
 import type {CheckoutDataSource} from "../components/checkout/checkoutDataSource";
 
 import {
-  localCheckoutDataSource,
+    localCheckoutDataSource,
 } from "../components/checkout/localCheckoutDataSource";
 
 import type {
-  CheckoutOrder,
-  PlacedOrder,
+    CheckoutOrder,
+    PlacedOrder,
 } from "../components/checkout/checkoutTypes";
 import {OrderItemsPanel} from "../components/checkout/OrderItemsPanel";
 import {OrderSummaryPanel} from "../components/checkout/OrderSummaryPanel";
@@ -52,13 +52,7 @@ export default function CheckoutPage({
         window.location.assign("/order");
     },
 
-    /*
-     * This only navigates away. It deliberately does not delete
-     * the current backend order, so newly selected items are added
-     * to the same in-progress order.
-     *
-     * Replace "/" if your menu uses a different route.
-     */
+    // Keep the cart so customers can add to the same order when they return to the menu.
     onAddMoreItems = () => {
         window.location.assign("/order");
     },
@@ -179,7 +173,7 @@ export default function CheckoutPage({
 
                 <nav className="flex items-center gap-6 max-sm:gap-2">
                     <LanguageSelector isCheckout />
-                    <LogInOutButton className="hover:text-red-400"/>
+                    <LogInOutButton className="hover:text-red-400" />
                 </nav>
             </header>
 

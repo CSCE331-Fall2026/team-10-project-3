@@ -5,7 +5,7 @@ import {useState, useEffect} from "react";
 import RewardsWheel from "../components/RewardsWheel";
 import {redeemReward, getRewardScore} from "../services/requests";
 
-import { setDiscount } from "../services/localCart";
+import {setDiscount} from "../services/localCart";
 
 /**
  * Displays the customer’s reward balance and opens the wheel when the customer is eligible.

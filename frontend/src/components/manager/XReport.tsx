@@ -1,6 +1,6 @@
-import { useEffect, useState } from "react";
+import {useEffect, useState} from "react";
 
-import { getXReport, type HourlyRevenue } from "../../services/managerRequests";
+import {getXReport, type HourlyRevenue} from "../../services/managerRequests";
 import {
     ReportCard,
     RequestStatus,
@@ -13,7 +13,7 @@ import {
 const COMPLETED_COLOR = "#2563eb";
 const CURRENT_COLOR = "#60a5fa";
 const UPCOMING_COLOR = "#e5e7eb";
-const PAD = { left: 64, right: 36, top: 26, bottom: 44 };
+const PAD = {left: 64, right: 36, top: 26, bottom: 44};
 const HEIGHT = 330;
 
 
@@ -72,7 +72,7 @@ type XChartProps = {
  * @param currentHour the hour happening now (0-23)
  * @returns the chart
  */
-function XChart({ hours, currentHour }: XChartProps) {
+function XChart({hours, currentHour}: XChartProps) {
     // Each hour is at least wide enough for its longest label, so labels like "$1,250" never overlap.
     const longest = Math.max(...hours.map((entry) => barLabel(entry.revenue).length));
     const slot = Math.max(34, longest * 7 + 8);
@@ -81,6 +81,7 @@ function XChart({ hours, currentHour }: XChartProps) {
     const plotHeight = HEIGHT - PAD.top - PAD.bottom;
     const peak = Math.max(...hours.map((entry) => entry.revenue));
     const yMax = niceMax(peak);
+    /** Maps a revenue amount to its vertical position on the chart. */
     const y = (value: number) => PAD.top + plotHeight * (1 - value / yMax);
     const base = y(0);
     const barWidth = slot - 4;
@@ -99,21 +100,58 @@ function XChart({ hours, currentHour }: XChartProps) {
             aria-label={`Bar chart of revenue by hour today. ${summary || "No sales yet"}. The ${hourName(currentHour)} hour is still in progress; later hours are upcoming.`}
             className="block"
         >
-            <rect x={PAD.left + (currentHour + 1) * slot} y={PAD.top} width={(23 - currentHour) * slot} height={plotHeight} fill={UPCOMING_COLOR} />
+            <rect
+                x={PAD.left + (currentHour + 1) * slot}
+                y={PAD.top}
+                width={(23 - currentHour) * slot}
+                height={plotHeight}
+                fill={UPCOMING_COLOR}
+            />
             {ticks.map((tick) => (
                 <g key={tick}>
-                    <line x1={PAD.left} x2={PAD.left + plotWidth} y1={y(tick)} y2={y(tick)} stroke="#d1d5db" />
-                    <text x={PAD.left - 8} y={y(tick) + 4} textAnchor="end" fontSize="13" fill="#4b5563">${tick.toLocaleString("en-US")}</text>
+                    <line
+                        x1={PAD.left}
+                        x2={PAD.left + plotWidth}
+                        y1={y(tick)}
+                        y2={y(tick)}
+                        stroke="#d1d5db"
+                    />
+                    <text
+                        x={PAD.left - 8}
+                        y={y(tick) + 4}
+                        textAnchor="end"
+                        fontSize="13"
+                        fill="#4b5563"
+                    >${tick.toLocaleString("en-US")}</text>
                 </g>
             ))}
-            <text x={14} y={PAD.top + plotHeight / 2} transform={`rotate(-90 14 ${PAD.top + plotHeight / 2})`} textAnchor="middle" fontSize="13" fill="#4b5563">
+            <text
+                x={14}
+                y={PAD.top + plotHeight / 2}
+                transform={`rotate(-90 14 ${PAD.top + plotHeight / 2})`}
+                textAnchor="middle"
+                fontSize="13"
+                fill="#4b5563"
+            >
                 Revenue
             </text>
-            {Array.from({ length: 25 }, (_, boundary) => (
+            {Array.from({length: 25}, (_, boundary) => (
                 <g key={boundary}>
-                    <line x1={PAD.left + boundary * slot} x2={PAD.left + boundary * slot} y1={base} y2={base + (boundary % 3 === 0 ? 8 : 4)} stroke="#6b7280" />
+                    <line
+                        x1={PAD.left + boundary * slot}
+                        x2={PAD.left + boundary * slot}
+                        y1={base}
+                        y2={base + (boundary % 3 === 0 ? 8 : 4)}
+                        stroke="#6b7280"
+                    />
                     {boundary > 0 && boundary % 3 === 0 && (
-                        <text x={PAD.left + boundary * slot} y={HEIGHT - 16} textAnchor="middle" fontSize="13" fill="#4b5563">{hourName(boundary)}</text>
+                        <text
+                            x={PAD.left + boundary * slot}
+                            y={HEIGHT - 16}
+                            textAnchor="middle"
+                            fontSize="13"
+                            fill="#4b5563"
+                        >{hourName(boundary)}</text>
                     )}
                 </g>
             ))}
@@ -131,13 +169,26 @@ function XChart({ hours, currentHour }: XChartProps) {
                             rx="4"
                             fill={entry.hour === currentHour ? CURRENT_COLOR : COMPLETED_COLOR}
                         />
-                        <text x={center} y={top - 6} textAnchor="middle" fontSize="12" fontWeight={entry.revenue === peak ? 700 : 400} fill="#111827">
+                        <text
+                            x={center}
+                            y={top - 6}
+                            textAnchor="middle"
+                            fontSize="12"
+                            fontWeight={entry.revenue === peak ? 700 : 400}
+                            fill="#111827"
+                        >
                             {barLabel(entry.revenue)}
                         </text>
                     </g>
                 );
             })}
-            <line x1={PAD.left} x2={PAD.left + plotWidth} y1={base} y2={base} stroke="#6b7280" />
+            <line
+                x1={PAD.left}
+                x2={PAD.left + plotWidth}
+                y1={base}
+                y2={base}
+                stroke="#6b7280"
+            />
         </svg>
     );
 }
@@ -167,7 +218,7 @@ export default function XReport() {
     const currentHour = storeHour(updatedAt ?? new Date());
     const revenue = hours.reduce((sum, entry) => sum + entry.revenue, 0);
     const orders = hours.reduce((sum, entry) => sum + entry.orders, 0);
-    const updatedText = updatedAt?.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", timeZone: STORE_TIME_ZONE, timeZoneName: "short" });
+    const updatedText = updatedAt?.toLocaleTimeString("en-US", {hour: "numeric", minute: "2-digit", timeZone: STORE_TIME_ZONE, timeZoneName: "short"});
 
     return (
         <ReportCard
@@ -175,7 +226,10 @@ export default function XReport() {
             title="X-Report"
             description={updatedText ? `Revenue by hour today. Updated ${updatedText}.` : "Revenue by hour today."}
         >
-            <RequestStatus isLoading={isLoading} error={error} />
+            <RequestStatus
+                isLoading={isLoading}
+                error={error}
+            />
 
             {hours.length === 24 && (
                 <>
@@ -185,22 +239,40 @@ export default function XReport() {
                             revenue so far today from {orders} {orders === 1 ? "order" : "orders"}
                         </span>
                     </p>
-                    <ul aria-label="Legend" className="flex flex-wrap gap-4 text-[15px]">
+                    <ul
+                        aria-label="Legend"
+                        className="flex flex-wrap gap-4 text-[15px]"
+                    >
                         <li className="flex items-center gap-1.5">
-                            <span aria-hidden="true" className="inline-block size-3.5 rounded" style={{ background: COMPLETED_COLOR }} />
+                            <span
+                                aria-hidden="true"
+                                className="inline-block size-3.5 rounded"
+                                style={{background: COMPLETED_COLOR}}
+                            />
                             Completed Hour
                         </li>
                         <li className="flex items-center gap-1.5">
-                            <span aria-hidden="true" className="inline-block size-3.5 rounded" style={{ background: CURRENT_COLOR }} />
+                            <span
+                                aria-hidden="true"
+                                className="inline-block size-3.5 rounded"
+                                style={{background: CURRENT_COLOR}}
+                            />
                             Current Hour
                         </li>
                         <li className="flex items-center gap-1.5">
-                            <span aria-hidden="true" className="inline-block size-3.5 rounded border border-gray-400" style={{ background: UPCOMING_COLOR }} />
+                            <span
+                                aria-hidden="true"
+                                className="inline-block size-3.5 rounded border border-gray-400"
+                                style={{background: UPCOMING_COLOR}}
+                            />
                             Upcoming
                         </li>
                     </ul>
                     <div className="overflow-x-auto">
-                        <XChart hours={hours} currentHour={currentHour} />
+                        <XChart
+                            hours={hours}
+                            currentHour={currentHour}
+                        />
                     </div>
                 </>
             )}

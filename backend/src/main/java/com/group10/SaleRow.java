@@ -21,7 +21,7 @@ public class SaleRow {
         this.priceAmount = priceAmount;
     }
 
-    public SaleRow(){}
+    public SaleRow() {}
 
     /**
      * Getter for the name.
@@ -39,6 +39,7 @@ public class SaleRow {
         return quantity;
     }
 
-    public double getPriceAmount() {return priceAmount;}
-
+    public double getPriceAmount() {
+        return priceAmount;
+    }
 }

@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import {useEffect, useState} from "react";
 
 import ManagerLayout from "../../components/manager/ManagerLayout";
 import {
@@ -19,12 +19,12 @@ import {
 
 type SortKey = "on" | "name" | "category" | "price" | "premiumUpcharge";
 
-const COLUMNS: { key: SortKey; label: string }[] = [
-    { key: "on", label: "On Menu" },
-    { key: "name", label: "Name" },
-    { key: "category", label: "Category" },
-    { key: "price", label: "Price" },
-    { key: "premiumUpcharge", label: "Premium Upcharge" },
+const COLUMNS: {key: SortKey; label: string}[] = [
+    {key: "on", label: "On Menu"},
+    {key: "name", label: "Name"},
+    {key: "category", label: "Category"},
+    {key: "price", label: "Price"},
+    {key: "premiumUpcharge", label: "Premium Upcharge"},
 ];
 
 const CATEGORIES: MenuCategory[] = ["APPETIZER", "DRINK", "ENTREE", "SIDE"];
@@ -111,9 +111,9 @@ export default function ManagerMenu() {
         setError(null);
 
         try {
-            await updateMenuItem(item.name, { active: turnOn });
+            await updateMenuItem(item.name, {active: turnOn});
             setItems((current) => current.map((row) => (
-                row.name === item.name ? { ...row, status: turnOn ? "ACTIVE" : "INACTIVE" } : row
+                row.name === item.name ? {...row, status: turnOn ? "ACTIVE" : "INACTIVE"} : row
             )));
             setMessage(`${item.name} is now ${turnOn ? "on" : "off"} the menu.`);
         } catch (requestError) {
@@ -185,7 +185,7 @@ export default function ManagerMenu() {
             }
 
             setItems((current) => current.map((row) => (
-                row.name === item.name ? { ...row, category: form.category, price, premiumUpcharge: upcharge } : row
+                row.name === item.name ? {...row, category: form.category, price, premiumUpcharge: upcharge} : row
             )));
             setMessage(`Saved changes to ${item.name}.`);
             setEditingName(null);
@@ -221,7 +221,10 @@ export default function ManagerMenu() {
             >
                 {isLoading ? "Loading…" : message}
             </p>
-            <RequestStatus isLoading={false} error={error} />
+            <RequestStatus
+                isLoading={false}
+                error={error}
+            />
 
             {items.length > 0 && (
                 <div className={`${TABLE_BOX} shadow-xl`}>
@@ -250,7 +253,10 @@ export default function ManagerMenu() {
                                         </button>
                                     </th>
                                 ))}
-                                <th scope="col" className="px-4 py-3 text-left">Edit</th>
+                                <th
+                                    scope="col"
+                                    className="px-4 py-3 text-left"
+                                >Edit</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -293,20 +299,29 @@ export default function ManagerMenu() {
                                         {isEditing && form ? (
                                             <>
                                                 <td className="px-4 py-2">
-                                                    <label htmlFor={`cat-${slug}`} className="sr-only">Category for {item.name}</label>
+                                                    <label
+                                                        htmlFor={`cat-${slug}`}
+                                                        className="sr-only"
+                                                    >Category for {item.name}</label>
                                                     <select
                                                         id={`cat-${slug}`}
                                                         className={`${CELL_INPUT} w-36`}
                                                         value={form.category}
-                                                        onChange={(event) => setForm({ ...form, category: event.target.value as MenuCategory })}
+                                                        onChange={(event) => setForm({...form, category: event.target.value as MenuCategory})}
                                                     >
                                                         {CATEGORIES.map((category) => (
-                                                            <option key={category} value={category}>{category}</option>
+                                                            <option
+                                                                key={category}
+                                                                value={category}
+                                                            >{category}</option>
                                                         ))}
                                                     </select>
                                                 </td>
                                                 <td className="px-4 py-2">
-                                                    <label htmlFor={`price-${slug}`} className="sr-only">Price in dollars for {item.name}</label>
+                                                    <label
+                                                        htmlFor={`price-${slug}`}
+                                                        className="sr-only"
+                                                    >Price in dollars for {item.name}</label>
                                                     <input
                                                         id={`price-${slug}`}
                                                         className={CELL_INPUT}
@@ -314,11 +329,14 @@ export default function ManagerMenu() {
                                                         min="0"
                                                         step="0.01"
                                                         value={form.price}
-                                                        onChange={(event) => setForm({ ...form, price: event.target.value })}
+                                                        onChange={(event) => setForm({...form, price: event.target.value})}
                                                     />
                                                 </td>
                                                 <td className="px-4 py-2">
-                                                    <label htmlFor={`up-${slug}`} className="sr-only">Premium upcharge in dollars for {item.name}</label>
+                                                    <label
+                                                        htmlFor={`up-${slug}`}
+                                                        className="sr-only"
+                                                    >Premium upcharge in dollars for {item.name}</label>
                                                     <input
                                                         id={`up-${slug}`}
                                                         className={CELL_INPUT}
@@ -326,7 +344,7 @@ export default function ManagerMenu() {
                                                         min="0"
                                                         step="0.01"
                                                         value={form.premiumUpcharge}
-                                                        onChange={(event) => setForm({ ...form, premiumUpcharge: event.target.value })}
+                                                        onChange={(event) => setForm({...form, premiumUpcharge: event.target.value})}
                                                     />
                                                 </td>
                                                 <td className="px-4 py-2">

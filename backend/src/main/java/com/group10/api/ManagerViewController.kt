@@ -24,6 +24,7 @@ data class InventoryEditBody(
     val shelfLifetime: Int? = null,
 )
 
+
 /** Fields a manager can change on a menu item; any field left out stays the same. */
 data class MenuEditBody(
     val category: String? = null,
@@ -37,6 +38,7 @@ private val STORAGE_TYPES = listOf("Dry", "Frozen", "Refrigerated")
 private val CATEGORIES = listOf("APPETIZER", "DRINK", "ENTREE", "SIDE")
 private val PAGE_SIZES = listOf(10, 25, 50)
 
+
 /**
  * Endpoints for the Project 3 manager web view (validated edits, revenue reports, order history).
  * The menu list (GET /managers/menu) lives in ManagerController.kt.
@@ -49,9 +51,8 @@ private val PAGE_SIZES = listOf(10, 25, 50)
 @RestController
 @RequestMapping("/managers")
 class ManagerViewController {
-
     private val viewModel = ManagerViewModel()
-    private val logger = LoggerFactory.getLogger(ManagerViewController::class.java)
+    private val logger = LoggerFactory.getLogger(ManagerViewController:: class.java)
 
     /** Validates and saves changes to one inventory item. */
     @PutMapping("/inventory/{name}")

@@ -40,7 +40,7 @@ export interface CheckoutOrder {
 
     discountCents?: number;
     taxCents?: number;
-    
+
     totalCents: number;
 }
 
