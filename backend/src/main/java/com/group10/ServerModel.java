@@ -761,10 +761,6 @@ public class ServerModel {
                 scoreStatement.execute();
             }
 
-<<<<<<< HEAD
-=======
-
->>>>>>> main
             connection.commit();
         } catch (SQLException e) {
             connection.rollback();

@@ -343,17 +343,10 @@ class OrderController {
         try {
             model.finalizeOrder()
             deleteOrder()
-<<<<<<< HEAD
-            ResponseEntity.ok("Order placed")
-        } catch (e: SQLException) {
-            e.printStackTrace()
-            ResponseEntity.unprocessableEntity().body(e.message ?: "Could not place the order")
-=======
             return ResponseEntity.ok().build()
 
         } catch (e: SQLException) {
             return ResponseEntity.status(500).build()
->>>>>>> main
         }
     }
 
