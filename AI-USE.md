@@ -29,6 +29,7 @@ Go through this project and ensure that all the css works for mobile as well. I 
 
 ## AI Usage For Manager View
 **Prompt**
+
 You are helping our team (Team 10, CSCE 331 Project 3) build the Sprint 3 manager view for our Panda Express point-of-sale web app. This task covers the manager view's basic functionality and front end. Restricting the manager view to authorized users (role-based access control) is out of scope for this task and is handled separately.
 
 Tech stack: React + TypeScript + Tailwind CSS (Vite) front end; Kotlin/Spring Boot REST controllers over Java/JDBC models; PostgreSQL database; hosted on Render.
