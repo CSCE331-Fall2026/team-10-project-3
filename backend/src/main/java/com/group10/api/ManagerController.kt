@@ -4,6 +4,7 @@ import com.group10.Customer
 import com.group10.CustomerOrder
 import com.group10.InventoryItem
 import com.group10.ManagerModel
+import com.group10.MenuItem
 import com.group10.SaleRow
 import com.group10.query.InventoryQuery
 import org.springframework.http.ResponseEntity
@@ -147,7 +148,14 @@ class ManageController {
         }
         model.refreshInventory(query)
     }
-    @GetMapping("orders/customer")
+
+    @GetMapping("/menu")
+    fun getMenuItems(): ResponseEntity<List<MenuItem>?> {
+        model.refreshMenuItems("SELECT * FROM menu_item")
+        return ResponseEntity.ok(model.menuItems.toList())
+    }
+
+    @GetMapping("/orders/customer")
     fun getCustomerOrders(): ResponseEntity<List<CustomerOrder?>?> {
         model.refreshCustomerOrders()
         val customerOrders = model.customerOrders
@@ -158,7 +166,7 @@ class ManageController {
     }
 
 
-    @PatchMapping("inventory/{inventory_item_name}")
+    @PatchMapping("/inventory/{inventory_item_name}")
     fun updateInventoryItem(@PathVariable("inventory_item_name") itemName: String, @RequestBody inventoryItem: InventoryItemDTO) {
         inventoryItem.storageType?.let {
             model.updateInventoryItem(itemName, "storage_type", inventoryItem.storageType)
@@ -176,7 +184,7 @@ class ManageController {
 
     }
 
-    @PatchMapping("menu/{menu_item_name}")
+    @PatchMapping("/menu/{menu_item_name}")
     fun updateMenuItem(@PathVariable("menu_item_name") itemName: String, @RequestBody menuItem: MenuItemDTO) {
         menuItem.category?.let {
             model.updateMenuItem(itemName, "category", menuItem.category)
@@ -193,7 +201,7 @@ class ManageController {
 
     }
 
-    @PatchMapping("users/{userEmail}")
+    @PatchMapping("/users/{userEmail}")
     fun updateCustomerInformation(@PathVariable("userEmail") userEmail: String, @RequestBody customer: CustomerInputDTO) {
         customer.role?.let {
             model.updateCustomer(userEmail, "role",customer.role)
@@ -206,6 +214,6 @@ class ManageController {
         }
     }
 
-    @GetMapping("users")
+    @GetMapping("/users")
     fun getCustomers(): ResponseEntity<List<Customer?>?> = ResponseEntity.ok(model.loadCustomers())
 }
