@@ -8,6 +8,7 @@ import Checkout from "./pages/Checkout";
 import Login from "./pages/Login";
 import Rewards from "./pages/Rewards";
 import ManagerHome from './pages/manager/ManagerHome';
+import ManagerAnalysis from './pages/manager/ManagerAnalysis';
 import "./App.css";
 
 /**
@@ -36,6 +37,10 @@ function App() {
                 <Route 
                     path="/manager" 
                     element={<ManagerHome/>}
+                />
+                <Route 
+                    path="/manager/analysis" 
+                    element={<ManagerAnalysis/>}
                 />
                 <Route
                     path="/Checkout"
