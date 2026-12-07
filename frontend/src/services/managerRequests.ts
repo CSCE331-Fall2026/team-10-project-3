@@ -52,6 +52,17 @@ export type ManagerMenuItem = {
     status: "ACTIVE" | "INACTIVE";
 };
 
+/** A menu item as GET /managers/menu may send it. */
+type RawMenuItem = {
+    id: number;
+    name: string;
+    category?: string;
+    price?: number | null;
+    premiumUpcharge?: number;
+    upcharge?: number;
+    status?: string;
+};
+
 /** Fields a manager can change on a menu item (MenuItemDTO). */
 export type MenuEdit = {
     category?: MenuCategory;
@@ -233,8 +244,17 @@ export async function updateInventoryItem(name: string, edit: InventoryEdit): Pr
  */
 export async function getMenu(): Promise<ManagerMenuItem[]> {
     const res = await send("GET", "/managers/menu");
+    const raw: RawMenuItem[] = await res.json();
 
-    return res.json();
+    // GET /managers/menu is Rylan's endpoint; accept either field name for the upcharge.
+    return raw.map((item) => ({
+        id: item.id,
+        name: item.name,
+        category: (item.category ?? "") as MenuCategory,
+        price: item.price ?? 0,
+        premiumUpcharge: item.premiumUpcharge ?? item.upcharge ?? 0,
+        status: item.status === "INACTIVE" ? "INACTIVE" : "ACTIVE",
+    }));
 }
 
 
