@@ -340,14 +340,14 @@ class OrderController {
      * Pushes the order to the database
      */
     @PostMapping("")
-    fun finalizeOrder(): ResponseEntity<Void> {
+    fun finalizeOrder(): ResponseEntity<out Any?>? {
         try {
             model.finalizeOrder()
             deleteOrder()
             return ResponseEntity.ok().build()
 
         } catch (e: SQLException) {
-            return ResponseEntity.status(500).build()
+            return ResponseEntity.status(500).body(e.message)
         }
     }
 
