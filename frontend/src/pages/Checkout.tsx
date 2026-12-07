@@ -2,11 +2,16 @@ import {useCallback, useEffect, useState} from "react";
 
 import logo from "../assets/panda-express-logo.png";
 import LanguageSelector from "../components/LanguageSelector";
+import { LogInOutButton } from "../components/SiteLoginComponents";
 import type {CheckoutDataSource} from "../components/checkout/checkoutDataSource";
-import {kotlinCheckoutDataSource} from "../components/checkout/checkoutDataSource";
+
+import {
+  localCheckoutDataSource,
+} from "../components/checkout/localCheckoutDataSource";
+
 import type {
-    CheckoutOrder,
-    PlacedOrder,
+  CheckoutOrder,
+  PlacedOrder,
 } from "../components/checkout/checkoutTypes";
 import {OrderItemsPanel} from "../components/checkout/OrderItemsPanel";
 import {OrderSummaryPanel} from "../components/checkout/OrderSummaryPanel";
@@ -19,7 +24,7 @@ interface CheckoutPageProps {
     onAddMoreItems?: () => void;
 }
 
-const defaultCheckoutDataSource = kotlinCheckoutDataSource;
+const defaultCheckoutDataSource = localCheckoutDataSource;
 
 /**
  * Extracts a message from an error or uses a fallback.
@@ -174,12 +179,7 @@ export default function CheckoutPage({
 
                 <nav className="flex items-center gap-6">
                     <LanguageSelector isCheckout />
-                    <button
-                        type="button"
-                        className="font-semibold hover:text-red-400"
-                    >
-                        Account
-                    </button>
+                    <LogInOutButton className="hover:text-red-400"/>
                 </nav>
             </header>
 

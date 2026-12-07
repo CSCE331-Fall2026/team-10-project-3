@@ -34,7 +34,7 @@ function formatMoney(
 
 
 /**
- * Formats the signed difference between the order subtotal and total.
+ * Formats a signed adjustment to the order subtotal.
  *
  * @param cents - The adjustment in cents.
  * @returns The signed currency amount, or a formatted zero.
@@ -77,15 +77,6 @@ export function OrderSummaryPanel({
         order.complete &&
         !disabled;
 
-    /*
-     * The backend does not return tax and discount totals
-     * separately. The difference is still accurate, so the
-     * MVP displays it as a combined adjustment.
-     */
-    const adjustmentCents =
-        order.totalCents -
-        order.subtotalCents;
-
     const appliedDiscount = order.discounts.find((discount) => discount.selected);
 
     return (
@@ -121,20 +112,29 @@ export function OrderSummaryPanel({
 
                     <div className="flex items-center justify-between gap-4 text-stone-700">
                         <span>
-                            Taxes &amp; discounts
+                            Discounts
                         </span>
 
                         <span>
                             {formatAdjustment(
-                                adjustmentCents,
+                                order.discountCents
+                                    ? order.discountCents * -1
+                                    : 0,
                             )}
                         </span>
                     </div>
 
-                    <p className="text-xs text-stone-500">
-                        Tax and discount adjustments are
-                        reflected in the final total.
-                    </p>
+                    <div className="flex items-center justify-between gap-4 text-stone-700">
+                        <span>
+                            Taxes
+                        </span>
+
+                        <span>
+                            {formatAdjustment(
+                                order.taxCents ?? 0,
+                            )}
+                        </span>
+                    </div>
 
                     <div className="border-t border-stone-200 pt-4">
                         <div className="flex items-center justify-between gap-4">

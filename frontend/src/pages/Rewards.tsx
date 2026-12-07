@@ -5,6 +5,8 @@ import {useState, useEffect} from "react";
 import RewardsWheel from "../components/RewardsWheel";
 import {redeemReward, getRewardScore} from "../services/requests";
 
+import { setDiscount } from "../services/localCart";
+
 /**
  * Displays the customer’s reward balance and opens the wheel when the customer is eligible.
  */
@@ -67,6 +69,7 @@ export default function Rewards() {
 
                             try {
                                 const updatedPoints = await redeemReward(email, discountId);
+                                setDiscount(discountId);
                                 setPoints(updatedPoints);
                             } catch (error) {
                                 console.error("Failed to redeem reward:", error);

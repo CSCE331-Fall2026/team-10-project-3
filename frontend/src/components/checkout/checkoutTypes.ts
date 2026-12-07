@@ -36,15 +36,11 @@ export interface CheckoutOrder {
     bundles: OrderBundle[];
     discounts: SelectableDiscount[];
 
-    /*
-     * Calculated by adding the prices returned by each
-     * bundle-price endpoint.
-     */
     subtotalCents: number;
 
-    /*
-     * Authoritative price returned by GET /orders.
-     */
+    discountCents?: number;
+    taxCents?: number;
+    
     totalCents: number;
 }
 

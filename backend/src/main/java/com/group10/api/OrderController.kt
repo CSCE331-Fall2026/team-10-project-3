@@ -343,7 +343,6 @@ class OrderController {
     fun finalizeOrder(): ResponseEntity<Void> {
         try {
             model.finalizeOrder()
-
             deleteOrder()
             return ResponseEntity.ok().build()
 
