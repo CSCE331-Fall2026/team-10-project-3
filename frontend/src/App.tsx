@@ -7,6 +7,11 @@ import Meal from "./pages/Meal";
 import Checkout from "./pages/Checkout";
 import Login from "./pages/Login";
 import Rewards from "./pages/Rewards";
+import ManagerHome from './pages/manager/ManagerHome';
+import ManagerAnalysis from './pages/manager/ManagerAnalysis';
+import ManagerInventory from './pages/manager/ManagerInventory';
+import ManagerMenu from './pages/manager/ManagerMenu';
+import ManagerOrders from './pages/manager/ManagerOrders';
 import "./App.css";
 
 /**
@@ -31,6 +36,26 @@ function App() {
                 <Route
                     path="/cashier"
                     element={<Cashier />}
+                />
+                <Route 
+                    path="/manager" 
+                    element={<ManagerHome/>}
+                />
+                <Route 
+                    path="/manager/analysis" 
+                    element={<ManagerAnalysis/>}
+                />
+                <Route 
+                    path="/manager/inventory" 
+                    element={<ManagerInventory/>}
+                />
+                <Route 
+                    path="/manager/menu" 
+                    element={<ManagerMenu/>}
+                />
+                <Route 
+                    path="/manager/orders" 
+                    element={<ManagerOrders/>}
                 />
                 <Route
                     path="/Checkout"
