@@ -30,7 +30,7 @@ jobs:
           test -s backend/target/api-docs/index.html
           test -s backend/target/api-docs/javadoc/index.html
           test -s backend/target/api-docs/reference/index.html
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: backend-api-docs
           path: backend/target/api-docs
