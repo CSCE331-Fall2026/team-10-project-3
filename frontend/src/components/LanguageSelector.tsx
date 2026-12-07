@@ -26,8 +26,8 @@ export default function LanguageSelector({up = false, isCheckout = false}) {
     }, []);
 
     return (
-        <details className="relative notranslate">
-            <summary className="list-none cursor-pointer">
+        <details className={`relative notranslate ${up ? "" : "max-sm:static"}`}>
+            <summary className={`list-none cursor-pointer ${up ? "" : "max-sm:grid max-sm:size-11 max-sm:place-items-center"}`}>
                 <img
                     src={translateIcon}
                     alt="Translate"
@@ -37,8 +37,8 @@ export default function LanguageSelector({up = false, isCheckout = false}) {
 
             <div
                 ref={ref}
-                className={`absolute z-50 bg-white rounded-lg p-2
-                    ${up ? "bottom-full left-0" : "top-full right-0"}`}
+                className={`absolute z-50 bg-white rounded-lg p-2 max-sm:max-w-[calc(100vw-1.5rem)] max-sm:overflow-x-auto
+                    ${up ? "bottom-full left-0" : "top-full right-0 max-sm:right-3"}`}
             />
         </details>
     );

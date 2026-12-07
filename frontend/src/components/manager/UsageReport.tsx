@@ -126,7 +126,7 @@ function UsageChart({ days, series }: UsageChartProps) {
             width="100%"
             role="img"
             aria-label={`Line chart of ingredient usage per day from ${shortDay(days[0])} to ${shortDay(days[days.length - 1])}. ${summary}.`}
-            className="block max-w-[900px]"
+            className="block max-w-[900px] max-sm:min-w-[640px]"
         >
             {ticks.map((tick) => (
                 <g key={tick}>
@@ -259,7 +259,9 @@ export default function UsageReport() {
                             </li>
                         ))}
                     </ul>
-                    <UsageChart days={days} series={series} />
+                    <div className="max-sm:overflow-x-auto">
+                        <UsageChart days={days} series={series} />
+                    </div>
                 </>
             )}
         </ReportCard>

@@ -22,6 +22,9 @@ type MealProps = {
     maxEntrees: number;
 };
 
+const MEAL_GRID = "grid grid-cols-4 mx-auto w-fit justify-center gap-4 my-4 max-[70rem]:w-full max-[70rem]:max-w-4xl max-[70rem]:grid-cols-3 max-[70rem]:px-4 max-lg:max-w-2xl max-lg:grid-cols-2 max-sm:gap-3";
+const MEAL_CARD = "w-64 h-40 shadow-lg max-[70rem]:flex max-[70rem]:h-auto max-[70rem]:min-h-36 max-[70rem]:min-w-0 max-[70rem]:w-full";
+
 /**
  * Shows the menu and handles selections for the current bundle.
  *
@@ -223,19 +226,19 @@ export default function Meal({maxEntrees}: MealProps) {
             />
             <SpinNotice />
 
-            <div className="font-bold mx-auto text-black text-center">
-                <h2 className="text-4xl mt-8">Pick a Side</h2>
+            <div className="font-bold mx-auto text-black text-center max-sm:px-4">
+                <h2 className="text-4xl mt-8 max-sm:mt-6 max-sm:text-3xl">Pick a Side</h2>
                 <p className="text-lg my-4">
                     {sides.length === 0 && "Choose your side"}
                     {sides.length === 1 && `${sides[0]}`}
                     {sides.length === 2 && `1/2 ${sides[0]} + 1/2 ${sides[1]}`}
                 </p>
             </div>
-            <div className="grid grid-cols-4 mx-auto w-fit justify-center gap-4 my-4">
+            <div className={MEAL_GRID}>
                 {sideItems.map((item) => (
                     <div
                         key={item.id}
-                        className="w-64 h-40 shadow-lg"
+                        className={MEAL_CARD}
                     >
                         <SimpleCard
                             title={item.name}
@@ -249,14 +252,14 @@ export default function Meal({maxEntrees}: MealProps) {
                 ))}
             </div>
 
-            <h2 className="text-4xl font-bold text-black mt-8 text-center mx-auto">
+            <h2 className="text-4xl font-bold text-black mt-8 text-center mx-auto max-sm:mt-6 max-sm:px-4 max-sm:text-3xl">
                 Pick {maxEntrees} Entree(s) ({entrees.length} chosen)
             </h2>
-            <div className="grid grid-cols-4 mx-auto w-fit justify-center gap-4 my-4">
+            <div className={MEAL_GRID}>
                 {entreeItems.map((item) => (
                     <div
                         key={item.id}
-                        className="w-64 h-40 shadow-lg"
+                        className={MEAL_CARD}
                     >
                         <SimpleCard
                             title={item.name}
@@ -278,14 +281,14 @@ export default function Meal({maxEntrees}: MealProps) {
                 ))}
             </div>
 
-            <h2 className="text-4xl font-bold text-black mt-8 mx-auto text-center">
+            <h2 className="text-4xl font-bold text-black mt-8 mx-auto text-center max-sm:mt-6 max-sm:px-4 max-sm:text-3xl">
                 Pick a Drink
             </h2>
-            <div className="grid grid-cols-4 mx-auto w-fit justify-center gap-4 my-4">
+            <div className={MEAL_GRID}>
                 {drinkItems.map((item) => (
                     <div
                         key={item.id}
-                        className="w-64 h-40 shadow-lg"
+                        className={MEAL_CARD}
                     >
                         <SimpleCard
                             title={item.name}

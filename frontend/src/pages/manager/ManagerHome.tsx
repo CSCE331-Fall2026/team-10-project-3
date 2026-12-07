@@ -28,7 +28,7 @@ export default function ManagerHome() {
             title="Welcome Back, Manager"
             description={`${TODAY}. Here is how the store is doing today.`}
         >
-            <ul className="grid grid-cols-[repeat(auto-fill,minmax(240px,1fr))] gap-5">
+            <ul className="grid grid-cols-[repeat(auto-fill,minmax(240px,1fr))] gap-5 max-sm:grid-cols-[repeat(auto-fill,minmax(min(100%,240px),1fr))]">
                 {LINKS.map((link) => (
                     <li
                         key={link.to}
