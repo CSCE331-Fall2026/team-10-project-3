@@ -380,7 +380,7 @@ public class ManagerModel {
 
 
             while (queryResult.next()) {
-                items.add(new SaleRow(queryResult.getString("name"),queryResult.getInt("quantity"),queryResult.getDouble("unit_price")));
+                items.add(new SaleRow(queryResult.getString("name"),queryResult.getInt("quantity"),queryResult.getDouble("profit")));
             }
         }
 
