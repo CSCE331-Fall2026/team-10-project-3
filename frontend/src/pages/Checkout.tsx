@@ -17,6 +17,8 @@ import {OrderItemsPanel} from "../components/checkout/OrderItemsPanel";
 import {OrderSummaryPanel} from "../components/checkout/OrderSummaryPanel";
 import {OrderConfirmation} from "../components/checkout/OrderConfirmation";
 
+import {useNavigate} from "react-router-dom";
+
 interface CheckoutPageProps {
     dataSource?: CheckoutDataSource;
 
@@ -47,16 +49,13 @@ function getErrorMessage(error: unknown, fallback: string): string {
  */
 export default function CheckoutPage({
     dataSource = defaultCheckoutDataSource,
-
-    onBackToStart = () => {
-        window.location.assign("/order");
-    },
-
-    // Keep the cart so customers can add to the same order when they return to the menu.
-    onAddMoreItems = () => {
-        window.location.assign("/order");
-    },
+    onBackToStart: backToStartOverride,
+    onAddMoreItems: addMoreItemsOverride,
 }: CheckoutPageProps) {
+    const navigate = useNavigate();
+    const onBackToStart = backToStartOverride ?? (() => navigate("/"));
+    const onAddMoreItems = addMoreItemsOverride ?? (() => navigate("/order"));
+
     const [order, setOrder] = useState<CheckoutOrder | null>(null);
 
     const [placedOrder, setPlacedOrder] = useState<PlacedOrder | null>(null);
